@@ -91,3 +91,44 @@
 #app-academy .anext b{font:700 30px/1 var(--f-display);text-transform:uppercase}
 #app-academy .anext .mut{color:rgba(255,255,255,.7);font-size:14px}
 @media(max-width:1000px){#app-academy .ahg{grid-template-columns:1fr}}
+/* Apprendre en pratiquant */
+#app-academy .ado{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#app-academy .adoc{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:20px;background:var(--deep);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
+#app-academy .adoc:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(0,0,0,.6)}
+#app-academy .adoc .k{color:#3ccf80}#app-academy .adoc b{font:700 28px/1 var(--f-display);text-transform:uppercase}
+#app-academy .adoc p{margin:0;font-size:14px;opacity:.85}#app-academy .adoc em{font-style:normal;font:600 13px var(--f-mono);color:#3ccf80;margin-top:auto;padding-top:10px}
+#app-academy .amiss{margin:18px 0 0;padding:12px 16px;border-radius:12px;background:#fff4c2;color:#4a3b00}#app-academy .amiss a{color:inherit;font-weight:700}
+#app-academy .drill{max-width:880px}
+#app-academy .drill .q{font-size:20px;font-weight:650;margin:0 0 14px}
+#app-academy .dpitch{display:block;width:100%;height:auto;border-radius:14px}
+#app-academy .dz{cursor:pointer;transition:fill .15s}
+#app-academy .dz:hover{fill:rgba(255,216,77,.35)}
+#app-academy .dz.good{stroke:#ffd84d;stroke-width:1}#app-academy .dz.bad{stroke:#ff6b5b;stroke-width:1;stroke-dasharray:1.5 1}
+#app-academy .opts button.v2{border-color:var(--g)}#app-academy .opts button.v0{opacity:.75}
+#app-academy .acases{display:grid;gap:22px}
+#app-academy .acase{border:1px solid var(--rule);border-radius:20px;padding:22px}
+#app-academy .acase .ch{display:flex;gap:10px;align-items:center}
+#app-academy .acase h2{text-transform:none;font-size:clamp(24px,2.6vw,32px);margin:6px 0 12px}
+#app-academy .acase .cg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+#app-academy .acase .cg>div>p{margin:0 0 12px;font-size:16px;line-height:1.6}
+#app-academy .acase .q{font-weight:700}
+#app-academy .acase .afig{position:static}
+#app-academy .cres{display:grid;gap:8px;margin-top:14px}
+#app-academy .cr{padding:12px 14px;border-radius:12px;border-left:4px solid var(--rule);background:var(--card)}
+#app-academy .cr p{margin:4px 0 0;font-size:14px}
+#app-academy .cr.good{border-color:var(--g)}#app-academy .cr.mid{border-color:#e0a400}#app-academy .cr.bad{border-color:#c0392b}
+#app-academy .cr.mine{box-shadow:0 0 0 2px var(--ink) inset}
+#app-academy .boxes{display:flex;gap:10px;align-items:flex-end;height:110px;margin:0 0 26px;max-width:520px}
+#app-academy .boxes>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px}
+#app-academy .boxes i{display:block;width:100%;background:var(--g);border-radius:6px 6px 2px 2px;opacity:.85}
+#app-academy .boxes span{font:500 11px var(--f-mono);color:var(--mut)}#app-academy .boxes b{font:600 13px var(--f-mono)}
+#app-academy .fcard{max-width:640px;min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:28px;border-radius:24px;background:var(--deep);color:#fff;cursor:pointer;box-shadow:0 24px 40px -28px rgba(0,0,0,.7);transition:transform .25s}
+#app-academy .fcard:hover{transform:translateY(-2px)}
+#app-academy .fcard .k{color:#3ccf80}#app-academy .fcard b{font:700 clamp(32px,4vw,48px)/1 var(--f-display);text-transform:uppercase}
+#app-academy .fcard p{margin:0;font-size:18px;line-height:1.5}#app-academy .fcard .mut{color:rgba(255,255,255,.6)}
+#app-academy .fcard.flip{background:linear-gradient(160deg,var(--deep),#07110c);cursor:default}
+#app-academy .gl{margin-top:34px;max-width:880px}#app-academy .gl summary{cursor:pointer;font-weight:700}
+#app-academy .gl dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;margin:14px 0 0}
+#app-academy .gl dt{font-weight:700}#app-academy .gl dd{margin:2px 0 0;color:var(--mut);font-size:14px}
+@media(max-width:900px){#app-academy .ado{grid-template-columns:1fr}#app-academy .acase .cg{grid-template-columns:1fr}#app-academy .gl dl{grid-template-columns:1fr}}
+#app-academy .opts button.mid{border-color:#e0a400;background:color-mix(in oklab,#e0a400 14%,var(--bg))}

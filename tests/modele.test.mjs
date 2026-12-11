@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const files = ['01-donnees', '03-prevision', '04-structure', '05-coaching', '06-mouvement', '07-innovations', '08-academie'];
+const files = ['01-donnees', '03-prevision', '04-structure', '05-coaching', '06-mouvement', '07-innovations', '08-academie', '09-academie-plus'];
 function load(extra = {}) {
   const store = {};
   const ctx = vm.createContext({
@@ -153,4 +153,23 @@ test('académie : leçons complètes, quiz valides, liens et figures qui existen
   assert.ok(q >= 45, 'assez de questions pour le contrôle final');
   for (const t of ctx.AC.tracks) for (const k of t.modules) assert.ok(ctx.AC.modules.some((m) => m.k === k), `${t.k} : module ${k}`);
   for (const e of ctx.AC.timeline) assert.ok(e.iv ? ctx.IV.by[e.iv] : okHref(e.h), `frise : ${e.t}`);
+});
+
+test('académie, suite : 12 modules, glossaire, cas de décision cohérents', () => {
+  assert.equal(ctx.AC.modules.length, 12);
+  const lessons = new Set(ctx.AC.modules.flatMap((m) => m.lessons.map((l) => l.id)));
+  assert.equal(lessons.size, 36);
+  const terms = ctx.AC.glossary.map((g) => g.t);
+  assert.equal(new Set(terms).size, terms.length, 'terme en double');
+  for (const g of ctx.AC.glossary) assert.ok(g.d.length > 20, g.t);
+  const FK = Object.fromEntries(ctx.Fs.map((f) => [f.k, f]));
+  for (const c of ctx.AC.cases) {
+    assert.ok(ctx.AC.tracks.some((t) => t.k === c.role), c.id);
+    assert.equal(c.o.filter((o) => o.v === 2).length, 1, `${c.id} : une seule meilleure option`);
+    for (const o of c.o) assert.ok([0, 1, 2].includes(o.v) && o.e.length > 20, c.id);
+    if (c.fig) assert.ok(FK[c.fig.a] && FK[c.fig.b], c.id);
+    if (c.iv) assert.ok(ctx.IV.by[c.iv], c.id);
+    if (c.learn) assert.ok(lessons.has(c.learn), `${c.id} : leçon ${c.learn}`);
+  }
+  for (const t of ctx.AC.tracks) assert.ok(t.modules.length >= 8, t.k);
 });

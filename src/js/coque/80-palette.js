@@ -25,6 +25,8 @@ function items(){
  INNOV.list.forEach(m=>I.push({g:'Innovation',t:m.n,s:'Tactics',k:m.tag+' '+INNOV.cat[m.cat],run:()=>{go('#coach');setTimeout(()=>ARDOISE.innov&&ARDOISE.innov(m.k),120)}}));
  ACAD.modules.forEach((m,mi)=>m.lessons.forEach(l=>I.push({g:'Lesson',t:l.t,s:`Academy · ${m.n}`,k:l.key.join(' '),h:'#academy-'+l.id})));
  I.push({g:'Academy',t:'Final check',h:'#academy-exam',k:'exam quiz test certificate'});
+ I.push({g:'Academy',t:'Pitch drills',h:'#academy-practice',k:'practice exercise free man overload'},{g:'Academy',t:'Match situations',h:'#academy-cases',k:'cases decisions scenario half-time'},{g:'Academy',t:'Key terms',h:'#academy-words',k:'glossary flashcards vocabulary'},{g:'Academy',t:'Review my mistakes',h:'#academy-review',k:'missed questions'});
+ ACAD.glossary.forEach(g=>I.push({g:'Term',t:g.t,s:'Academy',k:g.d,h:'#academy-words'}));
  document.querySelectorAll('#app-studio #tp [data-t]').forEach(b=>I.push({g:'Template',t:b.textContent.trim().split('\n')[0],s:'Studio',run:()=>click('#studio',`#app-studio #tp [data-t="${b.dataset.t}"]`)}));
  return I;
 }

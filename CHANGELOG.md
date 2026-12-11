@@ -2,6 +2,16 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [2.2.0] — 2026-12-11
+
+### Ajouté
+
+- Académie : quatre modules (coups de pied arrêtés, recrutement, diriger des joueurs, concevoir l’entraînement), soit 12 modules et 36 leçons.
+- Exercices sur le terrain générés par le modèle structurel (zone en surnombre, zone menacée, système qui contre, effet d’une innovation), avec score et série.
+- 8 situations de match à trancher par métier, chaque option justifiée et reliée au labo d’innovation et à une leçon.
+- 48 termes en cartes à répétition espacée ; révision des questions manquées.
+- Palette : exercices, situations, cartes, révision et chaque terme du glossaire.
+
 ## [2.1.0] — 2026-12-11
 
 ### Ajouté

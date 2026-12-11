@@ -153,6 +153,39 @@
                 ]
               }
             ]
+          },
+          {
+            "name": "académie : exercice sur le terrain et cartes de vocabulaire",
+            "steps": [
+              {
+                "click": ".topnav [data-app=academy]",
+                "see": "#app-academy .adoc"
+              },
+              {
+                "click": "#app-academy a[href='#academy-practice']",
+                "see": "#app-academy #dr-body"
+              },
+              {
+                "click": "#app-academy #dr-body [data-z], #app-academy #dr-body [data-i]",
+                "see": "#app-academy #dr-ex"
+              },
+              {
+                "click": "#app-academy #dr-next",
+                "see": "#app-academy #dr-body"
+              },
+              {
+                "click": ".topnav [data-app=academy]",
+                "see": "#app-academy .adoc"
+              },
+              {
+                "click": "#app-academy a[href='#academy-words']",
+                "see": "#app-academy #fc"
+              },
+              {
+                "click": "#app-academy #fc-show",
+                "see": "#app-academy #fc-yes"
+              }
+            ]
           }
         ]
       },
@@ -286,6 +319,20 @@
               {
                 "eval": "location.hash='academy-fullbacks'",
                 "wait": 1500
+              }
+            ]
+          },
+          {
+            "file": "academie-pratique.png",
+            "height": 1000,
+            "steps": [
+              {
+                "eval": "location.hash='academy-cases'",
+                "wait": 1500
+              },
+              {
+                "click": "#app-academy .acase .opts button",
+                "wait": 400
               }
             ]
           }

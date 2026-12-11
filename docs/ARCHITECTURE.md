@@ -31,6 +31,7 @@ src/js/**/*.js ─────┘     • commentaire <!--instantane--> laissé 
 | | `06-mouvement.js` | `AR` (24 rôles), `FORM`, `SITS` (8 situations), `ENG` : moteur de mouvement |
 | | `07-innovations.js` | `INNOV` : 18 innovations (déplacements de joueurs), mesures avant / après, mini-terrain SVG |
 | | `08-academie.js` | `ACAD` : parcours, modules, leçons, quiz, frise des innovations |
+| | `09-academie-plus.js` | quatre modules de plus, glossaire, cas de décision |
 | Moteur 3D | `js/3d/stade.js` | `A3D.Stadium`, `A3D.Skyline` |
 | Outils | `js/apps/accueil.js` … `studio.js`, `academie.js` | un bloc `{ … }` par outil, limité à sa section (`#app-…`) |
 | Coquille | `js/coque/80-palette.js`, `90-routeur.js` | palette de commandes, routeur à transitions de vue |
@@ -57,7 +58,7 @@ Un gardien dans son but (x < 10) n’entre pas dans les comptes de zones ; s’i
 
 ## Académie (`08-academie.js`, `apps/academie.js`)
 
-Le contenu est une donnée : parcours (rôle, livrables, chemin d’accès, ordre des modules), modules, leçons (texte, points clés, conséquences par métier, figure `{a, b, ph, mech}`, lien `{h, iv, scroll}`, quiz), frise. L’application affiche l’accueil (`#academy`), une leçon (`#academy-<id>`) ou le contrôle final (`#academy-exam`). Les options des quiz sont mélangées de façon déterministe par question ; le contrôle final tire 15 questions au hasard. La progression est gardée dans `localStorage` (`ardoise.academie`). Les tests vérifient que chaque figure, chaque innovation citée et chaque lien de leçon existent.
+Le contenu est une donnée : parcours (rôle, livrables, chemin d’accès, ordre des modules), modules, leçons (texte, points clés, conséquences par métier, figure `{a, b, ph, mech}`, lien `{h, iv, scroll}`, quiz), frise. L’application affiche l’accueil (`#academy`), une leçon (`#academy-<id>`), le contrôle final (`#academy-exam`), les exercices (`#academy-practice`), la révision des questions manquées (`#academy-review`), les situations de match (`#academy-cases`) et les cartes de vocabulaire (`#academy-words`). Les exercices sont générés à partir du modèle structurel (zones, avantage de duel, innovations), donc sans fin et toujours cohérents avec les outils ; les cartes suivent des boîtes de Leitner (une carte sue monte d’une boîte, une carte manquée revient en boîte 1). Les options des quiz sont mélangées de façon déterministe par question ; le contrôle final tire 15 questions au hasard. La progression est gardée dans `localStorage` (`ardoise.academie`). Les tests vérifient que chaque figure, chaque innovation citée et chaque lien de leçon existent.
 
 ## Moteur de mouvement (`06-mouvement.js`)
 
