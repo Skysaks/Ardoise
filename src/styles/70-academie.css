@@ -132,3 +132,11 @@
 #app-academy .gl dt{font-weight:700}#app-academy .gl dd{margin:2px 0 0;color:var(--mut);font-size:14px}
 @media(max-width:900px){#app-academy .ado{grid-template-columns:1fr}#app-academy .acase .cg{grid-template-columns:1fr}#app-academy .gl dl{grid-template-columns:1fr}}
 #app-academy .opts button.mid{border-color:#e0a400;background:color-mix(in oklab,#e0a400 14%,var(--bg))}
+#app-academy .aday{background:var(--card);border-bottom:1px solid var(--rule)}
+#app-academy .aday .in{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+#app-academy .aday b{font:700 18px var(--f-display);text-transform:uppercase;margin-right:6px}
+#app-academy .aday a{position:relative;overflow:hidden;min-width:130px;padding:8px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:650;font-size:14px}
+#app-academy .aday a i{position:absolute;inset:0 auto 0 0;background:color-mix(in oklab,var(--g) 22%,transparent)}
+#app-academy .aday a span{position:relative}
+#app-academy .aday a.ok{border-color:var(--g)}
+#app-academy .aday em{font-style:normal;margin-left:auto;font:600 13px var(--f-mono);color:var(--g)}

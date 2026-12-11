@@ -17,9 +17,10 @@ function items(){
   {g:'3D',t:'Overload terrain',run:()=>click('#coach','#app-coach [data-terrain=on]'),k:'zones columns tactics'},
   {g:'3D',t:'Season skyline',run:()=>{go('#matchday');setTimeout(()=>{const b=document.querySelector('#app-matchday [data-sky=on]');if(b){b.click();b.scrollIntoView({block:'center'})}},120)},k:'heatmap positions bars'},
   {g:'Tool',t:'Add the latest results',run:()=>{go('#matchday');setTimeout(()=>{const t=document.getElementById('imp-txt');if(t){t.scrollIntoView({block:'center'});t.focus()}},120)},k:'import scores update'},
+  {g:'Tool',t:'What if? Replay the season',run:()=>{go('#matchday');setTimeout(()=>{const t=document.getElementById('whatif');if(t)t.scrollIntoView()},120)},k:'scenario simulate result lock'},
   {g:'Tool',t:'How good is the model?',run:()=>{go('#matchday');setTimeout(()=>{const t=document.getElementById('eval');if(t)t.scrollIntoView()},120)},k:'evaluation calibration log loss'},
  ];
- DATA.forEach(L=>{I.push({g:'League',t:L.name,h:'#matchday-'+L.key});(L.teams||[]).forEach(t=>I.push({g:'Club',t:t.name,s:L.name,h:'#matchday-'+L.key,k:t.full+' '+t.abbr}))});
+ DATA.forEach(L=>{I.push({g:'League',t:L.name,h:'#matchday-'+L.key});(L.teams||[]).forEach(t=>I.push({g:'Club',t:t.name,s:L.name,k:t.full+' '+t.abbr,run:()=>{go('#matchday-'+L.key);setTimeout(()=>{const s=document.getElementById('cl-sel');if(s){s.value=t.abbr;s.dispatchEvent(new Event('change'));document.getElementById('club').scrollIntoView()}},200)}}))});
  F.forEach(f=>I.push({g:'System',t:f.n,s:'Tactics',h:'#coach-'+f.k+'-442'}));
  SITS.forEach((s,i)=>I.push({g:'Situation',t:s.n,s:'Movement',run:()=>{go('#lab');setTimeout(()=>{const b=document.querySelector(`#app-lab #sits [data-id="s${i}"]`);if(b)b.click()},90)}}));
  INNOV.list.forEach(m=>I.push({g:'Innovation',t:m.n,s:'Tactics',k:m.tag+' '+INNOV.cat[m.cat],run:()=>{go('#coach');setTimeout(()=>ARDOISE.innov&&ARDOISE.innov(m.k),120)}}));

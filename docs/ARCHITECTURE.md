@@ -44,7 +44,8 @@ Chaque outil interroge son propre sous-arbre (`ROOT.querySelector`), si bien que
 2. **Instantané** (build privé) : sans les buts, la force globale est recalée pour reproduire les points par match du classement.
 3. **Simulation** : 10 000 saisons, chaque match restant du calendrier officiel tiré score par score dans une grille 9 × 9 cumulée ; classement aux points, puis différence de buts, puis buts marqués.
 4. **Sorties** par club : distribution des places, titre, Europe, relégation, barrage, fourchette de points (10e–90e centile), différence de buts finale attendue, forme sur cinq matchs.
-5. **Auto-évaluation** : journée par journée, le modèle est réajusté sur les seuls résultats antérieurs et ses probabilités 1-N-2 sont notées (log loss, RPS) face à la fréquence des issues du championnat ; calibration sur cinq tranches de probabilité.
+5. **Scénarios** : `MODEL.whatIf(ligue, résultats)` ajoute des résultats hypothétiques à une copie de la ligue, la recalcule et la renvoie ; `DATA` et `localStorage` ne sont pas touchés.
+6. **Auto-évaluation** : journée par journée, le modèle est réajusté sur les seuls résultats antérieurs et ses probabilités 1-N-2 sont notées (log loss, RPS) face à la fréquence des issues du championnat ; calibration sur cinq tranches de probabilité.
 
 ## Modèle structurel (`04-structure.js`)
 
@@ -52,7 +53,7 @@ Chaque système a deux formes (avec et sans ballon). Le terrain est découpé en
 
 ## Innovations (`07-innovations.js`)
 
-Une innovation est une fonction qui déplace des joueurs d’un système (positions avec ou sans ballon) et renvoie une raison quand elle ne s’applique pas (« needs a back four »). `INNOV.build(système, [clés])` les enchaîne sur une copie, signale les joueurs déplacés deux fois, et ne modifie jamais `F`. `INNOV.metrics` relit le résultat avec le modèle structurel : surnombres par tiers, couloirs tenus dans le dernier tiers, joueurs dans la surface et derrière le ballon, hauteur et largeur du bloc, score d’équilibre des zones. Le tableau calcule en plus l’avantage du duel, comme pour une forme modifiée à la main, et peut écrire le résultat dans les positions personnalisées (`cr.cust`).
+Une innovation est une fonction qui déplace des joueurs d’un système (positions avec ou sans ballon) et renvoie une raison quand elle ne s’applique pas (« needs a back four »). `INNOV.build(système, [clés])` les enchaîne sur une copie, signale les joueurs déplacés deux fois, et ne modifie jamais `F`. `INNOV.metrics` relit le résultat avec le modèle structurel : surnombres par tiers, couloirs tenus dans le dernier tiers, joueurs dans la surface et derrière le ballon, hauteur et largeur du bloc, zones atteintes en premier (le joueur de champ le plus proche du centre de la zone est à au moins 2 m de moins que l’adversaire le plus proche : une mesure de proximité qui complète les comptages), score d’équilibre des zones. Le tableau calcule en plus l’avantage du duel, comme pour une forme modifiée à la main, et peut écrire le résultat dans les positions personnalisées (`cr.cust`).
 
 Un gardien dans son but (x < 10) n’entre pas dans les comptes de zones ; s’il avance, il compte comme joueur de champ. C’est ce qui rend mesurable le « gardien relanceur ».
 

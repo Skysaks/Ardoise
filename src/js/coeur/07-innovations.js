@@ -288,6 +288,14 @@ var INNOV = (function () {
       out.push({ k: 'height', l: 'Block height (m from own goal)', v: [Math.round(xs.reduce(function (s, x) { return s + x; }, 0) / xs.length * 1.05)], fmt: 'n' });
       out.push({ k: 'width', l: 'Block width (m)', v: [Math.round((Math.max.apply(null, ys) - Math.min.apply(null, ys)) * 0.68)], fmt: 'n' });
     }
+    // Proximity, not counts: a zone is yours when your nearest outfield player is at least 2 m closer to its centre than theirs.
+    var first = 0;
+    a.z.forEach(function (z) {
+      var cx = (E.ZX[z.i] + E.ZX[z.i + 1]) / 2, cy = (E.ZY[z.j] + E.ZY[z.j + 1]) / 2;
+      var near = function (L) { return Math.min.apply(null, L.filter(function (p) { return !p.deep && p.role !== 'GK'; }).map(function (p) { return Math.hypot((p.x - cx) * 1.05, (p.y - cy) * 0.68); })); };
+      if (near(a.us) + 2 < near(a.th)) first++;
+    });
+    out.push({ k: 'first', l: 'Zones you reach first', v: [first, 15], fmt: 'of' });
     out.push({ k: 'score', l: 'Zone balance score', v: [Math.round(E.phaseScore(a) * 100) / 100], fmt: 'n' });
     return out;
   }

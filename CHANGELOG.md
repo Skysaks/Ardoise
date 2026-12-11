@@ -2,6 +2,15 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [2.4.0] — 2026-12-11
+
+### Ajouté
+
+- Prévisions : **Et si ?** (fixer des résultats et rejouer la saison, sans rien enregistrer) et **focus club** (places finales, points attendus, calendrier restant avec probabilités, matchs les plus difficiles) ; un clic sur un club du tableau l’ouvre.
+- Labo d’innovation : mesure de proximité « zones atteintes en premier », en plus des comptages.
+- Académie : séance du jour et série de jours consécutifs.
+- Palette : scénario ; un club ouvre directement son focus.
+
 ## [2.3.0] — 2026-12-11
 
 ### Ajouté

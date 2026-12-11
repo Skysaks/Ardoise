@@ -5,7 +5,7 @@ var DATA = [];
 var MODEL = (function () {
   var SIMS = 10000, MAXG = 8, G = MAXG + 1, PRIOR = 6, HALF = 150;
   var SNAP = typeof INSTANTANE !== 'undefined' ? INSTANTANE : null;
-  var KEY = 'ardoise.resultats';
+  var KEY = 'ardoise.resultats', HYP = {};
 
   function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   function pois(l) { var p = [Math.exp(-l)]; for (var k = 1; k <= MAXG; k++) p.push(p[k - 1] * l / k); return p; }
@@ -65,11 +65,11 @@ var MODEL = (function () {
       seed: LG.cle.split('').reduce(function (s, c) { return s * 31 + c.charCodeAt(0) | 0; }, 7) };
   }
   function assemble(L) {
-    var LG = L.LG, idx = L.idx, N = L.N, snap = SNAP && SNAP.ligues[L.key] ? SNAP.ligues[L.key] : null, imp = (stored()[L.key] || []);
+    var LG = L.LG, idx = L.idx, N = L.N, snap = SNAP && SNAP.ligues[L.key] ? SNAP.ligues[L.key] : null, imp = (stored()[L.key] || []).concat(HYP[L.key] || []);
     var played = LG.matchs.map(function (m) { return { d: m[0], h: idx[m[1]], a: idx[m[2]], hs: m[3], as: m[4] }; });
     var asOf = snap ? SNAP.date : (LIGUES.resultatsJusquAu || (played.length ? played[played.length - 1].d : LG.calendrier[0][0].slice(0, 10)));
     if (snap) snap.resultats.forEach(function (r) { played.push({ d: asOf, h: idx[r[0]], a: idx[r[1]], hs: r[2], as: r[3], snap: 1 }); });
-    var extra = imp.map(function (r) { return { d: r[0], h: idx[r[1]], a: idx[r[2]], hs: r[3], as: r[4], imp: 1 }; }).filter(function (m) { return m.h != null && m.a != null; });
+    var extra = imp.map(function (r) { return { d: r[0], h: idx[r[1]], a: idx[r[2]], hs: r[3], as: r[4], imp: 1, hyp: r[5] === 'hyp' ? 1 : 0 }; }).filter(function (m) { return m.h != null && m.a != null; });
     played = played.concat(extra);
     var done = {};
     extra.forEach(function (m) { done[m.h + '-' + m.a] = 1; });
@@ -83,7 +83,7 @@ var MODEL = (function () {
       extra.forEach(add);
     } else played.forEach(add);
     var cal = LG.calendrier.map(function (c) { return { d: c[0], h: idx[c[1]], a: idx[c[2]] }; }).filter(function (c) { return !done[c.h + '-' + c.a] && (!snap || c.d.slice(0, 10) >= asOf); });
-    L.played = played; L.asOf = asOf; L.source = snap ? 'snapshot' : 'open'; L.tab = tab; L.cal = cal; L.imported = extra.length;
+    L.played = played; L.asOf = asOf; L.source = snap ? 'snapshot' : 'open'; L.tab = tab; L.cal = cal; L.imported = extra.filter(function (m) { return !m.hyp; }).length; L.hyp = extra.length - L.imported;
     L.gdKnown = !snap;
     // Compatibilité avec les vues : t (classement), f (prochaine journée), r (dernière journée).
     var order = L.teams.map(function (t, i) { return i; }).sort(function (a, b) { var A = tab[a], B = tab[b]; return B.pts - A.pts || (B.GF - B.GA) - (A.GF - A.GA) || B.GF - A.GF; });
@@ -150,6 +150,12 @@ var MODEL = (function () {
     LIGUES.ligues.forEach(function (LG) { var L = shell(LG); assemble(L); DATA.push(L); });
   }
   function reset(L) { var s = shell(L.LG); for (var k in s) L[k] = s[k]; assemble(L); }
+  /* Scénarios : on fixe des résultats hypothétiques, on resimule une copie de la ligue, sans rien enregistrer. */
+  function whatIf(key, list) {
+    var L0 = DATA.find(function (x) { return x.key === key; }); if (!L0) return null;
+    HYP[key] = (list || []).map(function (r) { return [L0.asOf, r[0], r[1], r[2], r[3], 'hyp']; });
+    try { var L = shell(L0.LG); assemble(L); compute(L); return L; } finally { delete HYP[key]; }
+  }
   function run() { if (run.done) return; prepare(); DATA.forEach(compute); run.done = 1; }
   function rerun(key) { DATA.forEach(function (L) { if (!key || L.key === key) { reset(L); compute(L); } }); }
 
@@ -214,5 +220,5 @@ var MODEL = (function () {
   function clearImports(key) { var all = stored(); delete all[key]; keep(all); rerun(key); }
 
   prepare();
-  return { run: run, rerun: rerun, evaluate: evaluate, importResults: importResults, clearImports: clearImports, SIMS: SIMS, MAXG: MAXG, snapshot: !!SNAP };
+  return { run: run, rerun: rerun, whatIf: whatIf, evaluate: evaluate, importResults: importResults, clearImports: clearImports, SIMS: SIMS, MAXG: MAXG, snapshot: !!SNAP };
 })();

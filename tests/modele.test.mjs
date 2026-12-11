@@ -173,3 +173,21 @@ test('académie, suite : 12 modules, glossaire, cas de décision cohérents', ()
   }
   for (const t of ctx.AC.tracks) assert.ok(t.modules.length >= 8, t.k);
 });
+
+test('scénarios : résultats verrouillés, rien d’enregistré, la ligue d’origine intacte', () => {
+  const L = ctx.D[0], f = L.f.slice(0, 2), avant = L.cal.length, titre = L.T.map((t) => t.title);
+  const L2 = ctx.M.whatIf(L.key, f.map((x) => [x[0], x[1], 1, 0]));
+  assert.equal(L2.cal.length, avant - 2);
+  assert.equal(L2.hyp, 2);
+  assert.equal(L2.imported, 0, 'un scénario n’est pas un résultat importé');
+  for (const t of L2.T) assert.ok(Math.abs(t.pos.reduce((a, b) => a + b, 0) - 1) < 1e-9);
+  const L3 = ctx.D.find((x) => x.key === L.key);
+  assert.equal(L3.cal.length, avant);
+  assert.deepEqual(L3.T.map((t) => t.title), titre);
+  assert.equal(ctx.localStorage.getItem('ardoise.resultats'), null);
+});
+
+test('labo : la mesure de proximité compte des zones entre 0 et 15', () => {
+  const A = ctx.Fs.find((f) => f.k === '433'), B = ctx.Fs.find((f) => f.k === '442');
+  for (const ph of ['att', 'def']) { const m = ctx.IV.metrics(A, B, ph).find((x) => x.k === 'first'); assert.ok(m && m.v[0] >= 0 && m.v[0] <= 15); }
+});

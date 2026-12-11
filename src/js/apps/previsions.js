@@ -102,6 +102,43 @@ function skyline(){
 }
 function setSky(on){skyOn=on;ROOT.querySelectorAll('[data-sky]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.sky==='on')===on)));$('#sky').hidden=!on;$('#hmw').hidden=on;skyline()}
 
+/* Focus club : distribution des places et calendrier restant */
+let CL=null;
+function club(abbr){
+ if(abbr)CL=abbr;if(!L.idx[CL])CL=L.T[0].abbr;const t=L.T[L.idx[CL]],ti=L.idx[CL];
+ $('#cl-sel').innerHTML=L.T.map(x=>`<option value="${x.abbr}"${x.abbr===CL?' selected':''}>${esc(x.name)}</option>`).join('');
+ $('#cl-h').textContent=`Club focus: ${t.name}`;
+ const N=L.N,mx=Math.max(...t.pos),W=N*22,H=120;let g=`<svg viewBox="0 0 ${W} ${H+18}" class="clpos" role="img" aria-label="${esc(`${t.name}: chance of each final position`)}">`;
+ t.pos.forEach((p,i)=>{const h=p/mx*(H-14),z=i<L.top?'var(--g)':i>=N-L.drop?'#c0392b':'#8aa196';g+=`<rect x="${i*22+3}" y="${H-h}" width="16" height="${Math.max(0,h)}" rx="3" fill="${z}"><title>${ord(i+1)}: ${(p*100).toFixed(1)}%</title></rect><text x="${i*22+11}" y="${H+14}" text-anchor="middle" class="ax">${i+1}</text>`;if(p>=.1)g+=`<text x="${i*22+11}" y="${H-h-4}" text-anchor="middle" class="ax">${Math.round(p*100)}</text>`});
+ $('#cl-pos').innerHTML=g+'</svg>';
+ const run=L.cal.filter(c=>L.teams[c.h].abbr===CL||L.teams[c.a].abbr===CL).map(c=>{const home=L.teams[c.h].abbr===CL,o=home?L.teams[c.a].abbr:L.teams[c.h].abbr,oi=L.idx[o],m=home?L.P[ti][oi]:L.P[oi][ti],w=home?m.h:m.a,l=home?m.a:m.h;return{d:c.d,home,o:L.T[oi],w,dr:m.d,l,xp:3*w+m.d}});
+ const xp=run.reduce((s,r)=>s+r.xp,0),hard=[...run].sort((a,b)=>a.w-b.w).slice(0,3);
+ $('#cl-k').innerHTML=`<div><b>${t.pts}</b><span>points now</span></div><div><b>${xp.toFixed(1)}</b><span>expected from ${run.length} matches left</span></div><div><b>${Math.round(t.p10)}–${Math.round(t.p90)}</b><span>final points, 8 seasons in 10</span></div>`;
+ $('#cl-run').innerHTML=run.length?`<p class="mut">Hardest left: ${hard.map(r=>`${esc(r.o.name)} (${r.home?'home':'away'}, ${pc(r.w)}% win)`).join(', ')}.</p><ol class="clrun">${run.slice(0,12).map(r=>`<li><span class="when">${esc(when(r.d.length>10?r.d+':00':r.d+'T15:00:00'))}</span><span class="m">${r.home?'v':'at'} ${esc(r.o.name)}</span>${tri(r.w,r.dr,r.l)}<span class="xp">${r.xp.toFixed(1)} pts</span></li>`).join('')}</ol>${run.length>12?`<p class="mut">And ${run.length-12} more.</p>`:''}`:'<p class="mut">No matches left.</p>';
+}
+$('#cl-sel').addEventListener('change',e=>club(e.target.value));
+$('#pt').addEventListener('click',e=>{const td=e.target.closest('td.tl');if(!td)return;const tr=td.parentElement,i=[...tr.parentElement.children].indexOf(tr);if(L.T[i]){club(L.T[i].abbr);$('#club').scrollIntoView({behavior:'smooth',block:'start'})}});
+
+/* Scénarios : fixer des résultats et rejouer la saison */
+let WI={};
+function whatif(){
+ WI={};const F2=L.f.slice(0,10);
+ $('#wi-fx').innerHTML=F2.map((f,n)=>{const H=L.T[L.idx[f[0]]],A=L.T[L.idx[f[1]]];return `<div class="wir" data-n="${n}"><span class="m">${esc(H.name)} <span class="v">v</span> ${esc(A.name)}</span><div class="seg" role="group" aria-label="${esc(H.name+' v '+A.name)}"><button type="button" data-r="" aria-pressed="true">—</button><button type="button" data-r="h" aria-pressed="false">${esc(H.abbr)} win</button><button type="button" data-r="d" aria-pressed="false">Draw</button><button type="button" data-r="a" aria-pressed="false">${esc(A.abbr)} win</button></div></div>`}).join('')||'<p class="mut">No fixtures left.</p>';
+ $('#wi-res').innerHTML='';$('#wi-go').disabled=true;$('#wi-msg').textContent='Pick at least one result.';
+}
+$('#wi-fx').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;const row=b.closest('.wir'),n=+row.dataset.n;row.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.r)WI[n]=b.dataset.r;else delete WI[n];const k=Object.keys(WI).length;$('#wi-go').disabled=!k;$('#wi-msg').textContent=k?`${k} result${k>1?'s':''} fixed. Scorelines are set at 1–0, 1–1 or 0–1.`:'Pick at least one result.'});
+$('#wi-clr').addEventListener('click',whatif);
+$('#wi-go').addEventListener('click',()=>{
+ const F2=L.f.slice(0,10),list=Object.entries(WI).map(([n,r])=>{const f=F2[+n];return[f[0],f[1],r==='h'?1:r==='d'?1:0,r==='h'?0:r==='d'?1:1]});
+ const b=$('#wi-go');b.disabled=true;$('#wi-msg').textContent='Replaying 10,000 seasons…';
+ setTimeout(()=>{const L2=MODEL.whatIf(L.key,list);b.disabled=false;if(!L2)return;const by={};L2.T.forEach(t=>by[t.abbr]=t);
+  const rows=L.T.map(t=>{const u=by[t.abbr],d=[u.title-t.title,u.top4-t.top4,(u.drop+(u.po||0))-(t.drop+(t.po||0))];return{t,u,d,m:Math.max(...d.map(Math.abs))}}).filter(r=>r.m>=.005).sort((a,b)=>b.m-a.m).slice(0,10);
+  const cell=(a,b)=>{const d=Math.round((b-a)*1000)/10;return `<td>${fp(a)} → <b>${fp(b)}</b>${Math.abs(d)>=.5?` <span class="${d>0?'up':'dn'}">${d>0?'+':'−'}${Math.abs(d).toFixed(1)}</span>`:''}</td>`};
+  $('#wi-msg').textContent=`${list.length} result${list.length>1?'s':''} locked in. Changes of at least half a point, biggest first.`;
+  $('#wi-res').innerHTML=rows.length?`<div class="scroll"><table class="wit"><thead><tr><th style="text-align:left">Club</th><th>Title</th><th>Top ${L.top}</th><th>Drop</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="tl">${esc(r.t.name)}</td>${cell(r.t.title,r.u.title)}${cell(r.t.top4,r.u.top4)}${cell(r.t.drop+(r.t.po||0),r.u.drop+(r.u.po||0))}</tr>`).join('')}</tbody></table></div><p class="mut">One result rarely moves a season by much: that is the point of seeing it.</p>`:'<p class="mut">No club moves by half a point or more.</p>';
+ },30);
+});
+
 /* L'outil se note lui-même */
 let evTimer=0;
 function evaluation(){
@@ -155,7 +192,7 @@ function set(k){
  if(!byKey[k]||(L&&L.key===k))return;L=byKey[k];
  head();heat();const rows=fixtures();sel();
  const pick=rows.slice().sort((a,b)=>Math.min(L.T[b.i].r,L.T[b.j].r)-Math.min(L.T[a.i].r,L.T[a.j].r))[0];
- setLab(pick?pick.i:0,pick?pick.j:1);table();europe();last();importUI();skyline();evaluation();
+ setLab(pick?pick.i:0,pick?pick.j:1);table();europe();last();importUI();skyline();evaluation();whatif();club();
 }
 function go(k){set(k);if(location.hash!=='#matchday-'+k){try{location.hash='matchday-'+k}catch(e){}}}
 

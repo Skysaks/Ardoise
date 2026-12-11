@@ -23,12 +23,14 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 - Chaque match restant du calendrier officiel simulé score par score, 10 000 saisons par championnat ; la différence de buts départage.
 - **Skyline 3D** : clubs en lignes, places finales en colonnes, hauteur = probabilité. Orbite à la souris, infobulle au survol.
 - **Le modèle se note lui-même** : avant chaque journée, il est réajusté sur les seuls résultats connus et ses prévisions sont comparées à la réalité (log loss, RPS, graphique de calibration) face à une référence naïve.
+- **Et si ?** : fixer le résultat d’un ou plusieurs des prochains matchs et rejouer la saison 10 000 fois ; les clubs dont les chances bougent d’au moins un demi-point s’affichent, du plus touché au moins touché. Rien n’est enregistré.
+- **Focus club** : distribution des places finales, points attendus sur les matchs restants, fourchette de points, calendrier restant match par match avec probabilités, les trois matchs les plus difficiles.
 - **Ajout de résultats** : coller « Arsenal 2-0 Chelsea » met la prévision à jour dans le navigateur ; un match déjà présent dans les données n’est jamais compté deux fois.
 - Laboratoire de match (probabilités, xG, grille des scores), table de puissance (forme, xG pour/contre, fourchette de points), carte à partager.
 
 **Tactique** — 19 systèmes : 15 modernes (dont 4-3-2-1, 4-4-1-1, 4-2-2-2, 3-4-1-2, 3-1-4-2) et 4 historiques (pyramide 2-3-5, WM, MM, 4-2-4 de 1958).
 - Modèle structurel par zones (15 zones, qui peut atteindre chaque zone en premier), avec et sans ballon ; un gardien qui sort de son but compte comme joueur de champ.
-- **Labo d’innovation** : 18 innovations de rôle et d’équipe (latéral inversé, défenseur central qui monte au milieu, faux 9, attaquants intérieurs, mezzala, pivot qui décroche entre les centraux, gardien relanceur, attirer le pressing, défense de repli 2 + 3, surcharger pour isoler, cinq sur la dernière ligne, pressing individuel haut, bloc médian, bloc bas, piège sur la touche…). Jusqu’à trois combinées : joueurs déplacés, chiffres avant / après (surnombres par tiers, couloirs occupés, présence dans la surface, joueurs derrière le ballon, hauteur et largeur du bloc, avantage du duel), puis les conséquences : ce qu’on gagne, ce qu’on cède, le profil de joueur, la consigne, l’exercice, la réponse adverse, où on l’a vu. Applicable au tableau en un clic.
+- **Labo d’innovation** : 18 innovations de rôle et d’équipe (latéral inversé, défenseur central qui monte au milieu, faux 9, attaquants intérieurs, mezzala, pivot qui décroche entre les centraux, gardien relanceur, attirer le pressing, défense de repli 2 + 3, surcharger pour isoler, cinq sur la dernière ligne, pressing individuel haut, bloc médian, bloc bas, piège sur la touche…). Jusqu’à trois combinées : joueurs déplacés, chiffres avant / après (surnombres par tiers, couloirs occupés, présence dans la surface, joueurs derrière le ballon, hauteur et largeur du bloc, zones atteintes en premier, avantage du duel), puis les conséquences : ce qu’on gagne, ce qu’on cède, le profil de joueur, la consigne, l’exercice, la réponse adverse, où on l’a vu. Applicable au tableau en un clic.
 - **Terrain 3D** : chaque zone s’élève du côté qui y a le surnombre.
 - Systèmes qui contrent, matrice des affrontements, plan de match, semaine d’entraînement, cas historiques, positions modifiables à la souris.
 
@@ -56,7 +58,8 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
   - exercices sur le terrain générés à l’infini par le modèle structurel : trouver la zone en surnombre, repérer la zone menacée, choisir le système qui contre, prédire l’effet d’une innovation ; score et série ;
   - 8 situations de match à trancher dans la peau de l’analyste, de l’entraîneur ou du manager (0–1 à la mi-temps face à un pressing haut, casser un bloc bas, recruter un attaquant, sélectionner des U13…), avec la justification de chaque option ;
   - 48 termes en cartes à répétition espacée (boîtes de Leitner) ;
-  - révision des questions manquées, les plus ratées d’abord.
+  - révision des questions manquées, les plus ratées d’abord ;
+  - séance du jour (une leçon, cinq exercices, dix cartes) et série de jours consécutifs.
 - Contrôle final de 15 questions tirées au sort parmi 72 ; à 80 %, un relevé de fin de parcours téléchargeable, présenté comme auto-évaluation, pas comme un diplôme.
 
 | Tactique : labo d’innovation | Académie : une leçon |
@@ -66,9 +69,13 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 | ![Situation de match : 0–1 à la mi-temps face à un pressing haut](docs/captures/academie-pratique.png) | ![Rapport du carnet de match sur des données de démonstration](docs/captures/carnet-rapport.png) |
 
 
-| Prévisions : skyline 3D | Tactique : terrain des surnombres |
+| Prévisions : et si ? | Prévisions : skyline 3D |
 |---|---|
-| ![Skyline 3D des places finales](docs/captures/previsions-skyline.png) | ![Terrain 3D des surnombres, 3-5-2 contre 4-2-3-1](docs/captures/tactique-terrain.png) |
+| ![Scénario : un résultat fixé, la saison rejouée](docs/captures/previsions-scenario.png) | ![Skyline 3D des places finales](docs/captures/previsions-skyline.png) |
+
+| Tactique : terrain des surnombres | |
+|---|---|
+| ![Terrain 3D des surnombres, 3-5-2 contre 4-2-3-1](docs/captures/tactique-terrain.png) | |
 | **Mouvement : stade 3D** | **Studio : replay 3D** |
 | ![Laboratoire de mouvement dans le stade 3D](docs/captures/mouvement-stade.png) | ![Gabarit de replay en stade 3D](docs/captures/studio-3d.png) |
 

@@ -228,6 +228,33 @@
                 ]
               }
             ]
+          },
+          {
+            "name": "prévisions : scénario et focus club",
+            "steps": [
+              {
+                "click": ".topnav [data-app=matchday]",
+                "see": "#app-matchday #wi-fx .wir"
+              },
+              {
+                "click": "#app-matchday #wi-fx .wir [data-r=h]",
+                "see": "#app-matchday #wi-go:not([disabled])"
+              },
+              {
+                "click": "#app-matchday #wi-go",
+                "text": [
+                  "#app-matchday #wi-msg",
+                  "locked in"
+                ]
+              },
+              {
+                "click": "#app-matchday #pt td.tl",
+                "text": [
+                  "#app-matchday #cl-h",
+                  "Club focus:"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -407,6 +434,28 @@
               {
                 "eval": "scrollTo(0,0)",
                 "wait": 300
+              }
+            ]
+          },
+          {
+            "file": "previsions-scenario.png",
+            "height": 1000,
+            "steps": [
+              {
+                "eval": "location.hash='matchday'",
+                "wait": 2500
+              },
+              {
+                "click": "#app-matchday #wi-fx .wir [data-r=h]",
+                "wait": 200
+              },
+              {
+                "click": "#app-matchday #wi-go",
+                "wait": 2000
+              },
+              {
+                "eval": "document.getElementById('whatif').scrollIntoView()",
+                "wait": 500
               }
             ]
           }
