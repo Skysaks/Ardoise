@@ -38,9 +38,16 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 - **Stade 3D** de nuit, éclairé par quatre pylônes : caméras diffusion, tactique, zénithale et **vue du joueur** (la tête du joueur sélectionné, regard vers le ballon).
 - Éditeur de situations, quiz « où doit-il aller ? », import / export.
 
-**Studio** — 18 gabarits en quatre formats (4:5, 1:1, 9:16, 16:9), en image, carrousel ou vidéo.
+**Studio** — 21 gabarits, pensés plateforme par plateforme.
+- **Neuf destinations** : Instagram (post, carrousel jusqu’à 20 visuels, Reel, story), TikTok (vidéo, carrousel photo), YouTube (Short, miniature 1280 × 720, vidéo, post communauté), X, LinkedIn (document PDF, image), Threads, Bluesky, Facebook, newsletter. Chaque format affiche ses limites (taille, caractères, nombre de visuels, durée vidéo).
+- **Zones de sécurité** : en 9:16, la mise en page s’écarte d’elle-même des boutons de TikTok, des Reels, des Shorts ou des stories, et un calque (jamais exporté) montre l’interface de l’appli par-dessus l’aperçu, avec le recadrage 3:4 de la grille Instagram et la durée affichée sur une miniature YouTube.
+- **Textes par plateforme**, tirés des mêmes chiffres que le visuel : légende Instagram (et premier commentaire pour les hashtags), légende TikTok, texte à l’écran et script minuté, titre / description / tags YouTube, post et fil X numéroté, sondage, post LinkedIn et titre de document, Threads, Bluesky, Facebook, objet et paragraphe de newsletter, texte alternatif. Compteurs, part visible avant « plus », textes modifiables avant copie, tout en un fichier `.md`.
+- **Voix** : ton (neutre, expert, pédago, fan, percutant), dose d’emoji, nombre de hashtags et vos propres hashtags, appel à l’action (automatique selon la plateforme ou au choix), tutoiement ou vouvoiement, signature, lien.
+- **Kit de marque** : nom, pseudo, logo importé, thème (dont un thème sur mesure), couleur d’accent, police des titres, motif de fond ; plusieurs kits enregistrés, exportables et importables en JSON.
+- **Nouveaux gabarits** : **miniature** (à partir de n’importe quel sujet, gros titre et pastille), **sondage** (1, N, 2 puis la réponse du modèle), **chiffre clé** (un nombre fort tiré des modèles).
+- **Exports** : PNG (ou JPEG pour une miniature), ZIP des visuels, **PDF pour les documents LinkedIn**, **vidéo diaporama** avec barre de progression, vidéo des animations, **kit complet** (visuels, textes, PDF).
+- **Semaine de contenu** : un clic prépare sept publications pour la semaine suivante, chacune au format de sa plateforme principale, avec les textes de toutes les plateformes et un calendrier CSV.
 - Trois gabarits 3D rendus dans le visuel : **replay en stade 3D**, **skyline de saison**, **carte des surnombres**.
-- Couverture et dernière page, accroches, légendes Instagram / LinkedIn, post X, paragraphe de newsletter, script de voix off ; export PNG, ZIP et vidéo.
 
 **Carnet de match** — analyser un match en direct ou en vidéo.
 - Un clic par événement, pour chaque équipe : but, tir dans la surface ou de loin, occasion selon son origine (centre en retrait, centre, passe en profondeur, combinaison, contre-attaque, coup de pied arrêté, action individuelle), récupération par tiers, corner, coup franc, pressing gagnant ou contourné. Raccourcis clavier pour les plus fréquents, chronomètre par mi-temps, annulation.
@@ -87,13 +94,17 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 |---|---|
 | <img src="docs/captures/index-mobile.png" alt="Accueil sur téléphone" width="300"> | ![Palette de commandes : 352 v 4231](docs/captures/palette.png) |
 
+| Studio : TikTok et ses zones masquées | Studio : miniature YouTube |
+|---|---|
+| ![Prévision au format TikTok avec l’interface de l’appli en calque](docs/captures/studio-plateformes.png) | ![Miniature YouTube générée à partir d’une prévision](docs/captures/studio-miniature.png) |
+
 | Causerie (mode présentation) | Interface en français |
 |---|---|
 | ![Causerie : les surnombres avec le ballon](docs/captures/causerie.png) | ![Académie en français](docs/captures/interface-fr.png) |
 
 ## Langues
 
-Interface en **français** et en **anglais**, choisie selon la langue du navigateur et modifiable à tout moment (bouton FR / EN de la barre, ou la palette). Sont traduits : la navigation et tous les écrans, les 36 leçons, les quiz, les 8 situations de match, les 48 termes, la frise, les 18 innovations et leurs fiches, les parades des 19 systèmes, les cas historiques, le plan de match et la semaine d’entraînement, les rôles et les 8 situations du labo de mouvement, les textes du carnet et ses exports, le relevé de l’académie. Les bonnes réponses et les notes des options sont les mêmes dans les deux langues (vérifié par les tests).
+Interface en **français** et en **anglais**, choisie selon la langue du navigateur et modifiable à tout moment (bouton FR / EN de la barre, ou la palette). Sont traduits : la navigation et tous les écrans, les 36 leçons, les quiz, les 8 situations de match, les 48 termes, la frise, les 18 innovations et leurs fiches, les parades des 19 systèmes, les cas historiques, le plan de match et la semaine d’entraînement, les rôles et les 8 situations du labo de mouvement, les textes du carnet et ses exports, le relevé de l’académie, et tous les textes et visuels du Studio. Les bonnes réponses et les notes des options sont les mêmes dans les deux langues (vérifié par les tests).
 
 ## Les données
 
@@ -129,13 +140,13 @@ src/
   styles/             polices, coquille, une feuille par outil, 3D, palette
   js/coque/           état partagé, langue (05), palette de commandes, causerie (82), traduction de l’interface (85), routeur
   js/coeur/           données, modèle de prévision, modèle structurel, coaching, moteur de mouvement,
-                      innovations (07), contenu de l’académie (08, 09), versions françaises des contenus (10 à 14)
+                      innovations (07), contenu de l’académie (08, 09), versions françaises des contenus (10 à 14), diffusion par plateforme (15)
   js/3d/stade.js      moteur 3D partagé : stade, joueurs, ballon, flèches, colonnes, skyline, caméras
   js/apps/            accueil, prévisions, tactique (avec le labo d’innovation), mouvement, studio, carnet, académie
   vendor/three.min.js sous-ensemble de three.js r187 (licence MIT)
   fonts/              Barlow Condensed, Source Sans 3, IBM Plex Mono (woff2, sous-ensemble latin)
 donnees/              référentiel des clubs, saison openfootball brute
-dist/ardoise.html     fichier construit, autonome (≈ 1,5 Mo)
+dist/ardoise.html     fichier construit, autonome (≈ 1,6 Mo)
 scripts/              build, vérification, données, build privé, serveur, captures, site, three.js
 tests/                build et cœur de calcul (node:test), parcours de bout en bout (Playwright)
 docs/                 architecture, données, captures, licences
@@ -156,7 +167,8 @@ docs/                 architecture, données, captures, licences
 - Le moteur de mouvement est un modèle d’enseignement fondé sur des règles, pas des données de suivi.
 - Les pistes du carnet sont des règles empiriques fondées sur des comptages : elles indiquent quoi vérifier en vidéo, pas des conclusions.
 - Le labo d’innovation mesure des surnombres théoriques : il ignore l’intensité, la qualité des joueurs et la réaction de l’adversaire. Un score en baisse peut rester le bon choix ; les fiches de conséquences le disent.
-- Les textes générés par le Studio (visuels, légendes, posts, scripts de voix off) restent en anglais, même en interface française. Les règles de diplômes citées par l’académie sont celles de la FFF et peuvent évoluer.
+- Les limites et zones masquées des plateformes ont été relevées le 11 décembre 2026 ; elles changent, et les zones varient selon l’appareil et la longueur de la légende. Le Studio les donne comme repères. Les règles de diplômes citées par l’académie sont celles de la FFF et peuvent évoluer.
+- Le Studio ne publie rien lui-même : il prépare visuels, vidéos, PDF et textes à publier depuis chaque application.
 - Les vidéos du Studio dépendent de `MediaRecorder` (MP4 ou WebM selon le navigateur).
 
 ## Licence

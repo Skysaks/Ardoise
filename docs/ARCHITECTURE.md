@@ -34,6 +34,7 @@ src/js/**/*.js ─────┘     • commentaire <!--instantane--> laissé 
 | | `08-academie.js` | `ACAD` : parcours, modules, leçons, quiz, frise des innovations |
 | | `09-academie-plus.js` | quatre modules de plus, glossaire, cas de décision |
 | | `10` à `14-fr-*.js` | versions françaises des contenus, appliquées seulement si `ARDOISE.lang === 'fr'` |
+| | `15-diffusion.js` | `DIFF` : formats et limites de chaque plateforme, zones masquées, rédaction par plateforme, PDF |
 | Moteur 3D | `js/3d/stade.js` | `A3D.Stadium`, `A3D.Skyline` |
 | Outils | `js/apps/accueil.js` … `studio.js`, `academie.js`, `carnet.js` | un bloc `{ … }` par outil, limité à sa section (`#app-…`) |
 | Coquille | `js/coque/80-palette.js`, `82-presentation.js`, `85-traduction.js`, `90-routeur.js` | palette de commandes, causerie, traduction de l’interface, routeur à transitions de vue |
@@ -71,7 +72,15 @@ Trois couches, chacune là où elle coûte le moins :
 2. **Phrases générées** : les outils écrivent `tr(anglais, français)` là où une phrase dépend des chiffres (titres des prévisions, plan de match, rapport du carnet, quiz du labo de mouvement, exports PNG et Markdown). Les étiquettes internes (`lab` des zones, par exemple) restent en anglais : seule leur présentation change.
 3. **Interface fixe** (`coque/85-traduction.js`) : dictionnaire de libellés exacts et quelques règles par expression régulière, appliqués au chargement puis à chaque ajout dans le DOM (observateur de mutations regroupé par image). Texte, `placeholder`, `aria-label` et `title`.
 
-Le choix vient de `localStorage` (`ardoise.langue`), sinon de la langue du navigateur ; changer de langue recharge la page. Les tests de bout en bout fixent l’anglais par défaut (le navigateur de test est en `fr-FR`) et ont leurs propres parcours en français. Limite : les textes générés par le Studio restent en anglais.
+Le choix vient de `localStorage` (`ardoise.langue`), sinon de la langue du navigateur ; changer de langue recharge la page. Les tests de bout en bout fixent l’anglais par défaut (le navigateur de test est en `fr-FR`) et ont leurs propres parcours en français.
+
+## Diffusion (`15-diffusion.js`, `apps/studio.js`)
+
+Le Studio garde quatre formats de dessin (4:5, 1:1, 9:16, 16:9) ; chaque format de plateforme en choisit un, plus éventuellement une taille d’export (miniature YouTube 1280 × 720, image X 1600 × 900) et une zone masquée. En 9:16, `region()`, `chrome()` et `BOT()` lisent cette zone (`SZ()`) : titres, pied de page et marges droites s’écartent des boutons de l’appli sans que les gabarits changent. Le calque d’aperçu (`#ov`) dessine l’interface par-dessus, sur un canevas à part qui n’est jamais exporté.
+
+Les textes partent d’un seul « brief » par gabarit (`text()` : légende longue, post court, paragraphe de newsletter, script, sondage, source) et de ses accroches (`hooks()`). `DIFF.parse()` y retrouve accroche, corps, question, appel à l’action et hashtags ; `DIFF.compose()` réassemble selon la plateforme et les réglages de voix, puis ne raccourcit que le corps si la limite est dépassée. Les règles sont déterministes et testées dans Node (limites respectées sur toutes les plateformes, fils numérotés de 280 caractères, chapitres YouTube valides, PDF dont la table de références pointe juste).
+
+Le PDF est écrit à la main : une image JPEG par page (`/DCTDecode`), sans bibliothèque. La vidéo diaporama et la semaine de contenu réutilisent le rendu des visuels ; la semaine change l’état du Studio le temps de l’export, puis le rétablit.
 
 ## Causerie (`coque/82-presentation.js`)
 

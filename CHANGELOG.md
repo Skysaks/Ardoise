@@ -2,6 +2,25 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [2.6.0] — 2026-12-12
+
+### Ajouté
+
+- **Studio multi-plateforme** : Instagram, TikTok, YouTube, X, LinkedIn, Threads, Bluesky, Facebook et newsletter, chacun avec ses formats, tailles d’export et limites.
+- Zones masquées par l’interface des applis (TikTok, Reels, Shorts, stories) respectées par la mise en page, et calque d’aperçu de l’interface, du recadrage de la grille Instagram et de la durée d’une miniature YouTube.
+- Textes par plateforme : légendes, premier commentaire, texte à l’écran, scripts minutés, titre, description et tags YouTube, fils X numérotés, sondages, post LinkedIn, texte alternatif ; compteurs, partie visible, édition avant copie, export Markdown.
+- Voix : ton, emoji, hashtags (dont les vôtres), appel à l’action, tutoiement ou vouvoiement, signature, lien.
+- Kit de marque : logo importé, thème sur mesure, police des titres, motif de fond, kits multiples exportables en JSON.
+- Gabarits **miniature**, **sondage** et **chiffre clé** (21 au total).
+- Exports : PDF pour les documents LinkedIn, vidéo diaporama, kit complet, JPEG pour les miniatures.
+- **Semaine de contenu** : sept publications prêtes avec textes et calendrier CSV.
+- Tests : module de diffusion (limites, hashtags, fils, chapitres, zones, PDF, ton) et parcours du Studio en anglais et en français.
+
+### Modifié
+
+- Tous les textes et visuels du Studio sont en français quand l’interface l’est.
+- Budget de taille porté à 1 800 Ko.
+
 ## [2.5.0] — 2026-12-11
 
 ### Ajouté
@@ -14,10 +33,6 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Ver
 
 - Le plan de match indique le nombre réel de systèmes modernes comparés (15).
 - Captures : causerie et interface française.
-
-### Limites
-
-- Les textes générés par le Studio restent en anglais.
 
 ## [2.4.0] — 2026-12-11
 

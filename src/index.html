@@ -45,7 +45,7 @@
    <a class="tool" href="#matchday"><b>Forecasts</b><span>Attack and defence ratings from goals, every remaining fixture simulated 10,000 times, a 3D skyline of the table.</span><i>Open →</i></a>
    <a class="tool" href="#coach"><b>Tactics</b><span>Nineteen systems, an innovation lab for roles and pressing, overloads in a 3D terrain, game plans and the training week.</span><i>Open →</i></a>
    <a class="tool" href="#lab"><b>Movement</b><span>Twenty-four roles across eight situations, in 2D or in a floodlit 3D stadium, down to a player's eye view.</span><i>Open →</i></a>
-   <a class="tool" href="#studio"><b>Studio</b><span>Eighteen templates, 3D scenes included: slides, carousels and videos with the words to post.</span><i>Open →</i></a>
+   <a class="tool" href="#studio"><b>Studio</b><span>Twenty-one templates for Instagram, TikTok, YouTube, X, LinkedIn and more: each format, its safe zones, your brand kit, and the text cut to each platform.</span><i>Open →</i></a>
    <a class="tool" href="#notes"><b>Notebook</b><span>Tag a match live in one click per event, watch the momentum, get the report by moment, half-time points and a share card.</span><i>Open →</i></a>
    <a class="tool hi" href="#academy"><b>Academy</b><span>Twelve modules, 36 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.</span><i>Learn →</i></a>
   </div>
@@ -343,16 +343,17 @@
   <div>
    <div class="tp" id="tp"></div>
    <div class="panel"><h3>Content</h3><div id="ctl"></div></div>
+   <div class="panel" id="pfp"></div>
    <div class="panel" id="xc"><h3>Carousel extras</h3><label style="display:flex;gap:8px;align-items:center;min-height:36px"><input type="checkbox" id="xcv"> Cover slide with a hook</label><input type="text" id="xh" placeholder="Your hook (blank: the first hook idea)" maxlength="110"><label style="display:flex;gap:8px;align-items:center;min-height:36px;margin-top:8px"><input type="checkbox" id="xcl"> Closing slide with a call to action</label><input type="text" id="xa" placeholder="Your call to action (blank: follow prompt)" maxlength="90"></div>
-   <div class="panel"><h3>Format</h3><div class="seg" id="fmt"><button type="button" data-v="P">Portrait 4:5</button><button type="button" data-v="S">Square</button><button type="button" data-v="V">Story 9:16</button><button type="button" data-v="L">Landscape</button></div></div>
-   <div class="panel"><h3>Brand</h3><div class="row2"><div><label class="f" for="bn" style="margin-top:0">Name</label><input type="text" id="bn" maxlength="28"></div><div><label class="f" for="bh" style="margin-top:0">Handle</label><input type="text" id="bh" maxlength="28"></div></div>
-    <label class="f">Theme</label><div class="seg" id="thm"><button type="button" data-v="pitch">Pitch</button><button type="button" data-v="night">Night</button><button type="button" data-v="chalk">Chalk</button></div>
-    <label class="f" for="ac">Accent colour</label><input type="color" id="ac" style="width:64px;height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--card);padding:2px"></div>
+   <div class="panel" id="vox"></div>
+   <div class="panel" id="brp"></div>
   </div>
   <div>
-   <div class="pv"><canvas id="cv" width="1080" height="1350" role="img" aria-label="Post preview"></canvas></div>
+   <div class="pv"><div class="cvw"><canvas id="cv" width="1080" height="1350" role="img" aria-label="Post preview"></canvas><canvas id="ov" width="1080" height="1350" aria-hidden="true"></canvas></div></div>
+   <label class="chk ovl"><input type="checkbox" id="ovt"> Show the platform’s interface</label>
    <div class="strip" id="strip" aria-label="Slides"></div>
-   <div class="acts"><button class="btn pri" id="dp" type="button">Download this slide</button><button class="btn" id="dz" type="button">Download all slides (ZIP)</button><button class="btn" id="pa" type="button" hidden>Play animation</button><button class="btn" id="dv" type="button" hidden>Record video</button><span id="status" aria-live="polite"></span></div>
+   <div class="acts"><button class="btn pri" id="dp" type="button">Download this slide</button><button class="btn" id="dz" type="button">Download all slides (ZIP)</button><button class="btn" id="pa" type="button" hidden>Play animation</button><button class="btn" id="dv" type="button" hidden>Record video</button><button class="btn" id="dsv" type="button" hidden>Slideshow video</button><button class="btn" id="dpdf" type="button" hidden>PDF (LinkedIn document)</button><button class="btn" id="dkit" type="button">Full kit (ZIP)</button><span id="status" aria-live="polite"></span></div>
+   <div class="wk"><div><b>Content week</b><span>Seven posts for next week, one per day, each in the right format for its platform, with every text and a calendar.</span></div><button class="btn pri" id="dweek" type="button">Prepare the week (ZIP)</button></div>
   </div>
  </div>
 </div></header>
@@ -360,8 +361,10 @@
 
 <section class="band" style="border-top:1px solid var(--rule)"><div class="in">
  <h2>The words that go with it</h2>
- <p style="color:var(--mut);margin:6px 0 18px;max-width:72ch">Written from the same numbers as the graphic. Edit them in your own voice before posting.</p>
- <div class="tx" id="tx"></div>
+ <p style="color:var(--mut);margin:6px 0 14px;max-width:80ch">Written from the same numbers as the graphic, cut to each platform’s limits, in the voice set on the left. The part shown before “more” is in full colour. Click a text to edit it before copying.</p>
+ <div class="plats" id="ptabs" role="group" aria-label="Platform"></div>
+ <div class="tx" id="tx" style="margin-top:14px"></div>
+ <div class="acts" style="margin-top:14px"><button class="btn" id="cpall" type="button">Copy all platforms</button><button class="btn" id="mdall" type="button">Download all texts (.md)</button></div>
 </div></section>
 <footer class="band"><div class="in">
  <p>Every figure comes from the three tools: the goal-based forecast and 10,000 simulated seasons (open data from openfootball, public domain), the structural formation model, and the rule-based movement engine. Graphics say what they are: forecasts and teaching models, not certainties.</p>
@@ -393,6 +396,7 @@
 <script src="js/coeur/12-fr-outils.js" data-bundle="coeur"></script>
 <script src="js/coeur/13-fr-coaching.js" data-bundle="coeur"></script>
 <script src="js/coeur/14-fr-mouvement.js" data-bundle="coeur"></script>
+<script src="js/coeur/15-diffusion.js" data-bundle="coeur"></script>
 <script src="js/3d/stade.js"></script>
 <script src="js/apps/accueil.js"></script>
 <script src="js/apps/previsions.js"></script>

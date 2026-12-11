@@ -2,7 +2,7 @@
   "name": "Ardoise",
   "repo": "Skysaks/Ardoise",
   "lang": "fr",
-  "budgetKo": 1600,
+  "budgetKo": 1800,
   "pages": [
     {
       "src": "src/index.html",
@@ -294,8 +294,14 @@
             "name": "langue : bascule de l’anglais au français",
             "steps": [
               {
+                "see": "#app-home"
+              },
+              {
+                "wait": 1500
+              },
+              {
                 "click": "#lang-btn",
-                "wait": 800
+                "wait": 2500
               },
               {
                 "text": [
@@ -356,6 +362,78 @@
               {
                 "press": "Escape",
                 "wait": 300
+              }
+            ]
+          },
+          {
+            "name": "studio : plateformes, textes et kit de marque",
+            "steps": [
+              {
+                "click": ".topnav [data-app=studio]",
+                "see": "#app-studio #cv"
+              },
+              {
+                "click": "#app-studio #pfp [data-plat=tt]",
+                "text": [
+                  "#app-studio #h1",
+                  "TikTok"
+                ]
+              },
+              {
+                "see": "#app-studio #tx #t_script"
+              },
+              {
+                "click": "#app-studio #ptabs [data-tp=x]",
+                "see": "#app-studio #tx #t_post"
+              },
+              {
+                "click": "#app-studio #tp [data-t=thumb]",
+                "text": [
+                  "#app-studio #h1",
+                  "YouTube"
+                ]
+              },
+              {
+                "click": "#app-studio #tp [data-t=stat]",
+                "see": "#app-studio #cv"
+              },
+              {
+                "click": "#app-studio #vox [data-s2=tone] [data-v=punchy]",
+                "see": "#app-studio #tx pre"
+              },
+              {
+                "click": "#app-studio #brp [data-s2=theme] [data-v=custom]",
+                "see": "#app-studio #brp input[data-b=cbg]"
+              }
+            ]
+          },
+          {
+            "name": "studio en français : textes par plateforme",
+            "lang": "fr",
+            "steps": [
+              {
+                "click": ".topnav [data-app=studio]",
+                "see": "#app-studio #cv"
+              },
+              {
+                "click": "#app-studio #pfp [data-plat=yt]",
+                "text": [
+                  "#app-studio #h1",
+                  "YouTube"
+                ]
+              },
+              {
+                "text": [
+                  "#app-studio #tx",
+                  "Titre"
+                ]
+              },
+              {
+                "click": "#app-studio #tp [data-t=poll]",
+                "text": [
+                  "#app-studio #h1",
+                  "Sondage"
+                ]
               }
             ]
           }
@@ -588,6 +666,47 @@
               {
                 "eval": "location.hash='academy'",
                 "wait": 1500
+              }
+            ]
+          },
+          {
+            "file": "studio-plateformes.png",
+            "height": 1000,
+            "steps": [
+              {
+                "eval": "location.hash='studio'",
+                "wait": 1800
+              },
+              {
+                "click": "#app-studio #tp [data-t=forecast]",
+                "wait": 300
+              },
+              {
+                "click": "#app-studio #pfp [data-plat=tt]",
+                "wait": 800
+              },
+              {
+                "eval": "document.querySelector('#app-studio .sw').scrollIntoView({block:'start'});window.scrollBy(0,-70)",
+                "wait": 500
+              }
+            ]
+          },
+          {
+            "file": "studio-miniature.png",
+            "height": 1000,
+            "lang": "fr",
+            "steps": [
+              {
+                "eval": "location.hash='studio'",
+                "wait": 1800
+              },
+              {
+                "click": "#app-studio #tp [data-t=thumb]",
+                "wait": 1200
+              },
+              {
+                "eval": "document.querySelector('#app-studio .sw').scrollIntoView({block:'start'});window.scrollBy(0,-70)",
+                "wait": 500
               }
             ]
           }

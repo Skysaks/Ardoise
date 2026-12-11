@@ -22,7 +22,7 @@
     'Open →': 'Ouvrir →', 'Learn →': 'Apprendre →',
     'Nineteen systems, an innovation lab for roles and pressing, overloads in a 3D terrain, game plans and the training week.': 'Dix-neuf systèmes, un labo d’innovation pour les rôles et le pressing, les surnombres en relief 3D, plans de match et semaine d’entraînement.',
     'Twenty-four roles across eight situations, in 2D or in a floodlit 3D stadium, down to a player\'s eye view.': 'Vingt-quatre rôles dans huit situations, en 2D ou dans un stade 3D éclairé, jusqu’à la vue du joueur.',
-    'Eighteen templates, 3D scenes included: slides, carousels and videos with the words to post.': 'Dix-huit gabarits, scènes 3D comprises : visuels, carrousels et vidéos, avec le texte à publier.',
+    'Twenty-one templates for Instagram, TikTok, YouTube, X, LinkedIn and more: each format, its safe zones, your brand kit, and the text cut to each platform.': 'Vingt et un gabarits pour Instagram, TikTok, YouTube, X, LinkedIn et d’autres : chaque format, ses zones de sécurité, ton kit de marque, et le texte taillé pour chaque plateforme.',
     'Tag a match live in one click per event, watch the momentum, get the report by moment, half-time points and a share card.': 'Tague un match en direct, un clic par événement : élan du match, rapport par temps de jeu, points de mi-temps et visuel à partager.',
     'Twelve modules, 36 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.': 'Douze modules, 36 leçons, exercices sur le terrain, situations de match et cartes : l’analyse du football et ce qu’elle change pour les analystes, entraîneurs et managers.',
     'For coaches': 'Pour les entraîneurs', 'For analysts': 'Pour les analystes', 'For creators': 'Pour les créateurs',
@@ -146,6 +146,10 @@
     'A club, a system, “352 v 4231”, a template…': 'Un club, un système, « 352 v 4231 », un gabarit…', 'Search everything ': 'Tout rechercher',
     'You ↓ · Them →': 'Toi ↓ · Eux →', 'Transitions': 'Transitions', 'Copied': 'Copié', 'Copy plan': 'Copier le plan', 'Load on board': 'Charger sur le tableau',
     'Present to the squad': 'Présenter au groupe', 'Team talk: present to the squad': 'Causerie : présenter au groupe',
+    'Show the platform’s interface': 'Afficher l’interface de la plateforme', 'Slideshow video': 'Vidéo diaporama', 'PDF (LinkedIn document)': 'PDF (document LinkedIn)', 'Full kit (ZIP)': 'Kit complet (ZIP)',
+    'Content week': 'Semaine de contenu', 'Seven posts for next week, one per day, each in the right format for its platform, with every text and a calendar.': 'Sept publications pour la semaine prochaine, une par jour, chacune au bon format pour sa plateforme, avec tous les textes et un calendrier.', 'Prepare the week (ZIP)': 'Préparer la semaine (ZIP)',
+    'Written from the same numbers as the graphic, cut to each platform’s limits, in the voice set on the left. The part shown before “more” is in full colour. Click a text to edit it before copying.': 'Rédigés à partir des mêmes chiffres que le visuel, taillés aux limites de chaque plateforme, dans la voix réglée à gauche. La partie visible avant « plus » est en couleur pleine. Cliquez sur un texte pour le modifier avant de le copier.',
+    'Copy all platforms': 'Copier toutes les plateformes', 'Download all texts (.md)': 'Télécharger tous les textes (.md)', 'Platform': 'Plateforme', 'Post preview': 'Aperçu de la publication',
     // Palette
     'Go to': 'Aller à', 'Tool': 'Outil', 'System': 'Système', 'Situation': 'Situation', 'Template': 'Gabarit', 'Innovation': 'Innovation', 'Lesson': 'Leçon', 'Term': 'Terme', 'Match-up': 'Duel',
     'Match notebook': 'Carnet de match', 'Notebook demo match': 'Match de démonstration du carnet', 'Innovation lab': 'Labo d’innovation',
@@ -234,8 +238,6 @@
   }
   document.title = D[document.title] || document.title;
   var md = document.querySelector('meta[name=description]'); if (md) md.setAttribute('content', 'Ardoise : prévisions football sur 10 000 saisons simulées, vestiaire tactique et labo d’innovation, labo de mouvement 3D, studio de contenu, carnet de match et académie. Un seul fichier, hors ligne.');
-  var sh = document.querySelector('#app-studio header h1');
-  if (sh) { var note = document.createElement('p'); note.className = 'mut fr-note'; note.textContent = 'Les textes générés par le studio (visuels, légendes, posts, scripts de voix off) restent en anglais dans cette version ; l’interface est en français.'; sh.insertAdjacentElement('afterend', note); }
   walk(document.body);
   var pend = [], sched = false;
   new MutationObserver(function (ms) {
