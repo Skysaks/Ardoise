@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ardoise — read the game, plan it, show it</title>
+<meta name="description" content="Ardoise: football forecasts from 10,000 simulated seasons, a tactics room, an animated 3D movement lab with player roles, and a content studio for posts, carousels and videos. One offline file.">
+<meta name="theme-color" content="#0D4A2E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D4A2E'/%3E%3Cpath d='M14 42c8-17 22-22 36-22' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='20' r='6' fill='%233CCF80'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/00-polices.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/01-coque.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/10-previsions.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/20-tactique.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/30-mouvement.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/40-studio.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/50-3d.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/60-palette.css" data-bundle="styles">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Ardoise">
+ <a class="mark" href="#home" data-app="home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#0d4a2e"/><path d="M6 17c3-7 9-9 14-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="8" r="2.2" fill="#3ccf80"/></svg>Ardoise</a>
+ <div class="tabs"><a href="#matchday" data-app="matchday">Forecasts</a><a href="#coach" data-app="coach">Tactics</a><a href="#lab" data-app="lab">Movement</a><a href="#studio" data-app="studio">Studio</a></div>
+ <button class="kbtn" id="pal-btn" type="button" aria-label="Search everything"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd class="mk">Ctrl K</kbd></button>
+</nav>
+<main>
+<section id="app-home" class="app">
+ <div class="hero">
+  <div class="hero3d" id="hero3d" aria-hidden="true"></div>
+  <div class="hero-in">
+   <p class="kick">Football intelligence, in 3D</p>
+   <h1>Read the game, plan it, show it.</h1>
+   <p class="hl">Four tools on one slate. Forecasts from 10,000 simulated seasons, a tactics room, a 3D movement lab and a studio that turns all of it into posts and videos.</p>
+   <div class="hero-act"><a class="cta" href="#lab">Open the 3D lab</a><button class="cta ghost" type="button" id="hero-k">Search everything <kbd class="mk">Ctrl K</kbd></button></div>
+   <p class="hero-cap" id="hero-cap">Live: build-up under pressure, 4-3-3 against 4-4-2</p>
+  </div>
+ </div>
+ <div class="hin">
+  <div class="now" id="now" aria-live="polite"><div class="nowc"><span>Loading the season…</span></div></div>
+  <div class="flow" aria-label="How the tools connect">
+   <a class="tool" href="#matchday"><b>Forecasts</b><span>Attack and defence ratings from goals, every remaining fixture simulated 10,000 times, a 3D skyline of the table.</span><i>Open →</i></a>
+   <a class="tool" href="#coach"><b>Tactics</b><span>Twelve systems, overloads zone by zone in a 3D terrain, counter-systems, game plans and the training week.</span><i>Open →</i></a>
+   <a class="tool" href="#lab"><b>Movement</b><span>Twenty-four roles across eight situations, in 2D or in a floodlit 3D stadium, down to a player's eye view.</span><i>Open →</i></a>
+   <a class="tool hi" href="#studio"><b>Studio</b><span>Eighteen templates, 3D scenes included: slides, carousels and videos with the words to post.</span><i>Open →</i></a>
+  </div>
+  <div class="hs">
+   <div><h2>For coaches</h2><p>The opponent’s structure, your plan, the runs you want, the training week and a one-page card for the staff, in one sitting.</p></div>
+   <div><h2>For analysts</h2><p>Three readable models: goal-based ratings checked against their own past predictions, a structural zone model and a rule-based movement engine.</p></div>
+   <div><h2>For creators</h2><p>Forecasts, explainers, quizzes, 3D replays and animated breakdowns in four formats, with captions, posts and voiceover scripts.</p></div>
+  </div>
+  <p class="foot" id="home-foot">Works offline as a single file.</p>
+ </div>
+</section>
+<section id="app-matchday" class="app">
+<header class="hd band"><div class="in">
+ <div class="bar">
+  <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1.5" y="4.5" width="25" height="19" rx="2" fill="none" stroke="#fff" stroke-width="1.6"/><line x1="14" y1="4.5" x2="14" y2="23.5" stroke="#fff" stroke-width="1.6"/><circle cx="14" cy="14" r="4" fill="none" stroke="#fff" stroke-width="1.6"/></svg>Matchday Intelligence <small id="asof">11 Dec 2026</small></div>
+  <nav id="lg" aria-label="League"></nav>
+ </div>
+ <h1 id="h1">Simulating 50,000 seasons…</h1>
+ <p class="sub" id="sub">Fitting a rating for all 96 clubs in Europe's big five leagues, then playing out the rest of each season 10,000 times.</p>
+ <div class="kf" id="kf"></div>
+</div></header>
+
+
+<section class="band" id="heat"><div class="in">
+ <h2 id="hh">Where every team finishes</h2>
+ <div class="hhd"><p class="lede">Each row is a club, each column a final league position. The shade is the share of 10,000 simulated seasons in which the club finishes there; rows are sorted by projected points.</p><div class="vt" role="group" aria-label="View"><button type="button" data-sky="off" aria-pressed="true">Table</button><button type="button" data-sky="on" aria-pressed="false">3D skyline</button></div></div>
+ <div class="scroll" id="hmw"><table class="hm" id="hm"></table></div>
+ <div class="v3host sky" id="sky" hidden><div class="tip" id="skytip" hidden></div></div>
+ <div class="key" id="hkey"></div>
+</div></section>
+
+
+<section class="band" id="wk" style="border-top:1px solid var(--rule)"><div class="in">
+ <h2>Next round: what the model expects</h2>
+ <p class="lede">Win, draw and loss probabilities for each fixture. When a market feed is loaded, it shows as a thin bar underneath. Tap a fixture to open it in the match lab.</p>
+ <div class="lg3"><span><i style="background:var(--g)"></i>Home win</span><span><i style="background:var(--dr)"></i>Draw</span><span><i style="background:var(--aw)"></i>Away win</span></div>
+ <div class="fx" id="fx"></div>
+ <p class="note" id="fxn"></p>
+</div></section>
+
+
+<section class="band" id="lab" style="background:var(--card)"><div class="in">
+ <h2>Match lab</h2>
+ <p class="lede">Any two clubs in the league, any venue. Probabilities, expected goals and the full scoreline grid from the same model, plus an image card you can post.</p>
+ <div class="labw">
+  <div>
+   <div class="pick">
+    <div><label for="hs">Home</label><select id="hs"></select></div>
+    <button class="swap" id="sw" type="button" aria-label="Swap home and away">⇄</button>
+    <div><label for="as">Away</label><select id="as"></select></div>
+   </div>
+   <div id="lr"></div>
+   <div class="acts"><button class="btn pri" id="mk" type="button">Make share card</button><button class="btn" id="cp" type="button">Copy summary</button></div>
+   <textarea id="ct" rows="2" readonly hidden></textarea>
+  </div>
+  <div><p class="sgc" id="sgc"></p><div class="sg" id="sg"></div><p class="mut" style="font-size:14px;margin-top:10px">Outlined: the single most likely score. Scores above 5 goals are left off the grid but counted in every figure.</p></div>
+ </div>
+</div></section>
+
+
+<section class="band" id="tbl"><div class="in">
+ <h2>Power table</h2>
+ <p class="lede">Current standings with the model's read. Strength is the estimated goal difference per game against an average side on neutral ground. The bar runs from a poor run (10th percentile) to a hot one (90th); the tick is the average final total.</p>
+ <div class="scroll"><table class="pt" id="pt"></table></div>
+</div></section>
+
+
+<section class="band" id="eu" style="border-top:1px solid var(--rule)"><div class="in">
+ <h2 id="euh">Across Europe: how settled is each title race?</h2>
+ <p class="lede">Title chances for each league's top three. Tap a league to load it.</p>
+ <div class="eu" id="eul"></div>
+</div></section>
+
+
+<section class="band" id="last" style="background:var(--card)"><div class="in">
+ <h2 id="lh">Last matchday</h2>
+ <p class="lede">Each result with the chance the model gives that outcome, rated with today's numbers. Red marks anything under 25%: a one-in-four event, which a normal weekend produces several times.</p>
+ <div class="ls" id="ls"></div>
+</div></section>
+
+
+<section class="band" id="upd"><div class="in">
+ <div class="updw">
+  <div><h2>Add the latest results</h2>
+   <p class="lede">The open data behind this page is updated by volunteers and can lag. Paste results to bring the forecast up to date: one per line, as <code>Arsenal 2-0 Chelsea</code> or <code>2026-12-13,Arsenal,Chelsea,2,0</code>. They stay in this browser.</p></div>
+  <div class="updf"><label for="imp-txt" class="f">Results for the league on screen</label><textarea id="imp-txt" rows="5" placeholder="Tottenham 1-1 Arsenal&#10;Chelsea 3-0 Liverpool"></textarea>
+   <div class="acts"><button class="btn pri" id="imp-go" type="button">Update the forecast</button><button class="btn" id="imp-clr" type="button">Remove my results</button></div><p class="mut" id="imp-msg" aria-live="polite"></p></div>
+ </div>
+</div></section>
+
+<section class="band" id="eval" style="background:var(--card)"><div class="in">
+ <h2 id="evh">How good is the model?</h2>
+ <p class="lede">Before each matchday, the model is refitted on the results known at that date and its predictions are scored against what happened, beside a naive guess that always uses the league's home, draw and away frequencies. Lower is better on both scores.</p>
+ <div class="evw"><div id="evn"></div><div class="fig evfig"><svg id="evc" role="img" aria-label="Calibration chart"></svg></div></div>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+ <h2>How the model works, and what it cannot see</h2>
+ <p class="lede">Built to be understood. Every number above traces back to these six steps.</p>
+ <div class="how">
+  <div><h3>Attack and defence from goals</h3><p>Each club gets an attack and a defence rating, fitted so that a Poisson goal model reproduces the goals it scored and conceded, home and away. Recent matches weigh more: a result from five months ago counts half.</p></div>
+  <div><h3>Early-season noise is damped</h3><p>Every club starts from six matches of league-average football before its own results are added, so one lucky week cannot make a contender.</p></div>
+  <div><h3>The real calendar</h3><p>Every remaining fixture is played from the official schedule, home and away as listed, not against random opponents.</p></div>
+  <div><h3>Scores, not just results</h3><p>Each simulated match draws a score, so goal difference builds up and breaks ties in the final table, as it does in reality (head-to-head rules are not modelled).</p></div>
+  <div><h3>Reading a probability</h3><p>A 25% outcome is not "won't happen": it happens one weekend in four. The model's own track record sits above, so you can judge it over many matches, never one.</p></div>
+  <div><h3>Blind spots</h3><p>Injuries, transfers, coaching changes, expected goals and fixture congestion are invisible to it. A market price, when loaded, sees some of these: a gap between the two is a question, not a bet.</p></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="in">
+ <p id="src-line">Data: openfootball/football.json, public domain (CC0 1.0): results and the full fixture list. Results you add stay in your browser.</p>
+ <p>Analysis for discussion, not betting advice. Probabilities describe uncertainty; they do not predict a single result.</p>
+</div></footer>
+
+
+<dialog id="dlg"><img id="cimg" alt="Match prediction card"><div class="acts"><a class="btn pri" id="dl" download="matchday-card.png" href="#">Download PNG</a><button class="btn" id="cls" type="button">Close</button></div><p class="mut" style="font-size:14px;margin:10px 0 0">If the download is blocked in this viewer, right-click or long-press the image to save it.</p></dialog>
+</section>
+<section id="app-coach" class="app">
+<header class="band" style="padding-bottom:8px"><div class="in">
+ <div class="top"><div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1.5" y="4.5" width="25" height="19" rx="2" fill="var(--deep)"/><line x1="14" y1="4.5" x2="14" y2="23.5" stroke="#fff" stroke-width="1.4"/><circle cx="14" cy="14" r="3.6" fill="none" stroke="#fff" stroke-width="1.4"/></svg>Coach’s Room <a href="#matchday">Matchday Intelligence</a> <a href="#lab">Movement Lab</a></div>
+  <div class="tbar"><div class="vt" role="group" aria-label="View"><button type="button" data-terrain="off" aria-pressed="true">Board</button><button type="button" data-terrain="on" aria-pressed="false">3D terrain</button></div><div class="seg" role="group" aria-label="Phase"><button type="button" data-ph="att" aria-pressed="true">We have the ball</button><button type="button" data-ph="def" aria-pressed="false">They have the ball</button></div></div></div>
+ <h1 id="h1">Tactics board</h1>
+ <p class="sub">Choose both systems, then switch phase: the players move into their in-possession or out-of-possession shapes, and every zone shows who has the numbers.</p>
+ <div class="bw">
+  <div><div class="fig" id="board"><svg id="bs" role="img" aria-label="Tactics board"><g id="bg"></g><g id="zn"></g><g id="pl"></g></svg></div><div class="v3host terr" id="terr" hidden></div>
+   <div class="legend"><span><i style="background:#fff;border:1px solid var(--rule)"></i>Your team, attacking <span id="dir">right</span></span><span><i style="background:var(--aw)"></i>Opponent</span><span>Tinted zones: white = you have more players nearby, blue = they do. Drag your players to reshape the system for this phase.</span></div><div class="zg" id="zg"></div></div>
+  <div class="side">
+   <div class="pick"><div><label for="fa">Your system</label><select id="fa"></select></div><div><label for="fb">Opponent</label><select id="fb"></select></div></div>
+   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px"><a class="btn" id="anim" href="#">Animate in Movement Lab</a><button class="btn" id="rs" type="button" hidden>Reset shape</button></div>
+   <div class="edge"><b id="eg">0</b><span class="mut" id="egt">matchup edge</span></div>
+   <div class="ebar"><i id="ebi"></i><s></s></div>
+   <p class="mut" style="font-size:13px;margin:0">Matchup edge, −100 to +100, both phases combined. Each system’s overall average is removed, so it measures how the two shapes fit against each other, not which drawing is stronger in general.</p>
+   <ul class="lines" id="lines"></ul>
+   <details class="sq"><summary>Your squad: put names on the board</summary><div id="sqi"></div></details>
+  </div>
+ </div>
+</div></header>
+
+
+<section class="band" id="counter" style="border-top:1px solid var(--rule)"><div class="in">
+ <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between">
+  <div><h2 id="cfh">Counter-finder</h2><p class="lede" style="margin-bottom:0">The three modern systems whose shape fits best against the one you pick, and the zones where that edge comes from.</p></div>
+  <div style="width:min(100%,260px)"><label for="cb" class="mut" style="font-size:14px">Opponent system</label><select id="cb"></select></div>
+ </div>
+ <div class="cf" id="cfl" style="margin-top:22px"></div>
+ <h3 style="margin-top:30px" id="hth">How coaches usually beat it</h3>
+ <div class="how" id="howl"></div>
+</div></section>
+
+
+<section class="band" id="matrix" style="background:var(--card)"><div class="in">
+ <h2 id="mxh">Every system against every system</h2>
+ <p class="lede">Rows are your system, columns the opponent. Green: your structure has more players where it matters; blue: theirs does. Tap a cell to load it on the board. This measures where numbers line up, not who wins: players, intensity and coaching decide that.</p>
+ <div class="scroll"><table class="mx" id="mx"></table></div>
+</div></section>
+
+
+<section class="band" id="plan"><div class="in">
+ <h2>Game plan</h2>
+ <p class="lede">Uses the two systems on the board. Add how the opponent plays and what you want from the match, and get a one-page plan with in-game adjustments, ready to paste into the staff group.</p>
+ <div class="gp">
+  <div class="ctl">
+   <div><label>How do they play?</label><div class="seg" id="sty"><button type="button" data-v="pos">Patient build-up</button><button type="button" data-v="dir">Direct, long balls</button><button type="button" data-v="low">Low block, counter</button><button type="button" data-v="hp">High press</button></div></div>
+   <div><label>Your ambition</label><div class="seg" id="amb"><button type="button" data-v="dom">Dominate</button><button type="button" data-v="bal">Balanced</button><button type="button" data-v="und">Underdog</button></div></div>
+   <div><button class="btn pri" id="cpp" type="button">Copy plan</button></div>
+   <textarea id="ct" rows="4" readonly hidden style="width:100%;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:inherit;padding:10px;font:14px/1.4 inherit"></textarea>
+  </div>
+  <article class="doc" id="doc"></article>
+ </div>
+</div></section>
+
+
+<section class="band" id="week" style="border-top:1px solid var(--rule)"><div class="in">
+ <h2>Training week for this plan</h2>
+ <p class="lede">A common tactical-periodisation week for a Saturday match, with exercises chosen to rehearse the plan above. Sizes are starting points: adapt them to your squad and level.</p>
+ <div class="wk" id="wk"></div>
+</div></section>
+
+
+<section class="band" id="cases" style="background:var(--card)"><div class="in">
+ <h2>Tactical history: matches that changed how coaches think</h2>
+ <p class="lede">Twelve well-documented cases. The board can load an approximation of each matchup; historical shapes were more fluid than any diagram.</p>
+ <div class="cs" id="csl"></div>
+</div></section>
+
+
+<section class="band" id="words"><div class="in">
+ <h2>The vocabulary behind the board</h2>
+ <p class="lede">Eight terms that every plan on this page uses.</p>
+ <div class="gl">
+  <div><h3>Half-spaces</h3><p>The two vertical lanes between the centre and each wing. Hard to defend because they sit between full-back and centre-back.</p></div>
+  <div><h3>Rest defence</h3><p>The players who stay behind the ball while you attack, often three plus two, to stop counters before they start.</p></div>
+  <div><h3>Pressing trigger</h3><p>An agreed cue for the whole team to press: a backward pass, a heavy touch, a pass towards the touchline.</p></div>
+  <div><h3>Block height</h3><p>Where your back line and midfield sit without the ball: high, mid or low. It sets how much space is behind you.</p></div>
+  <div><h3>Counter-press</h3><p>Pressing straight after losing the ball, usually for about five seconds, before dropping back into shape.</p></div>
+  <div><h3>Third-man run</h3><p>A passes to B, who lays it first time to C running into space. It beats man-marking because C was never A’s target.</p></div>
+  <div><h3>Pinning</h3><p>Holding a position to keep a defender busy, so that space opens for someone else.</p></div>
+  <div><h3>Overload to isolate</h3><p>Crowd one side to drag the opponent across, then switch to create a one-against-one on the other.</p></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="in">
+ <p>How the numbers work: each system has a hand-drawn in-possession and out-of-possession shape. The pitch is split into three thirds and five lanes; the board counts outfield players per zone and weights each player’s presence by distance (about 10 metres of reach). Each zone’s balance is capped, so a one-player edge matters and a fourth spare player adds little; the decisive thirds weigh more. Each system’s average across all opponents is then removed, leaving the matchup edge: how the two shapes fit together. Goalkeepers count only in build-up. Counters and the matrix use the ten modern systems; WM and MM are on the board for the history cases.</p>
+ <p>What it is not: a record of real matches. No open dataset that may be republished links formations to results for every match ever played. Use the board to ask better questions; trust players, intensity and the opponent’s coach to answer them.</p>
+</div></footer>
+</section>
+<section id="app-lab" class="app">
+<header class="band" style="padding-bottom:12px"><div class="in">
+ <div class="top"><div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1.5" y="4.5" width="25" height="19" rx="2" fill="var(--deep)"/><path d="M7 18 L13 11 L18 15 L23 8" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="23" cy="8" r="1.8" fill="#ffd84d"/></svg>Movement Lab <a href="#coach">Coach’s Room</a></div>
+  <div class="forms"><div><label for="fu">Your system</label><select id="fu"></select></div><div><label for="ft">Opponent</label><select id="ft"></select></div></div></div>
+ <h1 id="h1">Movement lab</h1>
+ <div class="mw">
+  <div>
+   <div class="fig" id="board"><svg id="bs" role="img" aria-label="Animated tactics board"><defs><marker id="mw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9fb4ff"/></marker><marker id="my" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd84d"/></marker></defs><g id="bg"></g><g id="tr"></g><g id="pl"></g></svg></div>
+   <div class="v3host v3d" id="v3d" hidden></div>
+   <div class="v3bar"><div class="vt" role="group" aria-label="View"><button type="button" data-view3d="off" aria-pressed="true">2D board</button><button type="button" data-view3d="on" aria-pressed="false">3D stadium</button></div><div class="cams" id="cams" hidden role="group" aria-label="Camera"><button type="button" data-cam="broadcast" aria-pressed="true">Broadcast</button><button type="button" data-cam="tactical" aria-pressed="false">Tactical</button><button type="button" data-cam="top" aria-pressed="false">Overhead</button><button type="button" data-cam="pov" aria-pressed="false">Player’s eye</button></div></div>
+   <div class="ctl">
+    <button class="btn" id="pv" type="button" aria-label="Previous step">‹</button>
+    <button class="btn pri" id="pp" type="button" aria-label="Play">Play</button>
+    <button class="btn" id="nx" type="button" aria-label="Next step">›</button>
+    <input type="range" id="sc" min="0" max="4" step="0.01" value="0" aria-label="Timeline">
+    <div class="spd" id="spd"><button type="button" data-v=".5">0.5×</button><button type="button" data-v="1" aria-pressed="true">1×</button><button type="button" data-v="2">2×</button></div>
+   </div>
+   <div class="cap" id="cap" aria-live="polite"></div>
+   <div class="qz" id="qz" hidden></div>
+   <div class="tools"><button class="btn" id="qb" type="button">Quiz: guess the run</button><button class="btn" id="eb" type="button">Edit as my own</button><button class="btn" id="nb" type="button">New situation</button></div>
+   <div class="ed" id="ed" hidden><div class="row"><b>Editing</b><span class="mut" style="font-size:14px">Drag players and the ball for this step. Add steps to build the sequence; it is saved in this browser.</span></div><input id="en" aria-label="Situation name"><textarea id="ec" rows="2" aria-label="Caption for this step"></textarea><div class="row"><button class="btn" id="ea" type="button">+ Add step</button><button class="btn" id="ex" type="button">Delete step</button><button class="btn" id="ek" type="button">Copy as code</button><button class="btn" id="ei" type="button">Import code</button><button class="btn" id="edel" type="button">Delete situation</button><button class="btn pri" id="ed1" type="button">Done</button></div><textarea id="eio" rows="3" hidden aria-label="Situation code"></textarea></div>
+   <div class="legend"><span><i style="background:#fff;border:1px solid var(--rule)"></i>Your team</span><span><i style="background:#2a52c9"></i>Opponent</span><span><i style="background:#ffd84d"></i>Ball and pass</span><span>Arrows: each player’s run in the next step. Tap a player to follow him.</span></div>
+  </div>
+  <div>
+   <div class="sits" id="sits"></div>
+   <ol class="steps" id="steps"></ol>
+  </div>
+ </div>
+</div></header>
+
+
+<section class="band" id="roles" style="border-top:1px solid var(--rule)"><div class="in">
+ <h2>Roles: change one, and the whole movement changes</h2>
+ <p class="lede">Every player, on both teams, has a role with its own runs in each situation. Swap an overlapping full-back for an inverted one, or set their striker as a false 9, and the animation, the ball’s path and the captions update.</p>
+ <div class="rw">
+  <div><div class="tabs" id="rtab"><button type="button" data-s="us" aria-pressed="true">Your team</button><button type="button" data-s="them" aria-pressed="false">Opponent</button></div><ul class="ros" id="ros"></ul></div>
+  <article class="card" id="card"></article>
+ </div>
+</div></section>
+
+
+<section class="band" style="background:var(--card)"><div class="in">
+ <h2>How the movement is generated</h2>
+ <p class="lede">Nothing is a pre-recorded clip: every frame is computed from four rules, so any system, role or opponent combination produces its own movement.</p>
+ <div class="how">
+  <div><h3>A shape per phase</h3><p>Each system has an out-of-possession position for every slot; each role adds its own in-possession position.</p></div>
+  <div><h3>Roles react to situations</h3><p>For every situation (build-up, settled attack, final third, counter, block, high press, box defence) a role has a specific position and run.</p></div>
+  <div><h3>The ball pulls the team</h3><p>Without the ball, the block slides towards it, narrows and steps up or drops with its height; the nearest players press the ball and close the passing lanes.</p></div>
+  <div><h3>The ball follows the roles</h3><p>Each step names who receives; the pass goes to wherever his role has taken him. Change his role and the pass changes.</p></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="in">
+ <p>A teaching model: real players read the game, vary their runs and react to individual opponents. Use the animations to explain principles to a squad, not as a prediction of what a specific team will do.</p>
+</div></footer>
+</section>
+<section id="app-studio" class="app">
+<header class="band" style="padding-bottom:8px"><div class="in">
+ <div class="top"><div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="6" fill="var(--deep)"/><rect x="7" y="7" width="9" height="11" rx="1.5" fill="#fff"/><rect x="12" y="10" width="9" height="11" rx="1.5" fill="#3ccf80"/></svg>Content Studio</div>
+ <nav class="links" aria-label="Tools"><a href="#matchday">Matchday Intelligence</a><a href="#coach">Coach’s Room</a><a href="#lab">Movement Lab</a></nav></div>
+ <h1 id="h1">Loading the models…</h1>
+ <div class="sw">
+  <div>
+   <div class="tp" id="tp"></div>
+   <div class="panel"><h3>Content</h3><div id="ctl"></div></div>
+   <div class="panel" id="xc"><h3>Carousel extras</h3><label style="display:flex;gap:8px;align-items:center;min-height:36px"><input type="checkbox" id="xcv"> Cover slide with a hook</label><input type="text" id="xh" placeholder="Your hook (blank: the first hook idea)" maxlength="110"><label style="display:flex;gap:8px;align-items:center;min-height:36px;margin-top:8px"><input type="checkbox" id="xcl"> Closing slide with a call to action</label><input type="text" id="xa" placeholder="Your call to action (blank: follow prompt)" maxlength="90"></div>
+   <div class="panel"><h3>Format</h3><div class="seg" id="fmt"><button type="button" data-v="P">Portrait 4:5</button><button type="button" data-v="S">Square</button><button type="button" data-v="V">Story 9:16</button><button type="button" data-v="L">Landscape</button></div></div>
+   <div class="panel"><h3>Brand</h3><div class="row2"><div><label class="f" for="bn" style="margin-top:0">Name</label><input type="text" id="bn" maxlength="28"></div><div><label class="f" for="bh" style="margin-top:0">Handle</label><input type="text" id="bh" maxlength="28"></div></div>
+    <label class="f">Theme</label><div class="seg" id="thm"><button type="button" data-v="pitch">Pitch</button><button type="button" data-v="night">Night</button><button type="button" data-v="chalk">Chalk</button></div>
+    <label class="f" for="ac">Accent colour</label><input type="color" id="ac" style="width:64px;height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--card);padding:2px"></div>
+  </div>
+  <div>
+   <div class="pv"><canvas id="cv" width="1080" height="1350" role="img" aria-label="Post preview"></canvas></div>
+   <div class="strip" id="strip" aria-label="Slides"></div>
+   <div class="acts"><button class="btn pri" id="dp" type="button">Download this slide</button><button class="btn" id="dz" type="button">Download all slides (ZIP)</button><button class="btn" id="pa" type="button" hidden>Play animation</button><button class="btn" id="dv" type="button" hidden>Record video</button><span id="status" aria-live="polite"></span></div>
+  </div>
+ </div>
+</div></header>
+
+
+<section class="band" style="border-top:1px solid var(--rule)"><div class="in">
+ <h2>The words that go with it</h2>
+ <p style="color:var(--mut);margin:6px 0 18px;max-width:72ch">Written from the same numbers as the graphic. Edit them in your own voice before posting.</p>
+ <div class="tx" id="tx"></div>
+</div></section>
+<footer class="band"><div class="in">
+ <p>Every figure comes from the three tools: the goal-based forecast and 10,000 simulated seasons (open data from openfootball, public domain), the structural formation model, and the rule-based movement engine. Graphics say what they are: forecasts and teaching models, not certainties.</p>
+ <p>Settings and imported situations are kept in this browser only.</p>
+</div></footer>
+</section>
+</main>
+<dialog id="palette" aria-label="Search everything"><div class="pal">
+ <div class="palq"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="pal-q" type="text" role="combobox" aria-expanded="true" aria-controls="pal-l" autocomplete="off" spellcheck="false" placeholder="A club, a system, “352 v 4231”, a template…"><kbd>Esc</kbd></div>
+ <ul id="pal-l" role="listbox"></ul>
+ <p class="palf"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>/</kbd> anywhere to search</span></p>
+</div></dialog>
+<script src="js/coque/00-prealable.js"></script>
+<script src="vendor/three.min.js"></script>
+<!--instantane-->
+<script src="js/coeur/01-donnees.js" data-bundle="coeur"></script>
+<script src="js/coeur/03-prevision.js" data-bundle="coeur"></script>
+<script src="js/coeur/04-structure.js" data-bundle="coeur"></script>
+<script src="js/coeur/05-coaching.js" data-bundle="coeur"></script>
+<script src="js/coeur/06-mouvement.js" data-bundle="coeur"></script>
+<script src="js/3d/stade.js"></script>
+<script src="js/apps/accueil.js"></script>
+<script src="js/apps/previsions.js"></script>
+<script src="js/apps/tactique.js"></script>
+<script src="js/apps/mouvement.js"></script>
+<script src="js/apps/studio.js"></script>
+<script src="js/coque/80-palette.js"></script>
+<script src="js/coque/90-routeur.js"></script>
+
+</body>
+</html>

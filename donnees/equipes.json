@@ -1,0 +1,534 @@
+{
+ "ligues": [
+  {
+   "cle": "epl",
+   "nom": "Premier League",
+   "fichier": "en.1",
+   "top": 4,
+   "relegation": 3,
+   "barrage": 0,
+   "equipes": [
+    {
+     "abbr": "ARS",
+     "court": "Arsenal",
+     "openfootball": "Arsenal FC"
+    },
+    {
+     "abbr": "MCI",
+     "court": "Man City",
+     "openfootball": "Manchester City FC"
+    },
+    {
+     "abbr": "LFC",
+     "court": "Liverpool",
+     "openfootball": "Liverpool FC"
+    },
+    {
+     "abbr": "BRI",
+     "court": "Brighton",
+     "openfootball": "Brighton & Hove Albion FC"
+    },
+    {
+     "abbr": "LEE",
+     "court": "Leeds",
+     "openfootball": "Leeds United FC"
+    },
+    {
+     "abbr": "BRE",
+     "court": "Brentford",
+     "openfootball": "Brentford FC"
+    },
+    {
+     "abbr": "CFC",
+     "court": "Chelsea",
+     "openfootball": "Chelsea FC"
+    },
+    {
+     "abbr": "BOU",
+     "court": "Bournemouth",
+     "openfootball": "AFC Bournemouth"
+    },
+    {
+     "abbr": "HUL",
+     "court": "Hull City",
+     "openfootball": "Hull City AFC"
+    },
+    {
+     "abbr": "TOT",
+     "court": "Tottenham",
+     "openfootball": "Tottenham Hotspur FC"
+    },
+    {
+     "abbr": "AVL",
+     "court": "Aston Villa",
+     "openfootball": "Aston Villa FC"
+    },
+    {
+     "abbr": "NEW",
+     "court": "Newcastle",
+     "openfootball": "Newcastle United FC"
+    },
+    {
+     "abbr": "EVE",
+     "court": "Everton",
+     "openfootball": "Everton FC"
+    },
+    {
+     "abbr": "COV",
+     "court": "Coventry",
+     "openfootball": "Coventry City FC"
+    },
+    {
+     "abbr": "NFO",
+     "court": "Nott'm Forest",
+     "openfootball": "Nottingham Forest FC"
+    },
+    {
+     "abbr": "FUL",
+     "court": "Fulham",
+     "openfootball": "Fulham FC"
+    },
+    {
+     "abbr": "IPS",
+     "court": "Ipswich",
+     "openfootball": "Ipswich Town FC"
+    },
+    {
+     "abbr": "SUN",
+     "court": "Sunderland",
+     "openfootball": "Sunderland AFC"
+    },
+    {
+     "abbr": "MUN",
+     "court": "Man United",
+     "openfootball": "Manchester United FC"
+    },
+    {
+     "abbr": "CRY",
+     "court": "Crystal Palace",
+     "openfootball": "Crystal Palace FC"
+    }
+   ]
+  },
+  {
+   "cle": "laliga",
+   "nom": "LaLiga",
+   "fichier": "es.1",
+   "top": 4,
+   "relegation": 3,
+   "barrage": 0,
+   "equipes": [
+    {
+     "abbr": "BAR",
+     "court": "Barcelona",
+     "openfootball": "FC Barcelona"
+    },
+    {
+     "abbr": "RMA",
+     "court": "Real Madrid",
+     "openfootball": "Real Madrid CF"
+    },
+    {
+     "abbr": "ATM",
+     "court": "Atlético",
+     "openfootball": "Club Atlético de Madrid"
+    },
+    {
+     "abbr": "BET",
+     "court": "Real Betis",
+     "openfootball": "Real Betis Balompié"
+    },
+    {
+     "abbr": "SEV",
+     "court": "Sevilla",
+     "openfootball": "Sevilla FC"
+    },
+    {
+     "abbr": "ATH",
+     "court": "Athletic Club",
+     "openfootball": "Athletic Club"
+    },
+    {
+     "abbr": "RSO",
+     "court": "Real Sociedad",
+     "openfootball": "Real Sociedad de Fútbol"
+    },
+    {
+     "abbr": "VIL",
+     "court": "Villarreal",
+     "openfootball": "Villarreal CF"
+    },
+    {
+     "abbr": "ALA",
+     "court": "Alavés",
+     "openfootball": "Deportivo Alavés"
+    },
+    {
+     "abbr": "RAC",
+     "court": "Racing",
+     "openfootball": "Real Racing Club de Santander"
+    },
+    {
+     "abbr": "OSA",
+     "court": "Osasuna",
+     "openfootball": "CA Osasuna"
+    },
+    {
+     "abbr": "DEP",
+     "court": "Deportivo",
+     "openfootball": "RC Deportivo La Coruña"
+    },
+    {
+     "abbr": "RVC",
+     "court": "Rayo Vallecano",
+     "openfootball": "Rayo Vallecano de Madrid"
+    },
+    {
+     "abbr": "ESP",
+     "court": "Espanyol",
+     "openfootball": "RCD Espanyol de Barcelona"
+    },
+    {
+     "abbr": "VCF",
+     "court": "Valencia",
+     "openfootball": "Valencia CF"
+    },
+    {
+     "abbr": "RCC",
+     "court": "Celta",
+     "openfootball": "RC Celta de Vigo"
+    },
+    {
+     "abbr": "GET",
+     "court": "Getafe",
+     "openfootball": "Getafe CF"
+    },
+    {
+     "abbr": "LEV",
+     "court": "Levante",
+     "openfootball": "Levante UD"
+    },
+    {
+     "abbr": "ELC",
+     "court": "Elche",
+     "openfootball": "Elche CF"
+    },
+    {
+     "abbr": "MCF",
+     "court": "Málaga",
+     "openfootball": "Málaga CF"
+    }
+   ]
+  },
+  {
+   "cle": "seriea",
+   "nom": "Serie A",
+   "fichier": "it.1",
+   "top": 4,
+   "relegation": 3,
+   "barrage": 0,
+   "equipes": [
+    {
+     "abbr": "LAZ",
+     "court": "Lazio",
+     "openfootball": "SS Lazio"
+    },
+    {
+     "abbr": "ROM",
+     "court": "Roma",
+     "openfootball": "AS Roma"
+    },
+    {
+     "abbr": "INT",
+     "court": "Inter",
+     "openfootball": "FC Internazionale Milano"
+    },
+    {
+     "abbr": "ACM",
+     "court": "Milan",
+     "openfootball": "AC Milan"
+    },
+    {
+     "abbr": "COM",
+     "court": "Como",
+     "openfootball": "Como 1907"
+    },
+    {
+     "abbr": "FRO",
+     "court": "Frosinone",
+     "openfootball": "Frosinone Calcio"
+    },
+    {
+     "abbr": "JUV",
+     "court": "Juventus",
+     "openfootball": "Juventus FC"
+    },
+    {
+     "abbr": "BFC",
+     "court": "Bologna",
+     "openfootball": "Bologna FC 1909"
+    },
+    {
+     "abbr": "NAP",
+     "court": "Napoli",
+     "openfootball": "SSC Napoli"
+    },
+    {
+     "abbr": "ATA",
+     "court": "Atalanta",
+     "openfootball": "Atalanta BC"
+    },
+    {
+     "abbr": "GEN",
+     "court": "Genoa",
+     "openfootball": "Genoa CFC"
+    },
+    {
+     "abbr": "CAG",
+     "court": "Cagliari",
+     "openfootball": "Cagliari Calcio"
+    },
+    {
+     "abbr": "TOR",
+     "court": "Torino",
+     "openfootball": "Torino FC"
+    },
+    {
+     "abbr": "MON",
+     "court": "Monza",
+     "openfootball": "AC Monza"
+    },
+    {
+     "abbr": "LEC",
+     "court": "Lecce",
+     "openfootball": "US Lecce"
+    },
+    {
+     "abbr": "FIO",
+     "court": "Fiorentina",
+     "openfootball": "ACF Fiorentina"
+    },
+    {
+     "abbr": "VEN",
+     "court": "Venezia",
+     "openfootball": "Venezia FC"
+    },
+    {
+     "abbr": "SAS",
+     "court": "Sassuolo",
+     "openfootball": "US Sassuolo Calcio"
+    },
+    {
+     "abbr": "UDI",
+     "court": "Udinese",
+     "openfootball": "Udinese Calcio"
+    },
+    {
+     "abbr": "PAR",
+     "court": "Parma",
+     "openfootball": "Parma Calcio 1913"
+    }
+   ]
+  },
+  {
+   "cle": "bundesliga",
+   "nom": "Bundesliga",
+   "fichier": "de.1",
+   "top": 4,
+   "relegation": 2,
+   "barrage": 1,
+   "equipes": [
+    {
+     "abbr": "BVB",
+     "court": "Dortmund",
+     "openfootball": "Borussia Dortmund"
+    },
+    {
+     "abbr": "BMU",
+     "court": "Bayern",
+     "openfootball": "FC Bayern München"
+    },
+    {
+     "abbr": "LEV",
+     "court": "Leverkusen",
+     "openfootball": "Bayer 04 Leverkusen"
+    },
+    {
+     "abbr": "SCF",
+     "court": "Freiburg",
+     "openfootball": "SC Freiburg"
+    },
+    {
+     "abbr": "RBL",
+     "court": "Leipzig",
+     "openfootball": "RB Leipzig"
+    },
+    {
+     "abbr": "SVW",
+     "court": "Werder Bremen",
+     "openfootball": "SV Werder Bremen"
+    },
+    {
+     "abbr": "SGE",
+     "court": "Frankfurt",
+     "openfootball": "Eintracht Frankfurt"
+    },
+    {
+     "abbr": "FCA",
+     "court": "Augsburg",
+     "openfootball": "FC Augsburg"
+    },
+    {
+     "abbr": "M05",
+     "court": "Mainz",
+     "openfootball": "1. FSV Mainz 05"
+    },
+    {
+     "abbr": "SVE",
+     "court": "Elversberg",
+     "openfootball": "SV 07 Elversberg"
+    },
+    {
+     "abbr": "HSV",
+     "court": "Hamburg",
+     "openfootball": "Hamburger SV"
+    },
+    {
+     "abbr": "VFB",
+     "court": "Stuttgart",
+     "openfootball": "VfB Stuttgart"
+    },
+    {
+     "abbr": "KOE",
+     "court": "Köln",
+     "openfootball": "1. FC Köln"
+    },
+    {
+     "abbr": "PAD",
+     "court": "Paderborn",
+     "openfootball": "SC Paderborn 07"
+    },
+    {
+     "abbr": "TSG",
+     "court": "Hoffenheim",
+     "openfootball": "TSG 1899 Hoffenheim"
+    },
+    {
+     "abbr": "SCH",
+     "court": "Schalke",
+     "openfootball": "FC Schalke 04"
+    },
+    {
+     "abbr": "UNI",
+     "court": "Union Berlin",
+     "openfootball": "1. FC Union Berlin"
+    },
+    {
+     "abbr": "BMG",
+     "court": "Gladbach",
+     "openfootball": "Borussia Mönchengladbach"
+    }
+   ]
+  },
+  {
+   "cle": "ligue1",
+   "nom": "Ligue 1",
+   "fichier": "fr.1",
+   "top": 4,
+   "relegation": 2,
+   "barrage": 1,
+   "equipes": [
+    {
+     "abbr": "PSG",
+     "court": "Paris SG",
+     "openfootball": "Paris Saint-Germain FC"
+    },
+    {
+     "abbr": "OLM",
+     "court": "Marseille",
+     "openfootball": "Olympique de Marseille"
+    },
+    {
+     "abbr": "PAR",
+     "court": "Paris FC",
+     "openfootball": "Paris FC"
+    },
+    {
+     "abbr": "OL",
+     "court": "Lyon",
+     "openfootball": "Olympique Lyonnais"
+    },
+    {
+     "abbr": "ASM",
+     "court": "Monaco",
+     "openfootball": "AS Monaco FC"
+    },
+    {
+     "abbr": "LIL",
+     "court": "Lille",
+     "openfootball": "Lille OSC"
+    },
+    {
+     "abbr": "STB",
+     "court": "Brest",
+     "openfootball": "Stade Brestois 29"
+    },
+    {
+     "abbr": "NIC",
+     "court": "Nice",
+     "openfootball": "OGC Nice"
+    },
+    {
+     "abbr": "REN",
+     "court": "Rennes",
+     "openfootball": "Stade Rennais FC 1901"
+    },
+    {
+     "abbr": "FCL",
+     "court": "Lorient",
+     "openfootball": "FC Lorient"
+    },
+    {
+     "abbr": "RCL",
+     "court": "Lens",
+     "openfootball": "Racing Club de Lens"
+    },
+    {
+     "abbr": "TFC",
+     "court": "Toulouse",
+     "openfootball": "Toulouse FC"
+    },
+    {
+     "abbr": "MAN",
+     "court": "Le Mans",
+     "openfootball": "Le Mans FC"
+    },
+    {
+     "abbr": "RCS",
+     "court": "Strasbourg",
+     "openfootball": "RC Strasbourg Alsace"
+    },
+    {
+     "abbr": "AUX",
+     "court": "Auxerre",
+     "openfootball": "AJ Auxerre"
+    },
+    {
+     "abbr": "EST",
+     "court": "Troyes",
+     "openfootball": "ES Troyes AC"
+    },
+    {
+     "abbr": "ANG",
+     "court": "Angers",
+     "openfootball": "Angers SCO"
+    },
+    {
+     "abbr": "HAC",
+     "court": "Le Havre",
+     "openfootball": "Le Havre AC"
+    }
+   ]
+  }
+ ]
+}

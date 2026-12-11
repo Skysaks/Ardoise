@@ -1,0 +1,24 @@
+/* Palette de commandes */
+.kbtn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 10px 0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--card);color:var(--mut);font:600 14px var(--f-text);cursor:pointer}
+.kbtn:hover{color:var(--ink);border-color:var(--g)}
+.kbtn kbd,#palette kbd{font:600 11px var(--f-mono);padding:2px 6px;border-radius:6px;background:var(--bg);border:1px solid var(--rule)}
+@media(max-width:700px){.kbtn span,.kbtn kbd{display:none}.kbtn{padding:0 11px}}
+#palette{width:min(640px,calc(100vw - 24px));max-height:min(560px,80vh);margin:12vh auto auto;padding:0;border:1px solid var(--rule);border-radius:18px;background:color-mix(in oklab,var(--bg) 94%,transparent);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.55);backdrop-filter:blur(18px)}
+#palette::backdrop{background:rgba(5,12,9,.45);backdrop-filter:blur(3px)}
+#palette[open]{animation:palin .16s ease-out}
+@keyframes palin{from{opacity:0;transform:translateY(-6px) scale(.985)}}
+#palette .pal{display:flex;flex-direction:column;max-height:inherit}
+#palette .palq{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--rule);color:var(--mut)}
+#palette input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:500 18px var(--f-text)}
+#palette ul{list-style:none;margin:0;padding:6px;overflow:auto}
+#palette li{display:flex;align-items:baseline;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer}
+#palette li[aria-selected=true]{background:var(--deep);color:#fff}
+#palette li[aria-selected=true] .pg,#palette li[aria-selected=true] .ps{color:rgba(255,255,255,.72)}
+#palette li.none{color:var(--mut);cursor:default}
+#palette .pg{flex:none;width:82px;font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+#palette li b{font-weight:600}
+#palette .ps{margin-left:auto;font-size:13px;color:var(--mut)}
+#palette .palf{display:flex;gap:16px;margin:0;padding:10px 16px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut)}
+@media(max-width:560px){#palette .palf{display:none}#palette .pg{width:64px}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+@media(max-width:700px){.topnav .tabs{order:3;width:100%}.topnav .kbtn{order:2}}

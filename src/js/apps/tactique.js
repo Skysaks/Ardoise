@@ -1,0 +1,190 @@
+{
+const ROOT=document.getElementById('app-coach');const $=s=>ROOT.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FK={};F.forEach(f=>FK[f.k]=f);
+const TH=['your third','middle third','final third'],LN=['left wing','left half-space','centre','right half-space','right wing'];
+const st={a:'433',b:'442',ph:'att',sty:'pos',amb:'bal',cb:'442'};
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const cust=LS('cr.cust')||{},names=LS('cr.names')||{};
+function getF(k){const c=cust[k];if(!c)return FK[k];return{k,n:FK[k].n+' (custom)',p:FK[k].p.map((r,i)=>{const q=r.slice();if(c.def[i]){q[1]=c.def[i][0];q[2]=c.def[i][1]}if(c.att[i]){q[3]=c.att[i][0];q[4]=c.att[i][1]}return q})}}
+const MOD=F.filter(f=>!['wm','mm'].includes(f.k));
+const M={},RA={};F.forEach(A=>{M[A.k]={};F.forEach(B=>{M[A.k][B.k]=E.T(A,B)})});F.forEach(A=>{RA[A.k]=MOD.reduce((s,B)=>s+M[A.k][B.k],0)/MOD.length});
+const I=(a,b)=>M[a][b]-RA[a]+RA[b];let MX=0;F.forEach(A=>F.forEach(B=>{MX=Math.max(MX,Math.abs(I(A.k,B.k)))}));
+const edge=(a,b)=>Math.round(I(a,b)/MX*100);
+const sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v);
+const opts=F.map(f=>`<option value="${f.k}">${esc(f.n)}</option>`).join('');
+['#fa','#fb','#cb'].forEach(s=>$(s).innerHTML=opts);
+
+
+
+/* ---------- board ---------- */
+const fig=$('#board'),svg=$('#bs'),PL=$('#pl');
+let geo=null;
+for(let k=0;k<22;k++){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pl');g.innerHTML='<circle></circle><text></text><text class="nm" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" stroke="rgba(0,0,0,.5)" stroke-width="3" paint-order="stroke"></text>';PL.appendChild(g)}
+function mkGeo(){const W=fig.clientWidth,H=fig.clientHeight,v=H>W,pad=v?10:14,sc=v?Math.max(.01,Math.min((W-2*pad)/68,(H-2*pad)/105)):Math.max(.01,Math.min((W-2*pad)/105,(H-2*pad)/68));
+ const pw=(v?68:105)*sc,ph=(v?105:68)*sc,x0=(W-pw)/2,y0=(H-ph)/2;
+ const m=(xm,ym)=>v?[x0+ym*sc,y0+(105-xm)*sc]:[x0+xm*sc,y0+ym*sc];
+ return{W,H,v,sc,m,x0,y0,r:Math.max(11,Math.min(16,sc*1.9))}}
+function rect(g,a,b,c,d,extra){const p=g.m(a,b),q=g.m(c,d);return `<rect x="${Math.min(p[0],q[0])}" y="${Math.min(p[1],q[1])}" width="${Math.abs(q[0]-p[0])}" height="${Math.abs(q[1]-p[1])}" ${extra}/>`}
+function drawPitch(){
+ geo=mkGeo();const g=geo,L='fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.6"';let s='';
+ for(let k=0;k<10;k++)if(k%2)s+=rect(g,k*10.5,0,(k+1)*10.5,68,'fill="rgba(255,255,255,.045)"');
+ s+=rect(g,0,0,105,68,L);const a=g.m(52.5,0),b=g.m(52.5,68);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgba(255,255,255,.75)" stroke-width="1.6"/>`;
+ const c=g.m(52.5,34);s+=`<circle cx="${c[0]}" cy="${c[1]}" r="${9.15*g.sc}" ${L}/><circle cx="${c[0]}" cy="${c[1]}" r="2" fill="rgba(255,255,255,.75)"/>`;
+ [[0,16.5,5.5,11],[105,88.5,99.5,94]].forEach(([e,pa,ga,sp])=>{s+=rect(g,e,13.84,pa,54.16,L)+rect(g,e,24.84,ga,43.16,L);const q=g.m(sp,34);s+=`<circle cx="${q[0]}" cy="${q[1]}" r="2" fill="rgba(255,255,255,.75)"/>`;s+=rect(g,e===0?-1.8:105,30.34,e===0?0:106.8,37.66,'fill="rgba(255,255,255,.55)"')});
+ const lo=g.m(33.34,0),hi=g.m(66.67,0),lo2=g.m(33.34,68),hi2=g.m(66.67,68);
+ s+=`<line x1="${lo[0]}" y1="${lo[1]}" x2="${lo2[0]}" y2="${lo2[1]}" stroke="rgba(255,255,255,.28)" stroke-dasharray="4 6"/><line x1="${hi[0]}" y1="${hi[1]}" x2="${hi2[0]}" y2="${hi2[1]}" stroke="rgba(255,255,255,.28)" stroke-dasharray="4 6"/>`;
+ $('#bg').innerHTML=s;$('#dir').textContent=g.v?'upwards':'right';
+}
+function counts(a,f){let u=0,t=0;a.z.forEach(z=>{if(f(z)){u+=z.u;t+=z.t}});return[u,t]}
+function lines(a){
+ const L=[],P=a.ph==='att';
+ const add=(lab,[u,t],good,bad,even)=>L.push({lab,u,t,d:u-t,txt:u>t?good(u-t):u<t?bad(t-u):even});
+ if(P){add('Build-up (incl. goalkeeper)',(([u,t])=>[u+1,t])(counts(a,z=>z.i===0)),n=>`${n} spare player${n>1?'s':''} to start play`,n=>`they can press you man for man with ${n} to spare: go long or add a midfielder`,'matched: the goalkeeper must be your free man');
+  add('Central midfield',counts(a,z=>z.i===1&&z.j>0&&z.j<4),n=>`a free man in the middle (${n} extra)`,n=>`outnumbered by ${n}: bypass the middle or drop a forward`,'even: individual duels decide it');
+  add('Final third',counts(a,z=>z.i===2),n=>`${n} more attacker${n>1?'s':''} than defenders`,n=>`their back line has ${n} spare: you need runners from deep`,'one against one across the line');
+  add('Left flank',counts(a,z=>z.i>0&&z.j===0),n=>`overload on the left (+${n})`,n=>`isolated on the left (−${n})`,'matched on the left');
+  add('Right flank',counts(a,z=>z.i>0&&z.j===4),n=>`overload on the right (+${n})`,n=>`isolated on the right (−${n})`,'matched on the right');}
+ else{add('Their build-up vs your press',(([u,t])=>[u,t+1])(counts(a,z=>z.i===2)),n=>`enough to press man for man (+${n})`,n=>`${n} free player${n>1?'s':''} for them: press on triggers only`,'matched: pressing their goalkeeper is the question');
+  add('Central midfield',counts(a,z=>z.i===1&&z.j>0&&z.j<4),n=>`you outnumber them by ${n} centrally`,n=>`they have ${n} free in the middle`,'even in the middle');
+  add('Around your box',counts(a,z=>z.i===0),n=>`${n} spare defender${n>1?'s':''}`,n=>`they outnumber your back line by ${n}`,'one against one at the back: risky');
+  add('Your left flank',counts(a,z=>z.i<2&&z.j===0),n=>`covered on the left (+${n})`,n=>`exposed on the left (−${n})`,'matched on the left');
+  add('Your right flank',counts(a,z=>z.i<2&&z.j===4),n=>`covered on the right (+${n})`,n=>`exposed on the right (−${n})`,'matched on the right');}
+ return L;
+}
+function headline(A,B,ls){
+ const k=ls.slice(1),pos=k.filter(x=>x.d>0).sort((a,b)=>b.d-a.d)[0],neg=k.filter(x=>x.d<0).sort((a,b)=>a.d-b.d)[0],P=st.ph==='att';
+ const p=pos?`${pos.lab.toLowerCase()} ${pos.u} v ${pos.t} for you`:'no zone where you outnumber them';
+ const n=neg?`${neg.lab.toLowerCase()} ${neg.u} v ${neg.t} against`:'nowhere you are short';
+ return `${A.n} v ${B.n} ${P?'with the ball':'without it'}: ${p}, ${n}`;
+}
+function board(){
+ if(!geo)drawPitch();
+ const A=getF(st.a),B=FK[st.b],a=E.analyse(A,B,st.ph),g=geo;
+ const gs=PL.children;
+ a.us.concat(a.th).forEach((p,k)=>{const el=gs[k],[x,y]=g.m(p.x*1.05,p.y*.68),ours=k<11;el.style.transform=`translate(${x}px,${y}px)`;
+  const c=el.firstChild,t=el.children[1],nm=el.children[2];nm.textContent=ours?((names[st.a]||[])[k]||''):'';nm.setAttribute('y',g.r+13);c.setAttribute('r',g.r);c.setAttribute('fill',ours?'#ffffff':'#2a52c9');c.setAttribute('stroke',ours?'#0d4a2e':'#ffffff');c.setAttribute('stroke-width','1.5');
+  t.textContent=p.role;t.setAttribute('fill',ours?'#0d4a2e':'#ffffff');t.style.fontSize=(g.r<13?10.5:12)+'px'});
+ $('#zn').innerHTML=a.z.map(z=>{const d=z.su-z.st,al=Math.min(.32,Math.abs(d)*.22);if(al<.03)return '';return rect(g,E.ZX[z.i]*1.05,E.ZY[z.j]*.68,E.ZX[z.i+1]*1.05,E.ZY[z.j+1]*.68,`fill="${d>0?'rgba(255,255,255,'+al+')':'rgba(60,100,235,'+(al*1.5)+')'}"`)}).join('');
+ const ls=lines(a);
+ $('#h1').textContent=headline(A,B,ls);
+ $('#lines').innerHTML=ls.map(l=>`<li class="${l.d>0?'up':l.d<0?'dn':''}">${esc(l.lab)}<b>${l.u} v ${l.t}</b><span>${esc(l.txt)}</span></li>`).join('');
+ let zg='<div></div>'+TH.map(t=>`<div class="h" style="place-items:center">${t[0].toUpperCase()+t.slice(1)}</div>`).join('');
+ for(let j=0;j<5;j++){zg+=`<div class="h">${LN[j][0].toUpperCase()+LN[j].slice(1)}</div>`;for(let i=0;i<3;i++){const z=a.z[i*5+j],d=z.su-z.st,pc=Math.min(80,Math.round(Math.abs(d)*55));zg+=`<div style="background:color-mix(in oklab,${d>0?'var(--g)':'var(--aw)'} ${pc}%,var(--card));${pc>45?'color:var(--bg)':''}" title="${esc(`${TH[i]}, ${LN[j]}: ${z.u} v ${z.t}`)}">${z.u} v ${z.t}</div>`}}
+ $('#zg').innerHTML=zg;
+ const e=A===FK[st.a]?edge(st.a,st.b):Math.max(-100,Math.min(100,Math.round((E.T(A,B)-RA[st.a]+RA[st.b])/MX*100)));const MV=['433','4231','442','352','3421','532'],an=$('#anim');an.hidden=!(MV.includes(st.a)&&MV.includes(st.b));an.href='#lab-'+st.a+'-'+st.b;$('#rs').hidden=!cust[st.a];$('#eg').textContent=sg(e);$('#egt').textContent=e>0?`matchup edge for your ${A.n}`:e<0?`matchup edge for their ${B.n}`:'an even fit';
+ const bi=$('#ebi');bi.style.background=e>=0?'var(--g)':'var(--aw)';bi.style.left=(e>=0?50:50+e/2)+'%';bi.style.width=Math.abs(e)/2+'%';
+ $('#fa').value=st.a;$('#fb').value=st.b;
+ ROOT.querySelectorAll('[data-ph]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ph===st.ph));
+ plan();
+ if(T3.on)terrain(a);
+}
+const ro=new ResizeObserver(()=>{drawPitch();board()});ro.observe(fig);
+
+/* ---------- 3D terrain: each zone rises with the side that outnumbers there ---------- */
+const T3={on:false,s:null};
+function terrain(a){
+ if(!T3.s)return;
+ T3.s.setZones(a.z.map(z=>{const d=z.su-z.st;return{x0:E.ZX[z.i],x1:E.ZX[z.i+1],y0:E.ZY[z.j],y1:E.ZY[z.j+1],h:Math.min(9,Math.abs(d)*4.2),color:d>0?'#3ccf80':'#4f78ff',opacity:Math.abs(d)<.05?0:Math.min(.75,.18+Math.abs(d)*.45)}}));
+ T3.s.setFrame({us:a.us.map(p=>({x:p.x,y:p.y})),th:a.th.map(p=>({x:p.x,y:p.y})),ball:[st.ph==='att'?40:60,50,0],sel:null,labelsUs:a.us.map(p=>p.role),labelsTh:a.th.map(p=>p.role),arrows:[],smooth:true});
+}
+function setTerrain(on){
+ T3.on=on;ROOT.querySelectorAll('[data-terrain]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.terrain==='on')===on)));
+ $('#terr').hidden=!on;fig.hidden=on;
+ if(on){if(!T3.s){T3.s=A3D.Stadium($('#terr'),{cam:'tactical',auto:true});if(T3.s)T3.s.setView(-0.9,0.62,98)}board()}
+}
+ROOT.querySelectorAll('[data-terrain]').forEach(b=>b.addEventListener('click',()=>setTerrain(b.dataset.terrain==='on')));
+
+/* ---------- mini pitch ---------- */
+function mini(A,B){const a=E.analyse(A,B,'att');let s=`<svg class="mini" viewBox="-2 -2 109 72" aria-hidden="true"><rect x="-2" y="-2" width="109" height="72" fill="var(--pitch)"/><rect x="0" y="0" width="105" height="68" fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".6"/><line x1="52.5" y1="0" x2="52.5" y2="68" stroke="rgba(255,255,255,.6)" stroke-width=".6"/><circle cx="52.5" cy="34" r="9.15" fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".6"/><rect x="0" y="13.84" width="16.5" height="40.32" fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".6"/><rect x="88.5" y="13.84" width="16.5" height="40.32" fill="none" stroke="rgba(255,255,255,.6)" stroke-width=".6"/>`;
+ a.th.forEach(p=>s+=`<circle cx="${p.x*1.05}" cy="${p.y*.68}" r="2.3" fill="#2a52c9" stroke="#fff" stroke-width=".5"/>`);a.us.forEach(p=>s+=`<circle cx="${p.x*1.05}" cy="${p.y*.68}" r="2.3" fill="#fff" stroke="#0d4a2e" stroke-width=".5"/>`);return s+'</svg>'}
+
+/* ---------- counter-finder ---------- */
+function counter(){
+ const B=FK[st.cb],rank=MOD.filter(f=>f.k!==B.k).sort((x,y)=>I(y.k,B.k)-I(x.k,B.k)).slice(0,3);
+ $('#cfh').textContent=`Counter-finder: what troubles a ${B.n} most`;
+ $('#cfl').innerHTML=rank.map(A=>{const r=[];['att','def'].forEach(ph=>{const a=E.analyse(A,B,ph);E.contrib(a).filter(c=>c.z.u>c.z.t).sort((x,y)=>y.c-x.c).slice(0,2).forEach(c=>{if(c.c>0)r.push({c:c.c,t:`${ph==='att'?'With the ball':'Without it'}: ${TH[c.z.i]}, ${LN[c.z.j]} (${c.z.u} v ${c.z.t})`})})});
+  r.sort((x,y)=>y.c-x.c);
+  return `<div class="cc"><div class="hd"><h3>${esc(A.n)}</h3><b>${sg(edge(A.k,B.k))}</b></div>${mini(A,B)}<ul>${r.slice(0,3).map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul><button class="btn" type="button" data-a="${A.k}" data-b="${B.k}">Load on board</button></div>`}).join('');
+ $('#hth').textContent=`How coaches usually beat a ${B.n}`;
+ $('#howl').innerHTML=COUNTER[B.k].map(t=>`<p>${esc(t)}</p>`).join('');
+ $('#cb').value=st.cb;
+}
+
+/* ---------- matrix ---------- */
+function matrix(){
+ let bp=[0,null,null];MOD.forEach(A=>MOD.forEach(B=>{const e=edge(A.k,B.k);if(e>bp[0])bp=[e,A,B]}));
+ $('#mxh').textContent=`Every system against every system: the sharpest mismatch is ${bp[1].n} against ${bp[2].n}`;
+ $('#mx').innerHTML=`<thead><tr><th class="r">You ↓ · Them →</th>${MOD.map(f=>`<th scope="col">${esc(f.n.replace(' diamond','◇'))}</th>`).join('')}</tr></thead><tbody>`+MOD.map(A=>`<tr><th class="r" scope="row">${esc(A.n)}</th>${MOD.map(B=>{const e=edge(A.k,B.k),pc=Math.min(85,Math.round(Math.sqrt(Math.abs(e)/100)*90));return A.k===B.k?`<td style="background:var(--bg)" data-a="${A.k}" data-b="${B.k}" title="Mirror match">·</td>`:`<td data-a="${A.k}" data-b="${B.k}" style="background:color-mix(in oklab,${e>0?'var(--g)':'var(--aw)'} ${pc}%,var(--bg));${pc>50?'color:var(--bg)':''}" title="${esc(`${A.n} v ${B.n}: ${sg(e)}`)}">${sg(e)}</td>`}).join('')}</tr>`).join('')+'</tbody>';
+}
+
+/* ---------- plan ---------- */
+
+
+function bands(A){let b=0,m=0,f=0;A.p.forEach(r=>{if(r[0]==='GK')return;if(r[3]<36)b++;else if(r[3]<68)m++;else f++});return `${b}-${m}-${f}`}
+function near(p,list){let best=null,bd=1e9;list.forEach(q=>{const d=((p.x-q.x)*1.05)**2+((p.y-q.y)*.68)**2;if(d<bd){bd=d;best=q}});return best}
+const side=y=>y<37?'left':y>63?'right':'central';
+function plan(){
+ const A=getF(st.a),B=FK[st.b],S=STY[st.sty],Am=AMB[st.amb],aa=E.analyse(A,B,'att'),ad=E.analyse(A,B,'def'),la=lines(aa),ld=lines(ad);
+ const NM=(i,r)=>{const n=(names[st.a]||[])[i];return n?`${r} (${n})`:r};const duels=aa.us.map((p,i)=>[p,i]).filter(([p])=>p.x>=62&&p.role!=='GK').map(([p,i])=>{const q=near(p,aa.th);return `Your ${/^[LR]/.test(p.role)?'':side(p.y)+' '}${NM(i,p.role)} against their ${q.role}`}).filter((v,i,s)=>s.indexOf(v)===i).slice(0,4);
+ const mids=ad.th.filter(p=>/DM|CM|LH|RH|CH/.test(p.role)&&p.x>45).sort((x,y)=>Math.abs(x.y-50)-Math.abs(y.y-50)||y.x-x.x),piv=mids[0];
+ const scr=piv?near(piv,ad.us.filter(p=>p.role!=='GK')):null;
+ const best=(fn)=>MOD.filter(f=>f.k!==A.k).map(f=>[f,fn(f)]).sort((x,y)=>y[1]-x[1])[0][0];
+ const hc=(a,fz)=>a.z.reduce((s,z)=>s+(fz(z)?z.u-z.t:0),0);
+ const chase=best(f=>{const a=E.analyse(f,B,'att');return hc(a,z=>z.i===2)*10+E.phaseScore(a)}),hold=best(f=>{const a=E.analyse(f,B,'def');return hc(a,z=>z.i===0||(z.i===1&&z.j>0&&z.j<4))*10+E.phaseScore(a)});
+ const weak=ld.slice(1).filter(l=>l.d<0).sort((x,y)=>x.d-y.d)[0],wa=la.slice(1).filter(l=>l.d<0).sort((x,y)=>x.d-y.d)[0];
+ const ifs=[];
+ if(weak){if(/flank/i.test(weak.lab)){const L=/left/i.test(weak.lab),wp=ad.us.filter(p=>p.role!=='GK'&&(L?p.y<30:p.y>70)).sort((x,y)=>y.x-x.x)[0];ifs.push(`If they keep finding ${weak.t} v ${weak.u} on ${weak.lab.toLowerCase()}, drop your ${wp?wp.role:'wide player'} into the back line and defend as a five.`)}else ifs.push(`If they keep winning the ${weak.lab.toLowerCase()} (${weak.t} v ${weak.u}), switch to ${hold.n} out of possession: it puts the most bodies where they hurt you.`)}
+ if(wa)ifs.push(`If the ${wa.lab.toLowerCase()} stays ${wa.u} v ${wa.t} with the ball, move the play: ${/flank/i.test(wa.lab)?'switch to the other flank early':/Final/.test(wa.lab)?'send a midfielder into the box on every attack':'go around the middle through the full-backs'}.`);
+ ifs.push(`If you are chasing the game after 65 minutes, move to ${chase.n}: of the ten modern systems it puts the most attackers into their final third against a ${B.n}.`);
+ ifs.push(`If you are protecting a lead, close it out in ${hold.n}: the strongest out-of-possession structure against a ${B.n}.`);
+ const g=la.slice(1).filter(l=>l.d>0).sort((x,y)=>y.d-x.d)[0];
+ $('#doc').innerHTML=`<h3>${esc(A.n)} against a ${esc(B.n)} that plays with ${esc(S.n)}</h3><p class="mut">Goal: ${esc(Am.n)}. Shape in possession: ${bands(A)} (from the board). Matchup edge ${sg(edge(A.k,B.k))}.</p>
+ <h4>With the ball</h4><ul><li>${esc(S.inn)}</li>${g?`<li>Your structural advantage: ${esc(g.lab.toLowerCase())}, ${g.u} v ${g.t}. Build your attacks through it.</li>`:''}<li>${esc(la[0].lab)}: ${la[0].u} v ${la[0].t}, ${esc(la[0].txt)}.</li></ul>
+ <h4>Without the ball</h4><ul><li>${esc(Am.b)}</li><li>${esc(S.out)}</li>${piv&&scr?`<li>Their ${esc(piv.role)} is their central outlet: your ${esc(NM(ad.us.indexOf(scr),scr.role))} screens him.</li>`:''}<li>${esc(ld[0].lab)}: ${ld[0].u} v ${ld[0].t}, ${esc(ld[0].txt)}.</li></ul>
+ <h4>Transitions</h4><ul><li>${esc(S.tr)}</li><li>${esc(Am.r)}</li></ul>
+ <h4>Key duels</h4><ul>${duels.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
+ <h4>In-game adjustments</h4><ul>${ifs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ week([...S.th,...Am.th,'shape','setpiece','rondo']);
+ ROOT.querySelectorAll('#sty button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.sty));
+ ROOT.querySelectorAll('#amb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st.amb));
+ $('#ct').hidden=true;
+}
+
+/* ---------- week ---------- */
+
+
+function week(th){
+ $('#wk').innerHTML=DAYS.map(([k,n,s,d])=>{const pick=DR.filter(x=>x.d.includes(k)).map(x=>[x,x.t.filter(t=>th.includes(t)).length]).sort((a,b)=>b[1]-a[1]).slice(0,k==='md1'?2:3);
+  return `<div class="day"><h3>${n} <span>· ${s}</span></h3><p class="mut" style="margin:4px 0 0;font-size:14px">${d}</p>${pick.map(([x])=>`<div class="dr"><b>${esc(x.n)}</b><span class="f">${esc(x.f)}</span><p>${esc(x.c)}</p></div>`).join('')}</div>`}).join('');
+}
+
+/* ---------- cases ---------- */
+
+$('#csl').innerHTML=CS.map(c=>`<div class="case"><span class="y">${esc(c.m)}</span><h3>${esc(c.t)}</h3>${mini(FK[c.a],FK[c.b])}<p>${esc(c.w)}</p><p class="l">${esc(c.l)}</p><button class="btn" type="button" data-a="${c.a}" data-b="${c.b}">Load ${esc(FK[c.a].n)} v ${esc(FK[c.b].n)}</button></div>`).join('');
+
+/* ---------- events ---------- */
+const load=(a,b)=>{st.a=a;st.b=b;st.ph='att';board();$('#h1').scrollIntoView({behavior:'smooth'})};
+ROOT.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=>{st.ph=b.dataset.ph;board()}));
+$('#fa').addEventListener('change',e=>{st.a=e.target.value;board()});
+$('#fb').addEventListener('change',e=>{st.b=e.target.value;st.cb=st.b;board();counter()});
+$('#cb').addEventListener('change',e=>{st.cb=e.target.value;counter()});
+['#cfl','#csl'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)load(b.dataset.a,b.dataset.b)}));
+$('#mx').addEventListener('click',e=>{const t=e.target.closest('td[data-a]');if(t)load(t.dataset.a,t.dataset.b)});
+$('#sty').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.sty=b.dataset.v;plan()}});
+$('#amb').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.amb=b.dataset.v;plan()}});
+$('#cpp').addEventListener('click',()=>{const t=$('#doc').innerText,b=$('#cpp'),ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy plan',1600)},no=()=>{const a=$('#ct');a.value=t;a.hidden=false;a.select()};try{navigator.clipboard.writeText(t).then(ok,no)}catch(e){no()}});
+
+function squad(){const A=FK[st.a],nm=names[st.a]||[];$('#sqi').innerHTML=A.p.map((r,i)=>`<label><span>${esc(r[0])}</span><input data-i="${i}" value="${esc(nm[i]||'')}" maxlength="18" placeholder="Name" aria-label="Name for ${esc(r[0])}"></label>`).join('')}
+$('#sqi').addEventListener('input',e=>{const t=e.target.closest('input');if(!t)return;(names[st.a]||(names[st.a]=Array(11).fill('')))[+t.dataset.i]=t.value;LS('cr.names',names);board()});
+$('#fa').addEventListener('change',squad);
+let drag=null;const svgB=$('#bs');
+svgB.addEventListener('pointerdown',e=>{const g=e.target.closest('#pl g');if(!g)return;const k=[...PL.children].indexOf(g);if(k<0||k>10)return;e.preventDefault();drag=k;svgB.classList.add('dragging');try{svgB.setPointerCapture(e.pointerId)}catch(_){}});
+svgB.addEventListener('pointermove',e=>{if(drag==null)return;const r=fig.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,G=geo;let xm,ym;if(G.v){ym=(px-G.x0)/G.sc;xm=105-(py-G.y0)/G.sc}else{xm=(px-G.x0)/G.sc;ym=(py-G.y0)/G.sc}const x=Math.max(2,Math.min(98,xm/1.05)),y=Math.max(2,Math.min(98,ym/.68)),c=cust[st.a]||(cust[st.a]={att:{},def:{}});c[st.ph][drag]=[+x.toFixed(1),+y.toFixed(1)];board()});
+const endD=()=>{if(drag!=null){drag=null;svgB.classList.remove('dragging');LS('cr.cust',cust)}};svgB.addEventListener('pointerup',endD);svgB.addEventListener('pointercancel',endD);
+$('#rs').addEventListener('click',()=>{delete cust[st.a];LS('cr.cust',cust);board()});
+const fromRoute=()=>{const m=ARDOISE.param('coach').match(/^([0-9a-z]+)-([0-9a-z]+)$/);if(m&&FK[m[1]]&&FK[m[2]]){st.a=m[1];st.b=m[2];st.cb=m[2];return true}return false};
+fromRoute();
+addEventListener('ardoise:route',e=>{if(e.detail.app==='coach'&&fromRoute()){board();counter();squad()}});
+drawPitch();board();counter();matrix();squad();
+}

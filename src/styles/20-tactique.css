@@ -1,0 +1,104 @@
+#app-coach{color-scheme:light dark;--bg:light-dark(#fff,#0a110d);--ink:light-dark(#0c1611,#e8f0eb);--mut:light-dark(#55645c,#97a69d);--rule:light-dark(#e1e8e3,#1f2b25);--card:light-dark(#f2f6f3,#121c17);--pitch:light-dark(#1b6e41,#14532f);--g:light-dark(#0f7a45,#3ccf80);--aw:light-dark(#2a52c9,#7896f2);--acc:light-dark(#d23a26,#ff6b57);--deep:light-dark(#0d4a2e,#0c2a1c)}
+*{box-sizing:border-box;min-width:0}
+#app-coach{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-text);overflow-x:clip}
+#app-coach .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+#app-coach .in{max-width:1240px;margin:0 auto}
+#app-coach h1,#app-coach h2,#app-coach h3{font-family:var(--f-display);letter-spacing:-.022em;line-height:1.08;text-wrap:balance;margin:0}
+#app-coach h2{font-size:clamp(24px,3vw,32px);font-weight:750}
+#app-coach h3{font-size:17px;font-weight:700}
+#app-coach .lede{color:var(--mut);max-width:70ch;margin:8px 0 22px}
+#app-coach .mut{color:var(--mut)}
+#app-coach .scroll{overflow-x:auto}
+#app-coach button,#app-coach select{font:inherit;font-size:16px;color:inherit}
+#app-coach button{cursor:pointer}
+#app-coach :focus-visible{outline:3px solid var(--g);outline-offset:2px}
+#app-coach select{min-height:46px;border-radius:12px;border:1px solid var(--rule);background:var(--card);padding:0 12px;width:100%;font-weight:600}
+#app-coach .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);font-weight:600;font-size:15px;text-decoration:none;color:inherit}
+#app-coach .btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}
+#app-coach .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--card)}
+#app-coach .seg button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:transparent;font-size:15px;font-weight:600;color:var(--mut)}
+#app-coach .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#app-coach .btn[hidden]{display:none}
+#app-coach #pl g{touch-action:none;cursor:grab}
+#app-coach .dragging .pl{transition:none}
+#app-coach .sq{margin-top:14px;border-top:1px solid var(--rule);padding-top:10px}
+#app-coach .sq summary{cursor:pointer;font-weight:600;min-height:32px}
+#app-coach #sqi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;margin-top:8px}
+#app-coach #sqi label{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:center;gap:6px;font-size:13px;color:var(--mut);font-weight:700}
+#app-coach #sqi input{min-height:38px;border-radius:9px;border:1px solid var(--rule);background:var(--bg);color:inherit;padding:0 8px;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app-coach .top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:20px}
+#app-coach .brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:17px}
+#app-coach .brand a{font-weight:500;font-size:14px;color:var(--mut);text-decoration:none}
+#app-coach .brand a:hover{color:var(--ink)}
+#app-coach #h1{font-size:clamp(28px,4.2vw,46px);font-weight:800;max-width:26ch}
+#app-coach .sub{color:var(--mut);margin:10px 0 0;max-width:72ch}
+#app-coach .bw{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);margin-top:26px;align-items:start}
+#app-coach .fig{position:relative;aspect-ratio:105/68;border-radius:14px;overflow:hidden;background:var(--pitch)}
+#app-coach .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#app-coach .pl{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#app-coach .pl text{font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#app-coach .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:10px}
+#app-coach .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+#app-coach .side label{display:block;font-size:14px;color:var(--mut);margin:0 0 4px}
+#app-coach .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+#app-coach .edge{display:flex;align-items:baseline;gap:10px;padding:14px 0 10px;border-top:1px solid var(--rule)}
+#app-coach .edge b{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+#app-coach .ebar{position:relative;height:8px;border-radius:4px;background:var(--card);margin-bottom:6px}
+#app-coach .ebar i{position:absolute;top:0;height:8px;border-radius:4px}
+#app-coach .ebar s{position:absolute;left:50%;top:-3px;width:2px;height:14px;background:var(--mut)}
+#app-coach .lines{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+#app-coach .lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+#app-coach .lines b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#app-coach .lines span{grid-column:1/-1;font-size:14px;color:var(--mut)}
+#app-coach .lines .up b{color:var(--g)}
+#app-coach .lines .dn b{color:var(--acc)}
+#app-coach .zg{display:grid;grid-template-columns:7.5em repeat(3,minmax(0,1fr));gap:2px;font-size:13px;margin-top:16px}
+#app-coach .zg div{min-height:30px;display:grid;place-items:center;border-radius:5px;font-variant-numeric:tabular-nums;font-weight:600}
+#app-coach .zg .h{color:var(--mut);font-weight:500;justify-items:start;place-items:center start}
+@media(max-width:860px){#app-coach .bw{grid-template-columns:1fr}}
+@media(max-width:560px){#app-coach .fig{aspect-ratio:68/105}}
+#app-coach .cf{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+#app-coach .cc{background:var(--card);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+#app-coach .cc .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+#app-coach .cc .hd b{font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--g);font-variant-numeric:tabular-nums}
+#app-coach .mini{display:block;width:100%;height:auto;border-radius:8px}
+#app-coach .cc ul{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}
+#app-coach .cc .btn{align-self:flex-start;margin-top:auto}
+#app-coach .how{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 32px}
+#app-coach .how p{margin:0;padding:12px 0;border-top:2px solid var(--ink)}
+#app-coach .mx{border-collapse:separate;border-spacing:2px;min-width:760px;width:100%;font-size:13px}
+#app-coach .mx th{font-weight:600;color:var(--mut);padding:4px;white-space:nowrap}
+#app-coach .mx th.r{text-align:left;color:var(--ink);padding-right:10px}
+#app-coach .mx td{height:36px;text-align:center;border-radius:5px;font-variant-numeric:tabular-nums;cursor:pointer;font-weight:600}
+#app-coach .mx td:hover{outline:2px solid var(--ink);outline-offset:-2px}
+#app-coach .gp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px);align-items:start}
+#app-coach .gp .ctl{display:grid;gap:16px}
+#app-coach .gp .ctl label{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
+#app-coach .doc{border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,3vw,30px)}
+#app-coach .doc h3{font-size:20px;margin-bottom:6px}
+#app-coach .doc h4{margin:18px 0 4px;font-size:15px}
+#app-coach .doc p,#app-coach .doc li{margin:0 0 6px;max-width:72ch}
+#app-coach .doc ul{padding-left:20px;margin:0}
+#app-coach .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--card);margin:0 6px 6px 0}
+@media(max-width:860px){#app-coach .gp{grid-template-columns:1fr}}
+#app-coach .wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#app-coach .day{border-top:3px solid var(--g);padding-top:12px}
+#app-coach .day h3 span{color:var(--mut);font-weight:500}
+#app-coach .dr{padding:12px 0;border-bottom:1px solid var(--rule)}
+#app-coach .dr b{display:block}
+#app-coach .dr .f{font-size:14px;color:var(--mut)}
+#app-coach .dr p{margin:4px 0 0;font-size:15px}
+@media(max-width:980px){#app-coach .wk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#app-coach .wk{grid-template-columns:1fr}}
+#app-coach .cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+#app-coach .case{background:var(--bg);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+#app-coach .case .y{font-size:14px;color:var(--mut)}
+#app-coach .case p{margin:0;font-size:15px}
+#app-coach .case .l{color:var(--ink);font-weight:600}
+#app-coach .case .btn{align-self:flex-start;margin-top:auto}
+#app-coach .gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 32px}
+#app-coach .gl div{border-top:2px solid var(--ink);padding-top:10px}
+#app-coach .gl p{margin:4px 0 16px;color:var(--mut)}
+#app-coach footer{font-size:14px;color:var(--mut);border-top:1px solid var(--rule)}
+#app-coach footer p{max-width:92ch;margin:0 0 8px}

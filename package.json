@@ -1,0 +1,26 @@
+{
+  "name": "ardoise",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Ardoise — prévisions, tactique, mouvements en 3D et studio de contenu football, dans un seul fichier hors ligne.",
+  "license": "UNLICENSED",
+  "author": "Florian Iglesias",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "donnees": "node scripts/donnees.mjs",
+    "prive": "node scripts/prive.mjs",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "captures": "node scripts/captures.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

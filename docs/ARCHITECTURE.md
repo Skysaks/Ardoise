@@ -1,0 +1,69 @@
+# Architecture
+
+Ardoise est une application monopage en JavaScript sans framework, livrée en un seul fichier HTML qui embarque ses polices et un sous-ensemble de three.js. Ce document décrit la chaîne de build, l’organisation du code, les trois modèles de calcul et le moteur 3D.
+
+## De `src/` à `dist/`
+
+```
+src/index.html ─────┐
+src/styles/*.css    ├─ scripts/build.mjs ──► dist/ardoise.html (≈ 1,1 Mo, autonome)
+src/fonts/*.woff2   │     • <link rel="stylesheet"> → <style> (url() des polices → data:font/woff2)
+src/vendor/three.js │     • <script src> d'un même data-bundle → un seul <script>
+src/js/**/*.js ─────┘     • commentaire <!--instantane--> laissé en place (point d'injection du build privé)
+```
+
+- `npm run build -- --check` reconstruit en mémoire et compare octet par octet avec `dist/` ; la CI échoue au moindre écart.
+- `scripts/lib.mjs` porte aussi les contrôles : ressources externes (`src`/`href`, `url()`, `@import`, `import()`), budget de taille, données personnelles et jetons.
+- `scripts/prive.mjs` produit `prive/ardoise.html` (ignoré par git) en injectant `var INSTANTANE = …` avant le cœur de calcul.
+- `scripts/vendor-three.mjs` reconstruit `src/vendor/three.min.js` avec esbuild à partir de `scripts/three-entree.js` (liste des classes exportées). La version de three.js est épinglée.
+
+## Ordre de chargement
+
+| Bloc | Fichiers | Rôle |
+|---|---|---|
+| Coquille | `js/coque/00-prealable.js` | `window.ARDOISE` : liste des outils, lecture de la route `#outil-paramètre` |
+| 3D | `vendor/three.min.js` | global `THREE` |
+| (privé) | `<!--instantane-->` | `INSTANTANE` dans le build privé uniquement |
+| Cœur | `js/coeur/01-donnees.js` | `LIGUES` : saison openfootball générée par `npm run donnees` |
+| | `03-prevision.js` | `MODEL`, `DATA` : notes, simulations, auto-évaluation, import |
+| | `04-structure.js` | `F` (12 systèmes), `E` : modèle structurel par zones |
+| | `05-coaching.js` | contres, styles, ambitions, exercices, semaine type |
+| | `06-mouvement.js` | `AR` (24 rôles), `FORM`, `SITS` (8 situations), `ENG` : moteur de mouvement |
+| Moteur 3D | `js/3d/stade.js` | `A3D.Stadium`, `A3D.Skyline` |
+| Outils | `js/apps/accueil.js` … `studio.js` | un bloc `{ … }` par outil, limité à sa section (`#app-…`) |
+| Coquille | `js/coque/80-palette.js`, `90-routeur.js` | palette de commandes, routeur à transitions de vue |
+
+Chaque outil interroge son propre sous-arbre (`ROOT.querySelector`), si bien que les identifiants peuvent se répéter d’un outil à l’autre sans conflit. Les outils communiquent par la route (`#coach-352-4231`, `#lab-433-442`, `#matchday-laliga`) et l’événement `ardoise:route`.
+
+## Modèle de prévision (`03-prevision.js`)
+
+1. **Notes** : pour chaque club, une attaque `a` et une défense `d` ; buts attendus à domicile `μ_dom · exp(a_i − d_j)`, à l’extérieur `μ_ext · exp(a_j − d_i)`, où `μ_dom` et `μ_ext` sont estimés sur le championnat. Ajustement par maximum de vraisemblance de Poisson, matchs pondérés par une demi-vie de 150 jours, et six matchs fictifs « moyens » par club pour amortir le début de saison.
+2. **Instantané** (build privé) : sans les buts, la force globale est recalée pour reproduire les points par match du classement.
+3. **Simulation** : 10 000 saisons, chaque match restant du calendrier officiel tiré score par score dans une grille 9 × 9 cumulée ; classement aux points, puis différence de buts, puis buts marqués.
+4. **Sorties** par club : distribution des places, titre, Europe, relégation, barrage, fourchette de points (10e–90e centile), différence de buts finale attendue, forme sur cinq matchs.
+5. **Auto-évaluation** : journée par journée, le modèle est réajusté sur les seuls résultats antérieurs et ses probabilités 1-N-2 sont notées (log loss, RPS) face à la fréquence des issues du championnat ; calibration sur cinq tranches de probabilité.
+
+## Modèle structurel (`04-structure.js`)
+
+Chaque système a deux formes (avec et sans ballon). Le terrain est découpé en 3 tiers × 5 couloirs ; chaque zone reçoit, pour chaque équipe, une présence pondérée par la distance des joueurs. La différence de présence donne les surnombres, les lignes (sortie de balle, milieu, dernier tiers) et l’avantage d’un système sur l’autre, centré pour que le score mesure l’ajustement entre deux formes et non la force d’un dessin.
+
+## Moteur de mouvement (`06-mouvement.js`)
+
+Une situation est une suite d’étapes décrites par des règles (qui a le ballon, quel mécanisme collectif). Le moteur place les 22 joueurs à chaque étape selon leur rôle et le système, puis l’interface interpole entre deux étapes. C’est un modèle d’enseignement, pas une donnée de suivi.
+
+## Moteur 3D (`js/3d/stade.js`)
+
+- **`A3D.Stadium(hôte, options)`** : stade de nuit (pelouse tondue dessinée sur un canvas, lignes réglementaires, buts et filets, quatre tribunes texturées de public, toits, pylônes et halos), lumière hémisphérique + soleil à ombres portées, rendu ACES.
+  - Joueurs : capsule + tête, étiquette de poste en sprite (texture mise en cache), anneau jaune pour le joueur suivi.
+  - Ballon avec ombre, trajectoires de passe en tube courbe, flèches de course (pleines pour nous, pointillées pour eux), colonnes de zones.
+  - Caméras : diffusion, tactique, zénithale, rasante, vue du joueur ; orbite à la souris ou au doigt, zoom à la molette, double-clic pour revenir.
+  - `setFrame`, `setZones`, `setCam`, `setView`, `render(l, h)` pour un rendu synchrone à une taille donnée (Studio).
+- **`A3D.Skyline(hôte, options)`** : grille de barres (lignes × colonnes) dont la hauteur et la couleur suivent une valeur ; survol par lancer de rayon, montée animée, cadrage automatique selon le format.
+- **Sobriété** : une boucle `requestAnimationFrame` ne tourne que pendant un mouvement (caméra ou joueurs) et seulement si l’hôte est visible (`IntersectionObserver`) ; elle s’arrête après une demi-seconde d’immobilité. `prefers-reduced-motion` coupe l’orbite automatique et les animations. Sans WebGL, l’hôte affiche un message et la vue 2D reste disponible.
+- **Studio** : un stade et une skyline hors écran (`preserveDrawingBuffer`) sont rendus à la taille de la zone visuelle puis copiés dans le canvas de la diapositive ; l’enregistrement vidéo capture ce canvas image par image.
+
+## Tests
+
+- `tests/build.test.mjs` : `dist/` identique aux sources, aucune ressource externe, document complet, mention de droits, fichiers référencés présents, aucun fichier orphelin, aucune donnée personnelle.
+- `tests/modele.test.mjs` : exécute le cœur de calcul tel quel dans un contexte isolé ; calendrier complet, probabilités cohérentes, distributions qui somment à 1, auto-évaluation meilleure que la référence, import (formats, rejets, doublons), instantané, modèle structurel, moteur de mouvement.
+- `tests/e2e/app.spec.mjs` : parcours bureau et mobile décrits dans `build.config.json` (outils, palette, stade 3D et vue du joueur, gabarit 3D du Studio, import de résultats), réseau coupé, aucune erreur de console, aucun débordement horizontal. Chromium tourne avec WebGL logiciel (SwiftShader).

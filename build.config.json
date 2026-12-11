@@ -1,0 +1,233 @@
+{
+  "name": "Ardoise",
+  "repo": "Skysaks/Ardoise",
+  "lang": "fr",
+  "budgetKo": 1600,
+  "pages": [
+    {
+      "src": "src/index.html",
+      "out": "dist/ardoise.html",
+      "site": "index.html",
+      "e2e": {
+        "ready": "#app-home h1",
+        "flows": [
+          {
+            "name": "les quatre outils s'ouvrent depuis la barre",
+            "steps": [
+              {
+                "click": ".topnav [data-app=matchday]",
+                "see": "#app-matchday #hm td"
+              },
+              {
+                "click": ".topnav [data-app=coach]",
+                "see": "#app-coach #lines li"
+              },
+              {
+                "click": ".topnav [data-app=lab]",
+                "see": "#app-lab #steps li"
+              },
+              {
+                "click": ".topnav [data-app=studio]",
+                "see": "#app-studio #cv"
+              }
+            ]
+          },
+          {
+            "name": "la palette de commandes mène à un duel tactique",
+            "steps": [
+              {
+                "press": "Control+k",
+                "see": "#palette input"
+              },
+              {
+                "fill": [
+                  "#palette input",
+                  "352 v 4231"
+                ],
+                "wait": 300
+              },
+              {
+                "press": "Enter",
+                "see": "#app-coach #lines li",
+                "text": [
+                  "#app-coach #h1",
+                  "3-5-2"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "vue 3D du laboratoire de mouvement",
+            "steps": [
+              {
+                "click": ".topnav [data-app=lab]",
+                "see": "#app-lab #steps li"
+              },
+              {
+                "click": "#app-lab [data-view3d=on]",
+                "see": "#app-lab .v3d canvas",
+                "wait": 800
+              },
+              {
+                "click": "#app-lab [data-cam=pov]",
+                "wait": 600
+              }
+            ]
+          },
+          {
+            "name": "le studio produit un visuel 3D",
+            "steps": [
+              {
+                "click": ".topnav [data-app=studio]",
+                "see": "#app-studio #cv"
+              },
+              {
+                "click": "#app-studio #tp [data-t=scene3d]",
+                "wait": 1200,
+                "see": "#app-studio #cv"
+              }
+            ]
+          },
+          {
+            "name": "import de résultats dans les prévisions",
+            "steps": [
+              {
+                "click": ".topnav [data-app=matchday]",
+                "see": "#app-matchday #hm td"
+              },
+              {
+                "fill": [
+                  "#app-matchday #imp-txt",
+                  "Crystal Palace 2-0 Leeds"
+                ]
+              },
+              {
+                "click": "#app-matchday #imp-go",
+                "text": [
+                  "#app-matchday #imp-msg",
+                  "1 result added"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "captures": {
+        "wait": 3500,
+        "desktop": [
+          {
+            "eval": "location.hash='home'",
+            "wait": 2500
+          }
+        ],
+        "mobile": [
+          {
+            "eval": "location.hash='home'",
+            "wait": 2500
+          }
+        ],
+        "extra": [
+          {
+            "file": "previsions-skyline.png",
+            "steps": [
+              {
+                "eval": "location.hash='matchday'",
+                "wait": 1500
+              },
+              {
+                "click": "#app-matchday [data-sky=on]",
+                "wait": 2500
+              },
+              {
+                "eval": "document.getElementById('heat').scrollIntoView()",
+                "wait": 800
+              }
+            ]
+          },
+          {
+            "file": "tactique-terrain.png",
+            "steps": [
+              {
+                "eval": "location.hash='coach-352-4231'",
+                "wait": 1500
+              },
+              {
+                "click": "#app-coach [data-terrain=on]",
+                "wait": 3000
+              }
+            ]
+          },
+          {
+            "file": "mouvement-stade.png",
+            "steps": [
+              {
+                "eval": "location.hash='lab'",
+                "wait": 1500
+              },
+              {
+                "click": "#app-lab [data-view3d=on]",
+                "wait": 800
+              },
+              {
+                "click": "#app-lab #pp",
+                "wait": 3200
+              },
+              {
+                "eval": "document.querySelector('#app-lab .v3d').scrollIntoView({block:'center'})",
+                "wait": 600
+              }
+            ]
+          },
+          {
+            "file": "studio-3d.png",
+            "steps": [
+              {
+                "eval": "location.hash='studio'",
+                "wait": 1500
+              },
+              {
+                "click": "#app-studio #tp [data-t=scene3d]",
+                "wait": 2500
+              }
+            ]
+          },
+          {
+            "file": "palette.png",
+            "steps": [
+              {
+                "eval": "location.hash='home'",
+                "wait": 1500
+              },
+              {
+                "eval": "window.dispatchEvent(new CustomEvent('ardoise:palette'))",
+                "wait": 300
+              },
+              {
+                "eval": "const i=document.getElementById('pal-q');i.value='352 v 4231';i.dispatchEvent(new Event('input'))",
+                "wait": 400
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "e2e": {
+    "timeout": 90000
+  },
+  "privacy": {
+    "skip": [
+      "donnees/openfootball/2026-27-en.1.json",
+      "donnees/openfootball/2026-27-es.1.json",
+      "donnees/openfootball/2026-27-it.1.json",
+      "donnees/openfootball/2026-27-de.1.json",
+      "donnees/openfootball/2026-27-fr.1.json"
+    ]
+  },
+  "card": {
+    "kicker": "Football · prévisions, tactique, 3D, contenu",
+    "tagline": "Lire le jeu, le préparer, le montrer : quatre outils sur une même ardoise, en 3D.",
+    "background": "#0B140F",
+    "accent": "#3CCF80"
+  }
+}

@@ -1,0 +1,25 @@
+# Journal des modifications
+
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
+
+## [2.0.0] — 2026-12-11
+
+Première version publiée du dépôt. Elle réunit et refond quatre outils construits séparément (Matchday Intelligence, Coach’s Room, Movement Lab, Content Studio).
+
+### Ajouté
+
+- **3D** (three.js r187, sous-ensemble embarqué) : stade vivant en page d’accueil, laboratoire de mouvement en stade 3D avec cinq caméras dont la vue du joueur, terrain 3D des surnombres en tactique, skyline 3D des places finales en prévisions.
+- **Studio** : trois gabarits 3D (replay en stade, skyline de saison, carte des surnombres), exportables en image, carrousel et vidéo ; 18 gabarits au total.
+- **Données ouvertes** : calendrier complet et résultats openfootball (domaine public), actualisation hebdomadaire par la CI, ajout de résultats dans l’outil avec rejet des doublons.
+- **Modèle de prévision v2** : notes d’attaque et de défense ajustées sur les buts, pondération des matchs récents, simulation sur le calendrier réel score par score, départage à la différence de buts.
+- **Auto-évaluation** : log loss, RPS et calibration hors échantillon, face à une référence naïve.
+- **Palette de commandes** (Ctrl K, ⌘ K ou /) : outils, clubs, systèmes, situations, gabarits, duels « 352 v 4231 ».
+- Routes profondes pour la tactique (`#coach-352-4231`), transitions de vue entre outils.
+- Build privé (`npm run prive`) pour un instantané sous licence, jamais versionné.
+- Tests du cœur de calcul (node:test), parcours 3D de bout en bout (Playwright avec WebGL logiciel), captures et carte de partage.
+
+### Modifié
+
+- Polices embarquées (Barlow Condensed, Source Sans 3, IBM Plex Mono), y compris dans les visuels du Studio.
+- Page d’accueil refondue : héros 3D, l’essentiel de la saison par championnat, accès directs.
+- Table de puissance : forme, xG pour et contre, différence de buts.
