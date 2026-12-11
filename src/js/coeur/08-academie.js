@@ -1,0 +1,305 @@
+/* Academy: a learning path in football analysis and what it changes for analysts, coaches and managers.
+   Each lesson: text, key points, consequences for each job, an optional figure (system v system, phase, innovations),
+   a link into one of the tools and a short quiz. */
+var ACAD = {
+  tracks: [
+    { k: 'analyst', n: 'Analyst', who: 'Video and data analyst, opposition scout, performance analyst.',
+      job: 'Turns matches into evidence the staff can act on: what happened, why it happened, what to do about it.',
+      deliver: ['Opposition report before every match', 'Post-match review with tagged clips', 'Set-piece library and the opponent’s routines', 'A handful of indicators the coach actually reads'],
+      modules: ['m1', 'm7', 'm2', 'm6', 'm5', 'm8'],
+      path: 'No licence is required. Clubs hire on evidence: a portfolio of reports and clips, fluency with video and data tools, and often a first coaching badge (in France the BMF, equivalent to the UEFA B) to speak the coaches’ language.' },
+    { k: 'coach', n: 'Coach', who: 'Coach, assistant coach, academy coach (entraîneur, entraîneur adjoint).',
+      job: 'Turns a game model into sessions, cues and corrections players can apply on Saturday.',
+      deliver: ['A game model written down in principles', 'A training week built backwards from the match', 'Two or three coaching cues per session', 'Individual feedback, short and concrete'],
+      modules: ['m2', 'm3', 'm5', 'm6', 'm4', 'm8'],
+      path: 'In France the federation path runs BMF (UEFA B), BEF (UEFA A), then BEFF (UEFA Elite Youth A) for academies or BEPF (UEFA Pro) for the professional game. Check the current FFF rules for each level.' },
+    { k: 'manager', n: 'Manager', who: 'Head coach, manager, technical director.',
+      job: 'Owns the style, picks the team, leads the staff, speaks for the team and shapes recruitment.',
+      deliver: ['A style and a game model the whole club recognises', 'Team selection and in-game decisions', 'Staff roles: who decides what, by when', 'Player profiles for recruitment'],
+      modules: ['m3', 'm4', 'm8', 'm7', 'm1', 'm5'],
+      path: 'Head coaches in Ligue 1 and Ligue 2 must hold the BEPF (UEFA Pro licence) under the FFF’s rules for coaches. Below that, requirements depend on the level of competition.' }
+  ],
+
+  modules: [
+    { k: 'm1', n: 'Reading the game', d: 'Moments, principles, and how to watch a match without being fooled by the score.', lessons: [
+      { id: 'moments', t: 'Four moments and set pieces', min: 5,
+        body: ['A match is not ninety minutes of the same thing. Coaches split it into four moments: organised attack (we have the ball and our shape), defensive transition (we just lost it), organised defence (they have the ball and we are set), and attacking transition (we just won it). Set pieces are a fifth, separate game.',
+          'Every team behaves differently in each moment. A side that dominates possession can be fragile in defensive transition; a deep block can be lethal in attacking transition. Describing a team moment by moment is the first discipline of analysis.',
+          'The board in Ardoise shows two of these moments as shapes: with the ball and without it. Transitions are the seconds in between, when shapes are broken and the fastest decision wins.'],
+        key: ['Describe teams moment by moment, never “in general”', 'Transitions decide many matches because shapes are broken', 'Set pieces are a game of their own and deserve their own plan'],
+        job: { analyst: 'Structure every report by moment: a reader should find “their defensive transition” in five seconds.', coach: 'Each training session should target one moment; mixing all four in one drill teaches none.', manager: 'Ask the staff for one sentence per moment: that is your game model in its shortest form.' },
+        fig: { a: '433', b: '442', ph: 'att' }, try: { l: 'Switch phases on the board', h: '#coach-433-442' },
+        quiz: [
+          { q: 'Your team has just lost the ball in midfield. Which moment is this?', o: ['Organised defence', 'Defensive transition', 'Attacking transition', 'Organised attack'], a: 1, e: 'Losing the ball starts the defensive transition: the shape is still the attacking one and the team must react before it can reorganise.' },
+          { q: 'Why describe a team moment by moment?', o: ['It is shorter', 'Teams often behave very differently in each moment', 'Data providers require it', 'Only transitions matter'], a: 1, e: 'Strong in possession and weak in transition is a common profile; an average over the whole match hides it.' }] },
+      { id: 'principles', t: 'Principles of play', min: 6,
+        body: ['Below formations sit principles, the rules every player applies whatever the system. In attack: width (stretch the block), depth (threaten behind and offer a safe ball back), penetration (go forward when possible), support (always a passing angle near the ball) and mobility (movement that drags defenders).',
+          'In defence they mirror each other: pressure on the ball, cover behind the presser, balance on the far side, compactness between lines, and delay when outnumbered, to buy time for team-mates to recover.',
+          'Principles are what you coach and what you judge. “He played badly” is an opinion; “he gave no passing angle when the centre-back had the ball” is an observation tied to a principle.'],
+        key: ['Attack: width, depth, penetration, support, mobility', 'Defence: pressure, cover, balance, compactness, delay', 'Tie every judgement to a principle'],
+        job: { analyst: 'Tag clips by principle, not by player: the coach can then pull “support in build-up” across ten matches.', coach: 'Write the game model as principles, then translate each into one coaching cue.', manager: 'Principles survive changes of system and players; make them the club’s shared language.' },
+        try: { l: 'Read the board’s zone counts', h: '#coach-433-442' },
+        quiz: [
+          { q: 'A defender steps out to press the ball carrier. Which principle must his team-mate apply at once?', o: ['Width', 'Cover', 'Penetration', 'Mobility'], a: 1, e: 'When one player presses, the nearest team-mate covers the space behind him.' },
+          { q: 'Which is an observation rather than an opinion?', o: ['“He looked lazy.”', '“He offered no passing angle in build-up.”', '“He is not good enough.”', '“He had a bad day.”'], a: 1, e: 'An observation can be checked on video and tied to a principle; the others cannot.' }] },
+      { id: 'watching', t: 'Watching like an analyst', min: 6,
+        body: ['Fans follow the ball. Analysts watch the players without it: where the full-backs stand when the centre-back has the ball, how far apart the two banks of four are, who presses first. The first fifteen minutes usually reveal the planned structure; changes after half-time reveal the coach’s reading of the match.',
+          'Take timestamped notes and keep two columns: what you saw, and what you think it means. Mixing them is how reports go wrong. Then check the hypothesis against more clips before writing it down as a fact.',
+          'Beware the score. A team that wins is described as well organised, a team that loses as disorganised, often from the same footage. Judge the process (chances created, structure held), then the result.'],
+        key: ['Watch off the ball, unit by unit', 'Separate observation from interpretation', 'Judge process before outcome'],
+        job: { analyst: 'Live, note one unit per half; after the match, verify every claim with at least two clips.', coach: 'Ask for evidence before changing a session because of one bad half.', manager: 'Do not let the score write the debrief; ask what you would say had the late goal not gone in.' },
+        try: { l: 'Watch the runs in the 3D stadium', h: '#lab-433-442' },
+        quiz: [
+          { q: 'Which part of a match usually shows the planned structure most clearly?', o: ['The last ten minutes', 'The first fifteen minutes', 'Stoppage time', 'The goals'], a: 1, e: 'Before goals and fatigue change things, teams play their plan.' },
+          { q: 'Your team lost 1–0 to a deflected late goal after creating more chances. What does outcome bias push you to do?', o: ['Review the chances created', 'Call the plan a failure', 'Check the shot quality', 'Separate process and result'], a: 1, e: 'Outcome bias judges the decision by the result. The process may have been sound.' }] }
+    ] },
+
+    { k: 'm2', n: 'Space and numbers', d: 'Zones, lanes, half-spaces, overloads and the players who stay behind the ball.', lessons: [
+      { id: 'zones', t: 'Thirds, lanes and half-spaces', min: 5,
+        body: ['Analysts cut the pitch into three thirds (build-up, middle, final) and five vertical lanes: two wings, two half-spaces and the centre. The grid is a shared language: “they lose the ball in our right half-space of the middle third” means the same thing to everyone.',
+          'The half-spaces, between the wing and the centre, are prized because a player there can pass in every direction, shoot, cross or combine, and defenders disagree about who should mark him: the full-back or the centre-back, the winger or the midfielder.',
+          'A good attacking structure occupies all five lanes without two players in the same lane on the same line. The Innovation lab counts the lanes you hold in the final third.'],
+        key: ['Three thirds × five lanes = fifteen zones', 'Half-spaces create marking doubts', 'Occupy every lane, never two players in one'],
+        job: { analyst: 'Use the zone grid for every location you write down; it makes reports comparable across matches.', coach: 'Mark the five lanes with cones in positional games: players learn the structure faster.', manager: 'Recruit for the zones your game model needs filled, not just for a position name.' },
+        fig: { a: '433', b: '442', ph: 'att' }, try: { l: 'Count lanes in the Innovation lab', h: '#coach-433-442', iv: 'inside' },
+        quiz: [
+          { q: 'Why are half-spaces valuable for an attacker?', o: ['They are closer to the corner flag', 'Marking responsibility is unclear and every action is possible', 'Offside does not apply there', 'Referees watch them less'], a: 1, e: 'Between full-back and centre-back, the receiver can pass, shoot or dribble, and defenders hesitate over who marks him.' },
+          { q: 'How many zones does the grid used in Ardoise have?', o: ['9', '12', '15', '18'], a: 2, e: 'Three thirds times five lanes.' }] },
+      { id: 'overloads', t: 'Overloads and the free man', min: 6,
+        body: ['Football is decided locally. A team can be outnumbered overall and still have three against two where the ball is. Analysts distinguish numerical superiority (more players), positional superiority (better placed, for example between the lines) and qualitative superiority (a better player in a duel).',
+          'The free man is the player nobody marks. Build-up is the search for him: two centre-backs against one striker means one is free; a pivot against two forwards may be the free man if their midfield stays back.',
+          'Every overload is paid for somewhere else. Push a full-back inside to make three against two in midfield and the flank goes from two against two to one against two. The Innovation lab shows the receipt for each change.'],
+        key: ['Numbers, position, quality: three kinds of superiority', 'Build-up is a search for the free man', 'Every overload creates an underload elsewhere'],
+        job: { analyst: 'Report where the opponent is outnumbered, and what they leave thin to get there.', coach: 'Train recognition: in rondos and positional games, reward the pass to the free man.', manager: 'When a plan creates an overload, ask the staff where the matching gap is, and who covers it.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['ifb'] }, try: { l: 'Invert a full-back', h: '#coach-433-442', iv: 'ifb' },
+        quiz: [
+          { q: 'A full-back moves inside to make 3 v 2 in midfield. What usually happens on his flank?', o: ['Nothing changes', 'The flank becomes thinner', 'The winger is now offside', 'The opponent loses a player'], a: 1, e: 'The overload in the centre is paid for on the flank, where the winger is often left alone.' },
+          { q: 'A world-class winger beats his full-back one against one. Which superiority is this?', o: ['Numerical', 'Positional', 'Qualitative', 'Structural'], a: 2, e: 'Same numbers, but a better player in the duel.' }] },
+      { id: 'restdef', t: 'Rest defence and counter-pressing', min: 6,
+        body: ['Rest defence is the group that stays behind the ball while the team attacks, ready for the moment it is lost. A common reference is two centre-backs plus three in front (a “2 + 3”), though the right number depends on how many forwards the opponent leaves up.',
+          'It works with counter-pressing: winning the ball back within seconds of losing it, while the opponent is still disorganised. Close support around the ball means players are near to press; a solid rest defence means a counter that escapes the press still meets defenders.',
+          'The trade-off is direct: each extra player behind the ball is one fewer in the final third. Teams that dominate possession invest more in rest defence because counters are their main danger.'],
+        key: ['Rest defence = who stays behind the ball', 'Counter-press + rest defence = few counters conceded', 'Each player behind the ball is one fewer attacker'],
+        job: { analyst: 'Count the opponent’s rest defence when they attack: it tells you how many to leave high for your counters.', coach: 'Make it a rule players can check: “before the forward pass, two plus three behind”.', manager: 'Decide the risk level: how many players may attack at once is a club decision, not a player’s mood.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['rest'] }, try: { l: 'Set a 2 + 3 rest defence', h: '#coach-433-442', iv: 'rest' },
+        quiz: [
+          { q: 'What is a “2 + 3” rest defence?', o: ['Two strikers and three midfielders pressing', 'Two centre-backs plus three players in front of them staying behind the ball', 'A 2-3-5 formation', 'Two set-piece takers'], a: 1, e: 'Five players remain behind the ball when the team attacks, two of them centre-backs.' },
+          { q: 'Why do possession teams invest heavily in rest defence?', o: ['To score more goals', 'Because counters are their main danger', 'Because rules require it', 'To rest players'], a: 1, e: 'With many players committed forward, a lost ball can become a counter against a thin defence.' }] }
+    ] },
+
+    { k: 'm3', n: 'Systems', d: 'Formations as starting shapes, how they meet, and how to choose one.', lessons: [
+      { id: 'shapes', t: 'A formation is a starting shape', min: 5,
+        body: ['“4-3-3” describes where players stand at kick-off, nothing more. With the ball, a 4-3-3 often becomes a 2-3-5 or a 3-2-5; without it, a 4-5-1 or a 4-4-2 when a midfielder steps up beside the striker.',
+          'Coaches therefore describe two shapes: in possession and out of possession, and the movements that link them. Two teams both listed as 4-2-3-1 can play completely different football.',
+          'On the board, the same eleven players change shape when you switch phase. The lines and zone counts under the board change with them.'],
+        key: ['The listed formation is a kick-off position', 'Describe the shape with the ball and without it', 'The movements between shapes are the real system'],
+        job: { analyst: 'Draw the opponent’s two shapes, not their team-sheet formation.', coach: 'Teach the transition from one shape to the other as its own pattern.', manager: 'Pick players for the shapes you need, including the movement between them.' },
+        fig: { a: '4231', b: '433', ph: 'def' }, try: { l: 'Toggle phases on the board', h: '#coach-4231-433' },
+        quiz: [
+          { q: 'A team listed as 4-3-3 attacks with five players across the last line. Which shape is that closest to?', o: ['4-4-2', '2-3-5 or 3-2-5', '5-4-1', '4-1-4-1'], a: 1, e: 'Five on the last line, with two or three behind and a pivot, is the classic attacking shape of a modern 4-3-3.' },
+          { q: 'Two teams are both listed as 4-2-3-1. What can you conclude?', o: ['They play the same way', 'Very little: their shapes with and without the ball may differ', 'Both press high', 'Both have a target man'], a: 1, e: 'The team-sheet formation says little about how a team actually plays.' }] },
+      { id: 'matchups', t: 'How systems meet', min: 6,
+        body: ['When two systems meet, count line against line. Two strikers against a back three leaves one centre-back free; one striker against a back four leaves two free. A single pivot against two attacking midfielders is outnumbered unless someone helps.',
+          'Each mismatch is an opportunity for one side and a problem the other must solve, by moving a player, changing a role or accepting the risk. That is why coaches adjust at half-time: the first half showed which mismatches mattered.',
+          'The matrix in Ardoise scores every system against every other from zone counts only. It is a starting point for preparation, not a prediction: players, roles and quality change everything.'],
+        key: ['Count line against line: who is free?', 'Every mismatch must be solved or accepted', 'Structure is a starting point, not a forecast'],
+        job: { analyst: 'Open each report with the line-by-line count and the two mismatches that matter most.', coach: 'Prepare the answer to each mismatch in training: who moves, on what cue.', manager: 'Decide before the match which mismatch you will exploit and which risk you will accept.' },
+        fig: { a: '352', b: '4231', ph: 'att' }, try: { l: 'Compare 3-5-2 and 4-2-3-1', h: '#coach-352-4231' },
+        quiz: [
+          { q: 'Your back three faces two strikers. In build-up, what do you have?', o: ['A free centre-back', 'A numerical disadvantage', 'An offside trap', 'Nothing special'], a: 0, e: 'Three against two leaves one centre-back unmarked.' },
+          { q: 'What does a structural matrix of systems ignore?', o: ['Where players stand', 'Player quality, roles and intensity', 'The number of players', 'The size of zones'], a: 1, e: 'Zone counts say nothing about who is better, faster or fresher.' }] },
+      { id: 'choosing', t: 'Choosing a system', min: 6,
+        body: ['Coaches usually choose in this order: the players you have, the way you want to play, then the opponent. A back three needs centre-backs who can defend wide spaces and wing-backs with endurance; a 4-3-3 with a single pivot needs a pivot who can cover alone.',
+          'The game model ties it together: a short document of principles for each moment. The system is the shape that makes those principles easiest for these players.',
+          'Changing system for each opponent has a cost: players need repetitions to execute movements automatically. Many coaches keep one main system and prepare one alternative.'],
+        key: ['Players first, style second, opponent third', 'The game model comes before the formation', 'Changing system costs training time'],
+        job: { analyst: 'Show the coach which of your players fit which shapes, with evidence.', coach: 'Master one main system and one alternative; switching weekly dilutes training.', manager: 'Make the system a recruitment criterion: every signing should fit the main shape.' },
+        try: { l: 'Find counters to a system', h: '#coach-4231-442' },
+        quiz: [
+          { q: 'What usually comes first when choosing a system?', o: ['The opponent', 'The players available', 'What the champions play', 'The weather'], a: 1, e: 'A system the players cannot execute will fail, however clever it looks.' },
+          { q: 'What is a game model?', o: ['A video game', 'A written set of principles for each moment', 'A formation diagram', 'A fitness test'], a: 1, e: 'The game model states how the team wants to play in each moment; the system serves it.' }] }
+    ] },
+
+    { k: 'm4', n: 'Roles and their innovations', d: 'Full-backs, number nines and midfielders: how roles changed, and what each change costs.', lessons: [
+      { id: 'fullbacks', t: 'Full-backs: from overlap to inversion', min: 7,
+        body: ['For decades the modern full-back overlapped: he ran outside the winger to cross. Then wingers moved inside to shoot on their stronger foot, and full-backs provided all the width. More recently some coaches inverted them: the full-back steps into midfield beside the pivot.',
+          'Each version changes the team. Overlapping full-backs give width and crosses but leave space behind. Inverted full-backs add a central midfielder and protect against counters, but the winger must hold the touchline alone. Wing-backs in a back three get the whole flank.',
+          'The consequence for recruitment is direct: an inverted full-back is often a converted midfielder, an overlapping one a converted winger.'],
+        key: ['Overlap: width and crosses, space behind', 'Inversion: central overload, flank left to the winger', 'The role decides the profile you recruit'],
+        job: { analyst: 'Note which role the opponent’s full-backs play: it tells you where their space is.', coach: 'A full-back who inverts needs midfield drills, not crossing drills.', manager: 'Decide the role before buying the player: the same position name hides different jobs.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['ifb'] }, try: { l: 'Test the inverted full-back', h: '#coach-433-442', iv: 'ifb' },
+        quiz: [
+          { q: 'What does an inverted full-back add?', o: ['Width on his flank', 'A player in central midfield', 'A second striker', 'Height at set pieces'], a: 1, e: 'He steps inside next to the pivot, adding a central player.' },
+          { q: 'Which teams popularised the inverted full-back in the 2010s?', o: ['Greece at Euro 2004', 'Pep Guardiola’s Bayern, then Manchester City', 'Leicester City in 2016', 'Hungary in 1953'], a: 1, e: 'Philipp Lahm and David Alaba at Bayern from 2013, then Manchester City.' }] },
+      { id: 'nines', t: 'From target man to false 9', min: 6,
+        body: ['The classic centre-forward holds the ball up and finishes in the box. The false 9 does the opposite: he drops into midfield, creating a spare man there and forcing the centre-backs into a choice between following him and holding their line.',
+          'The idea is old. Nándor Hidegkuti dropped deep for Hungary when they beat England 6–3 at Wembley in 1953; England’s centre-half did not know whom to mark. Lionel Messi’s role for Pep Guardiola’s Barcelona revived it from 2009.',
+          'The cost is an empty box. A false 9 only works if wingers or midfielders run into the space he vacates.'],
+        key: ['A false 9 creates a spare man in midfield', 'It forces centre-backs into a decision', 'Someone must attack the space he leaves'],
+        job: { analyst: 'When the opponent plays a false 9, show who follows him and what space that opens.', coach: 'Pair the false 9 with timed runs from wide players, trained as a pattern.', manager: 'A false 9 needs runners around him: buy the system, not one player.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['f9'] }, try: { l: 'Drop the 9', h: '#coach-433-442', iv: 'f9' },
+        quiz: [
+          { q: 'What is the main risk of playing a false 9?', o: ['Too many players in the box', 'Nobody in the box unless others run in', 'Offside on every attack', 'Too many crosses'], a: 1, e: 'The 9 leaves the box; without runners, the attack has no target.' },
+          { q: 'Which player is remembered for dropping deep against England in 1953?', o: ['Ferenc Puskás', 'Nándor Hidegkuti', 'Alfredo Di Stéfano', 'Stanley Matthews'], a: 1, e: 'Hidegkuti’s deep position dragged England’s centre-half out of the line.' }] },
+      { id: 'midfield', t: 'Midfield roles and the hybrid defender', min: 7,
+        body: ['A regista plays deep and dictates; a mezzala drifts wide into the half-space and the flank; a box-to-box midfielder covers both boxes. Each changes where numbers are: a mezzala creates overloads on the flank, a deep regista can drop between the centre-backs to form a back three in build-up.',
+          'The hybrid centre-back is the newest twist: a defender who steps into midfield in possession. Manchester City used John Stones this way in 2022–23, turning a back four into a back three with a box of four in midfield.',
+          'Every role change moves numbers somewhere else. The Innovation lab measures it: switch on a role and read the before-and-after counts.'],
+        key: ['Regista dictates, mezzala widens, box-to-box connects', 'A pivot dropping between centre-backs makes a back three', 'A hybrid defender builds a box midfield'],
+        job: { analyst: 'Identify the opponent’s playmaker and where he receives: that is your pressing target.', coach: 'Give each midfield role one zone to own and one cue to leave it.', manager: 'Hybrid roles need rare players; check the squad before choosing the idea.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['hybrid'] }, try: { l: 'Step a centre-back into midfield', h: '#coach-433-442', iv: 'hybrid' },
+        quiz: [
+          { q: 'What does a mezzala typically do?', o: ['Drops between the centre-backs', 'Drifts from central midfield towards the flank', 'Plays as a striker', 'Stays in front of the defence'], a: 1, e: 'The “half-winger” moves wide into the half-space and flank.' },
+          { q: 'What shape does a centre-back stepping into midfield often create?', o: ['A back five', 'A back three with a box of four in midfield', 'A 4-4-2 diamond', 'A 2-3-5 pyramid'], a: 1, e: 'Three defenders behind, two plus two in midfield: the box midfield.' }] }
+    ] },
+
+    { k: 'm5', n: 'Defending and pressing', d: 'Block heights, pressing triggers, and the box.', lessons: [
+      { id: 'blocks', t: 'Low, mid and high blocks', min: 6,
+        body: ['A block is the defending team’s shape and height. A high block defends near the opponent’s goal and presses their build-up; a mid-block waits around the halfway line; a low block protects its own box.',
+          'Height is a choice of risk. A high block wins the ball close to goal but leaves space behind; a low block removes that space but concedes territory, crosses and set pieces. Compactness, the distance between the lines, matters as much as height.',
+          'Diego Simeone’s Atlético Madrid built two LaLiga titles (2014 and 2021) on a compact mid-block; Greece won Euro 2004 defending deep.'],
+        key: ['High: regains near goal, space behind', 'Low: no space behind, constant pressure', 'Compactness matters as much as height'],
+        job: { analyst: 'Measure the opponent’s block height and where they start pressing; it decides your build-up plan.', coach: 'Train the block’s movement as one unit with coach’s signals before adding live play.', manager: 'Block height is a statement of ambition: choose it, communicate it, stick to it.' },
+        fig: { a: '442', b: '433', ph: 'def', mech: ['midblock'] }, try: { l: 'Set a mid-block', h: '#coach-442-433', iv: 'midblock' },
+        quiz: [
+          { q: 'What is the main risk of a high block?', o: ['Too many crosses conceded', 'Space behind the defence', 'Too little possession', 'Tired forwards only'], a: 1, e: 'A high line leaves room behind for runs and long balls.' },
+          { q: 'Which statement about compactness is right?', o: ['Only block height matters', 'The distance between lines matters as much as height', 'Compact teams cannot press', 'Compactness is a set-piece term'], a: 1, e: 'A high but stretched block is easy to play through.' }] },
+      { id: 'triggers', t: 'Pressing triggers and traps', min: 6,
+        body: ['Teams do not press all the time; they press on triggers: a backward pass, a pass to a full-back near the touchline, a poor first touch, a receiver facing his own goal, a slow or bouncing ball.',
+          'A pressing trap guides the ball where the team wants it, often to the flank, where the touchline acts as an extra defender, then closes every short option at once.',
+          'Man-oriented pressing marks every option directly, as Gian Piero Gasperini’s Atalanta and Marcelo Bielsa’s teams do; zonal pressing protects spaces and jumps when the ball enters them. Many teams mix both.'],
+        key: ['Press on triggers, not all the time', 'Traps use the touchline as a defender', 'Man-oriented or zonal, or a mix'],
+        job: { analyst: 'List the opponent’s triggers with clips; players recognise what they have seen.', coach: 'One trigger per session; reward regains that follow it.', manager: 'Pressing style shapes the squad’s physical profile and the training load; plan both.' },
+        fig: { a: '433', b: '4231', ph: 'def', mech: ['trap'] }, try: { l: 'Set a touchline trap', h: '#coach-433-4231', iv: 'trap' },
+        quiz: [
+          { q: 'Which is a classic pressing trigger?', o: ['A goal kick taken long', 'A backward pass', 'A player substitution', 'A throw-in for your team'], a: 1, e: 'A backward pass lets the pressing team step up together.' },
+          { q: 'Why do teams set traps near the touchline?', o: ['Referees see better there', 'The touchline acts as an extra defender', 'Offside is easier', 'It is closer to the bench'], a: 1, e: 'The ball carrier loses half his options.' }] },
+      { id: 'box', t: 'Defending the box and set pieces', min: 6,
+        body: ['Crosses and set pieces are defended zonally (players guard spaces), man to man (players guard opponents) or mixed, with a few zones and a few markers. Each has a weakness: zones can be attacked by runs between them; markers can be blocked or outrun.',
+          'Set pieces are a large source of goals at every level, and many clubs now employ specialist set-piece coaches. Routines are rehearsed like plays in other sports.',
+          'For an underdog with little possession, a well-drilled corner or free kick may be the most reliable route to a goal.'],
+        key: ['Zonal, man to man or mixed: know the weakness of each', 'Set pieces deserve a dedicated plan and coach', 'Underdogs lean on set pieces'],
+        job: { analyst: 'Keep a library of the opponent’s routines and who attacks which zone.', coach: 'Walk through set pieces on the day before the match; keep it short and specific.', manager: 'A set-piece specialist is one of the cheapest ways to add goals.' },
+        fig: { a: '541', b: '433', ph: 'def', mech: ['lowblock'] }, try: { l: 'Make a set-piece post in the Studio', h: '#studio' },
+        quiz: [
+          { q: 'What is the main weakness of pure zonal marking at set pieces?', o: ['Players are blocked off', 'Attackers can run into the gaps between zones', 'Nobody heads the ball', 'It is illegal'], a: 1, e: 'Attackers time runs into the space between two defenders’ zones.' },
+          { q: 'Why do underdogs invest in set pieces?', o: ['They have more possession', 'They create few chances in open play, so dead balls matter more', 'Referees favour them', 'Set pieces are easier to defend'], a: 1, e: 'With little of the ball, set pieces become a bigger share of their chances.' }] }
+    ] },
+
+    { k: 'm6', n: 'Attacking', d: 'Build-up, chance creation and counter-attacks.', lessons: [
+      { id: 'buildup', t: 'Beating the first line', min: 6,
+        body: ['Build-up aims to get the ball past the opponent’s first line of pressure with control. The base structure is chosen against their press: three at the back against two forwards, two against one.',
+          'Common tools: a pivot dropping between the centre-backs (the “salida lavolpiana”, named after Ricardo La Volpe), a goalkeeper used as an extra player, and third-man combinations, where the pass goes to a player who lays it off to a third team-mate facing forward.',
+          'Some teams build very deep on purpose to bait the press, as Roberto De Zerbi’s Brighton did: once the press is beaten, the opponent’s team is stretched over a huge space.'],
+        key: ['Build-up structure answers the opponent’s press', 'Dropping pivot, goalkeeper, third man', 'Baiting the press stretches the opponent'],
+        job: { analyst: 'Show how the opponent presses goal kicks; the build-up plan starts there.', coach: 'Train build-up against the opponent’s exact press shape on MD−4 or MD−3.', manager: 'Building through a press needs technical defenders and goalkeeper: recruit for it or play longer.' },
+        fig: { a: '433', b: '4231', ph: 'att', mech: ['salida', 'gk'] }, try: { l: 'Drop the pivot, use the keeper', h: '#coach-433-4231', iv: 'salida' },
+        quiz: [
+          { q: 'Against two pressing forwards, what build-up base gives a free man?', o: ['Two centre-backs alone', 'Three players at the back', 'A long ball every time', 'One centre-back'], a: 1, e: 'Three against two leaves one player free to carry or pass.' },
+          { q: 'What is a third-man combination?', o: ['A substitution', 'A pass to a player who lays it off to a third, facing forward', 'Three players in the wall', 'A corner routine'], a: 1, e: 'The third player receives facing forward, which the first pass could not achieve.' }] },
+      { id: 'chances', t: 'Creating chances', min: 6,
+        body: ['Chances come from a few recurring mechanisms: getting a runner between full-back and centre-back for a cut-back towards the penalty spot; overloading one flank to isolate a winger on the other; switching play before the block slides; combinations around the box.',
+          'Cut-backs are valuable because the receiver faces goal with defenders running towards their own net. Crosses from deep are easier to defend.',
+          'A team rarely needs more than three or four mechanisms. What matters is that every player knows his role in each one.'],
+        key: ['Cut-back, overload-isolate, switch, combinations', 'A cut-back finds the shooter facing goal', 'Three or four patterns, drilled until automatic'],
+        job: { analyst: 'Classify every chance your team created by mechanism; the list shows what to train.', coach: 'Turn each mechanism into a pattern drill, then into a game with bonus points.', manager: 'Choose the mechanisms that suit your forwards: a cross-heavy plan needs aerial strikers.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['oi'] }, try: { l: 'Overload to isolate', h: '#coach-433-442', iv: 'oi' },
+        quiz: [
+          { q: 'Why is a cut-back often a good chance?', o: ['It is always taken by the striker', 'The receiver faces goal while defenders move towards their own goal', 'It cannot be offside', 'It is a set piece'], a: 1, e: 'Defenders turn to face their own goal; the shooter does not.' },
+          { q: 'What does “overload to isolate” aim for?', o: ['Five players in the box', 'A one-against-one for the winger on the far side', 'A long ball to the striker', 'A slower game'], a: 1, e: 'The crowded flank pulls the block across, leaving the far winger alone with his marker.' }] },
+      { id: 'transitions', t: 'Counter-attacks', min: 5,
+        body: ['An attacking transition starts with the regain. The first pass should go forward if it can; the runners spread into different lanes; the ball carrier attacks the space while the defenders are still turning.',
+          'Numbers matter less than speed and decisions: four against three becomes nothing after six or seven seconds if the attack slows down.',
+          'Counter-attacking teams plan where they want to win the ball, which is a defensive decision: a mid-block that wins it around the halfway line leaves the most space to run into.'],
+        key: ['First pass forward, runners in separate lanes', 'Speed beats numbers', 'Where you win the ball decides your counter'],
+        job: { analyst: 'Measure where your team regains the ball and how long counters last before the first shot.', coach: 'Train counters with a time limit: finish within ten seconds or lose the point.', manager: 'A counter-attacking plan needs fast forwards and runners; recruit them before choosing it.' },
+        fig: { a: '442', b: '433', ph: 'att' }, try: { l: 'Watch a counter-attack animated', h: '#lab-442-433' },
+        quiz: [
+          { q: 'What usually kills a counter-attack?', o: ['Too many runners', 'Slowing down while defenders recover', 'A forward pass', 'Running in separate lanes'], a: 1, e: 'Each extra second lets the defence reorganise.' },
+          { q: 'Why is where you win the ball a defensive decision for a counter-attacking team?', o: ['It is not', 'Block height decides where regains happen and how much space lies ahead', 'Referees decide it', 'Only strikers matter'], a: 1, e: 'A mid-block regain leaves the opponent’s half open for the counter.' }] }
+    ] },
+
+    { k: 'm7', n: 'Data and models', d: 'Expected goals, probabilities, simulations and the biases that fool analysts.', lessons: [
+      { id: 'xg', t: 'Expected goals, properly used', min: 6,
+        body: ['Expected goals (xG) gives each shot the probability that a shot like it is scored, based on features such as distance, angle, body part and type of assist. A shot worth 0.1 xG goes in about one time in ten.',
+          'xG measures chance quality, not finishing. Over one match it is noisy; over many matches it is a better guide to future results than goals, because finishing streaks tend not to last.',
+          'Use it to judge process: a team that keeps creating more xG than it concedes is usually doing something right, whatever last week’s score.'],
+        key: ['xG = probability that a similar shot is scored', 'Noisy in one match, useful over many', 'Judges process, not finishing'],
+        job: { analyst: 'Report xG trends over several matches, never a single game’s total as a verdict.', coach: 'Use xG conceded by zone to target defensive work.', manager: 'Do not sack a process that creates good chances because of a few missed ones.' },
+        try: { l: 'See the forecast model', h: '#matchday' },
+        quiz: [
+          { q: 'A shot has an xG of 0.25. What does it mean?', o: ['It will be scored', 'Shots like it are scored about one time in four', 'The striker is 25% fit', 'The keeper has a 25% save rate'], a: 1, e: 'xG is the scoring rate of comparable shots.' },
+          { q: 'Why is xG over many matches often a better guide than goals?', o: ['Goals are not recorded', 'Finishing luck tends to even out, chance quality persists', 'xG counts own goals', 'Referees use xG'], a: 1, e: 'Chance creation is more stable than conversion.' }] },
+      { id: 'probability', t: 'Probabilities and simulations', min: 7,
+        body: ['A forecast of 25% is not a prediction that something will not happen: it should happen about one time in four. A forecaster is judged over many forecasts, by calibration (do 25% events happen about 25% of the time?) and scores such as log loss.',
+          'Ardoise’s forecasts rate each team’s attack and defence from goals, then simulate the rest of the season 10,000 times, match by match. The share of seasons in which a team finishes first is its title chance.',
+          'Models are only as good as their inputs. This one sees results, not injuries, transfers or tactics. It publishes its own track record against a naive guess, so you can decide how much to trust it.'],
+        key: ['Judge forecasts over many events, not one', 'Simulations turn match probabilities into season outcomes', 'Know what the model cannot see'],
+        job: { analyst: 'Always state what a model ignores before quoting its number.', coach: 'Use probabilities to set realistic targets: points needed, not hopes.', manager: 'Ask for calibration evidence before trusting any model, including your own staff’s.' },
+        try: { l: 'Check the model’s track record', h: '#matchday', scroll: 'eval' },
+        quiz: [
+          { q: 'Events forecast at 25% happened 60% of the time over many matches. What does that show?', o: ['The model is well calibrated', 'The model underestimates those events', 'The model is perfect', 'Nothing'], a: 1, e: 'Calibration compares forecast and observed frequencies; 60% against 25% is a large gap.' },
+          { q: 'How does a season simulation produce a title chance?', o: ['It asks experts', 'It counts the share of simulated seasons a team finishes first', 'It uses last season’s table', 'It averages betting odds'], a: 1, e: '10,000 seasons, count how many each team wins.' }] },
+      { id: 'bias', t: 'Biases that fool analysts', min: 6,
+        body: ['Outcome bias judges a decision by its result. Recency bias overweights the last match. Confirmation bias looks for clips that support what we already believe. Small samples make all three worse.',
+          'Defences exist: write down the reasoning before the match, review decisions on evidence collected in advance (counts, not impressions), and ask what you would conclude had the score been different.',
+          'A review is honest when it can say “good decision, bad outcome” and “bad decision, good outcome”.'],
+        key: ['Outcome, recency and confirmation bias', 'Write reasons before, count evidence after', 'Separate decision quality from result'],
+        job: { analyst: 'Collect the evidence you will judge by before the match, not after.', coach: 'Review training decisions over several matches, with counts.', manager: 'Protect the staff from result-driven reviews; it keeps them honest with you.' },
+        try: { l: 'See surprises in the latest results', h: '#matchday', scroll: 'last' },
+        quiz: [
+          { q: 'You changed the press, won 3–0, and conclude the change worked. Which bias may be at work?', o: ['Outcome bias', 'Selection bias', 'Survivorship bias', 'None'], a: 0, e: 'The result alone does not show the press was the cause.' },
+          { q: 'What is a defence against confirmation bias?', o: ['Watching only goals', 'Deciding in advance what evidence would prove you wrong', 'Asking the players', 'Using more clips that agree'], a: 1, e: 'Stating the disconfirming evidence first keeps the review honest.' }] }
+    ] },
+
+    { k: 'm8', n: 'From analysis to the job', d: 'The weekly cycle, the opposition report, and who decides what in a staff.', lessons: [
+      { id: 'week', t: 'The weekly cycle', min: 6,
+        body: ['Most staffs organise the week backwards from the match (MD). MD+1 is recovery and review; MD−4 brings tension (small spaces, duels); MD−3 duration (large spaces, the plan in full shape); MD−2 speed; MD−1 activation and set pieces. Names vary, the logic holds: load early, freshness late.',
+          'Analysis feeds every day: the review on MD+1, the opposition report by MD−4, set-piece routines for MD−1.',
+          'The training week in Ardoise’s Tactics room builds such a week from the game plan, with drills tagged by objective.'],
+        key: ['Plan backwards from match day', 'Load early, freshness late', 'Analysis has a deadline each day'],
+        job: { analyst: 'Know your deadlines: opposition report before MD−4, clips before the team meeting.', coach: 'Match each day’s drills to the load target, not to what is fun.', manager: 'Protect the cycle: travel, media and friendlies must fit around it.' },
+        try: { l: 'Build a training week', h: '#coach-433-442', scroll: 'week' },
+        quiz: [
+          { q: 'Which day usually carries small spaces and many duels?', o: ['MD+1', 'MD−4', 'MD−1', 'Match day'], a: 1, e: 'Tension day: high intensity in small areas, far enough from the match to recover.' },
+          { q: 'What happens on MD−1 in most cycles?', o: ['The hardest session', 'Activation and set pieces', 'A friendly match', 'Recovery only'], a: 1, e: 'Short, sharp, and set pieces fresh in the mind.' }] },
+      { id: 'report', t: 'The opposition report', min: 6,
+        body: ['A useful report answers three questions: how do they play in each moment, where can we hurt them, where can they hurt us. Then it proposes a plan. Everything else goes in an appendix.',
+          'For players, less is more: three key messages, a few clips each, a short meeting. Visuals beat paragraphs: a pitch with arrows is understood in seconds.',
+          'The Studio exists for this: turn the board, an animation or a forecast into a clear visual, with the text ready to send.'],
+        key: ['How they play, where we hurt them, where they hurt us', 'Three messages for players', 'Visuals over paragraphs'],
+        job: { analyst: 'Write the coach’s version and the players’ version; they are different documents.', coach: 'Pick the three messages yourself; the analyst prepares the evidence.', manager: 'One voice in front of the players: agree the messages with the staff first.' },
+        try: { l: 'Make a game-plan card', h: '#studio' },
+        quiz: [
+          { q: 'How many key messages should a players’ meeting usually carry?', o: ['One hundred', 'About three', 'None', 'As many as the analyst found'], a: 1, e: 'Players retain a few clear ideas, not a full report.' },
+          { q: 'What are the three questions of an opposition report?', o: ['Who, when, why', 'How they play, where we hurt them, where they hurt us', 'Budget, travel, kit', 'Goals, cards, corners'], a: 1, e: 'Description, opportunity and threat, then a plan.' }] },
+      { id: 'roles', t: 'Who decides what', min: 7,
+        body: ['In a professional staff the analyst produces evidence, assistants and specialist coaches run parts of training, the head coach (often called manager in England) decides style, team and match strategy, and a director of football or technical director shapes recruitment and the long-term plan.',
+          'Friction usually comes from unclear decision rights. Who decides the team? Who signs off the set-piece plan? Who talks to the media? Writing it down saves conflict.',
+          'Qualifications follow the same ladder. In France, the federation path runs BMF (UEFA B), BEF (UEFA A), BEFF (UEFA Elite Youth A) and BEPF (UEFA Pro); Ligue 1 and Ligue 2 head coaches must hold the BEPF. Analysts need no licence but are hired on their work.'],
+        key: ['Analyst: evidence; coach: training; manager: decisions', 'Write down decision rights', 'Licences for coaches, portfolios for analysts'],
+        job: { analyst: 'Build a public portfolio of reports and visuals; it is your licence.', coach: 'Plan your badges early: each level needs hours on the pitch as well as courses.', manager: 'Define decision rights with the club before the first match, not after the first crisis.' },
+        try: { l: 'Pick your track above', h: '#academy' },
+        quiz: [
+          { q: 'Which qualification must a Ligue 1 head coach hold?', o: ['BMF', 'BEF', 'BEPF (UEFA Pro)', 'None'], a: 2, e: 'The FFF’s rules for coaches require the BEPF for Ligue 1 and Ligue 2 head coaches.' },
+          { q: 'Where does staff friction most often come from?', o: ['Kit colours', 'Unclear decision rights', 'Too many analysts', 'Weather'], a: 1, e: 'When nobody knows who decides, everyone decides.' }] }
+    ] }
+  ],
+
+  timeline: [
+    { y: '1925', t: 'Offside law changes; the WM is born', w: 'Two defenders instead of three now played attackers onside. Herbert Chapman’s Arsenal pulled the centre-half back between the full-backs: the WM.', c: 'Rules shape tactics: every law change is worth an analyst’s afternoon.', h: '#coach-wm-235' },
+    { y: '1953', t: 'Hungary and the deep-lying centre-forward', w: 'Nándor Hidegkuti dropped deep at Wembley; England’s man-marking centre-half had nobody to mark. Hungary won 6–3.', c: 'A role, not a formation, broke the opponent.', h: '#coach-mm-wm' },
+    { y: '1958', t: 'Brazil’s 4-2-4', w: 'Four defenders and four forwards; Mário Zagallo tracked back from the left wing to make it a 4-3-3 without the ball. Brazil won the World Cup.', c: 'The shape without the ball matters as much as the team sheet.', h: '#coach-424-wm' },
+    { y: '1960s', t: 'Catenaccio and the libero', w: 'Helenio Herrera’s Inter used a sweeper behind a man-marking defence and counter-attacked, winning two European Cups.', c: 'Defensive security can be a winning identity, not just a survival plan.', h: '#coach-532-433' },
+    { y: '1974', t: 'Total football', w: 'Rinus Michels’ Netherlands, with Johan Cruyff, rotated positions and pressed high as a unit.', c: 'Players who can play several roles make rotations possible; recruitment follows the idea.', h: '#coach-433-433' },
+    { y: '1989', t: 'Sacchi’s zonal pressing', w: 'Arrigo Sacchi’s Milan defended with a compact, high zonal 4-4-2 that moved as one block and won the European Cup in 1989 and 1990.', c: 'Collective distances replaced individual marking as the core of defending.', h: '#coach-442-442' },
+    { y: '2004', t: 'Greece win Euro 2004', w: 'Otto Rehhagel’s Greece defended deep with tight marking and won both the semi-final and the final with headers from corners.', c: 'For underdogs, set pieces and a low block are a credible plan.', h: '#coach-532-4231' },
+    { y: '2009', t: 'Positional play and the false 9', w: 'Pep Guardiola’s Barcelona combined positional play, counter-pressing and Lionel Messi as a false 9.', c: 'Structure in possession becomes a training method: positional games everywhere.', iv: 'f9' },
+    { y: '2011', t: 'Gegenpressing', w: 'Jürgen Klopp’s Dortmund won consecutive Bundesliga titles in 2011 and 2012 by pressing immediately after losing the ball.', c: 'Transitions become a planned moment, with its own drills and fitness demands.', iv: 'rest' },
+    { y: '2013', t: 'Inverted full-backs', w: 'At Bayern, Guardiola moved Philipp Lahm and David Alaba into midfield in possession.', c: 'A position name no longer describes a job; roles do.', iv: 'ifb' },
+    { y: '2016', t: 'Chelsea’s back three', w: 'Antonio Conte switched to a 3-4-3 after a defeat at Arsenal; Chelsea won 13 league matches in a row and the title.', c: 'A mid-season change of system can work when the players fit it.', h: '#coach-343-4231' },
+    { y: '2023', t: 'The hybrid centre-back', w: 'Manchester City’s treble season: John Stones stepped from defence into midfield to form a box of four.', c: 'Defenders need midfield skills; recruitment profiles change.', iv: 'hybrid' },
+    { y: '2023', t: 'Baiting the press', w: 'Roberto De Zerbi’s Brighton built very deep on purpose to pull opponents forward, then played through them.', c: 'Goalkeepers and centre-backs become playmakers; mistakes are part of the price.', iv: 'bait' },
+    { y: '2024', t: 'Man-oriented pressing wins in Europe', w: 'Gian Piero Gasperini’s Atalanta, known for man-oriented pressing all over the pitch, won the Europa League.', c: 'Athletic profiles and duel-winning become selection criteria.', iv: 'manpress' }
+  ]
+};

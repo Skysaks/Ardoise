@@ -1,0 +1,132 @@
+/* Academy: tracks, modules, lessons with figures and quizzes, a timeline of tactical innovations, a final check. */
+{
+const ROOT=document.getElementById('app-academy');const $=s=>ROOT.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ardoise.academie';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){return{}}};
+const S=Object.assign({track:'analyst',done:{},name:'',exam:null},load());
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){/* stockage indisponible */}};
+const LESSONS=[];ACAD.modules.forEach((m,mi)=>m.lessons.forEach((l,li)=>LESSONS.push(Object.assign({m,mi,li},l))));
+const BY={};LESSONS.forEach(l=>BY[l.id]=l);
+const FK={};F.forEach(f=>FK[f.k]=f);
+const TR=()=>ACAD.tracks.find(t=>t.k===S.track)||ACAD.tracks[0];
+const order=()=>{const t=TR(),first=t.modules.map(k=>ACAD.modules.find(m=>m.k===k)),rest=ACAD.modules.filter(m=>!t.modules.includes(m.k));return first.concat(rest)};
+const doneN=()=>LESSONS.filter(l=>S.done[l.id]).length;
+const nextLesson=()=>{for(const m of order())for(const l of m.lessons)if(!S.done[l.id])return l.id;return null};
+// Options shuffled per question, the same way every time, so the right answer is not always in the same place.
+function shuffled(q,seed){const idx=q.o.map((_,i)=>i);let h=0;for(const ch of seed)h=(h*31+ch.charCodeAt(0))|0;for(let i=idx.length-1;i>0;i--){h=(h*1103515245+12345)|0;const j=Math.abs(h)%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]]}return idx}
+function go(h){if(location.hash===h)window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=h}
+function tryIt(t){if(!t)return;go(t.h);setTimeout(()=>{if(t.iv&&ARDOISE.innov)ARDOISE.innov(t.iv);else if(t.scroll){const el=document.getElementById(t.scroll);if(el)el.scrollIntoView({block:'start'})}},140)}
+function figure(f){if(!f||!FK[f.a]||!FK[f.b])return'';const A=FK[f.a],B=FK[f.b],r=f.mech&&f.mech.length?INNOV.build(A,f.mech):null;
+ const cap=`${A.n} against ${B.n}, ${f.ph==='att'?'with the ball':'without the ball'}${r?`, with ${f.mech.map(k=>INNOV.by[k].n.toLowerCase()).join(' and ')}`:''}. White tint: your team has the numbers; blue: they do.${r?' Yellow: players who moved.':''}`;
+ return `<figure class="afig">${INNOV.svg(r?r.A:A,B,f.ph,{ghost:r?A:null,label:cap})}<figcaption>${esc(cap)}</figcaption></figure>`}
+
+/* ---------- home ---------- */
+function home(){
+ const t=TR(),n=doneN(),N=LESSONS.length,nx=nextLesson();
+ const up=nx?BY[nx]:null,upFig=up&&(up.fig||LESSONS.find(l=>l.m===up.m&&l.fig)?.fig);
+ ROOT.innerHTML=`<header class="ahero"><div class="in ahg"><div>
+  <p class="kick">Ardoise Academy</p>
+  <h1>Learn to read football, and what it changes on the job.</h1>
+  <p class="sub">${ACAD.modules.length} modules, ${N} short lessons, each tied to a tool you can open. Pick the job you are aiming for: the path, the deliverables and the order of modules follow.</p>
+  <div class="aprog"><div class="bar"><i style="width:${(n/N*100).toFixed(1)}%"></i></div><span><b>${n}</b> of ${N} lessons${S.exam&&S.exam.pass?' · final check passed':''}</span></div>
+  <div class="atr" role="group" aria-label="Your track">${ACAD.tracks.map(x=>`<button type="button" data-tr="${x.k}" aria-pressed="${x.k===t.k}">${esc(x.n)}</button>`).join('')}</div>
+ </div>${up?`<a class="anext" href="#academy-${up.id}"><span class="k">${n?'Up next':'Start here'} · module ${up.mi+1}</span>${upFig?figure(Object.assign({},upFig)).replace(/<figcaption>.*?<\/figcaption>/,''):''}<b>${esc(up.t)}</b><span class="mut">${esc(up.m.n)} · ${up.min} min</span></a>`:`<a class="anext" href="#academy-exam"><span class="k">All lessons done</span><b>Take the final check</b></a>`}</div></header>
+ <section class="band"><div class="in">
+  <div class="atrk"><div><span class="k">${esc(t.n)}</span><h2>${esc(t.job)}</h2><p class="mut">${esc(t.who)}</p>
+   <button class="btn pri" type="button" id="ac-go">${nx?(n?'Continue: ':'Start: ')+esc(BY[nx].t):'Take the final check'}</button></div>
+   <div><h3>What you deliver</h3><ul>${t.deliver.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><h3>Getting there</h3><p>${esc(t.path)}</p></div></div>
+ </div></section>
+ <section class="band" style="background:var(--card)"><div class="in">
+  <h2>Modules, in the order that suits a${/^[aeiou]/i.test(t.n)?'n':''} ${esc(t.n.toLowerCase())}</h2>
+  <div class="amods">${order().map((m,i)=>{const d=m.lessons.filter(l=>S.done[l.id]).length,core=t.modules.includes(m.k);return `<article class="amod${d===m.lessons.length?' full':''}"><div class="mh"><span class="num">${String(ACAD.modules.indexOf(m)+1).padStart(2,'0')}</span>${core?'<span class="core">Core</span>':''}<span class="cnt">${d}/${m.lessons.length}</span></div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p><ol>${m.lessons.map(l=>`<li><a href="#academy-${l.id}"${S.done[l.id]?' class="ok"':''}><span>${esc(l.t)}</span><em>${l.min} min</em></a></li>`).join('')}</ol></article>`}).join('')}</div>
+ </div></section>
+ <section class="band"><div class="in">
+  <h2>A century of tactical innovation</h2>
+  <p class="lede">Each step changed what coaches ask of players, and what clubs recruit. Open any of them on the board or in the Innovation lab.</p>
+  <div class="atl">${ACAD.timeline.map((e,i)=>`<article><span class="y">${esc(e.y)}</span><h3>${esc(e.t)}</h3><p>${esc(e.w)}</p><p class="c"><b>Consequence:</b> ${esc(e.c)}</p><button type="button" class="btn" data-tl="${i}">See it</button></article>`).join('')}</div>
+ </div></section>
+ <section class="band" style="background:var(--card)"><div class="in aex">
+  <div><h2>Final check</h2><p class="lede">Fifteen questions drawn from every module. Score 80% or more to unlock a completion record you can download. ${S.exam?`Best score so far: <b>${S.exam.best}/15</b>.`:''}</p></div>
+  <a class="btn pri" href="#academy-exam">Take the final check</a>
+ </div></section>`;
+}
+
+/* ---------- lesson ---------- */
+function lesson(id){
+ const l=BY[id];if(!l)return home();
+ const i=LESSONS.indexOf(l),pv=LESSONS[i-1],nx=LESSONS[i+1],t=TR();
+ const jobs=[t.k].concat(['analyst','coach','manager'].filter(k=>k!==t.k));
+ ROOT.innerHTML=`<article class="alesson"><div class="in">
+  <nav class="crumb"><a href="#academy">Academy</a><span>›</span><span>Module ${l.mi+1} · ${esc(l.m.n)}</span></nav>
+  <h1>${esc(l.t)}</h1><p class="meta">${l.min} min · lesson ${l.li+1} of ${l.m.lessons.length}${S.done[id]?' · <b class="okc">completed</b>':''}</p>
+  <div class="agrid"><div class="atext">${l.body.map(p=>`<p>${esc(p)}</p>`).join('')}
+   <aside class="akey"><b>Remember</b><ul>${l.key.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></aside></div>
+   <div>${figure(l.fig)}${l.try?`<button class="btn pri atry" type="button" id="ac-try">${esc(l.try.l)} →</button>`:''}</div></div>
+  <h2>On the job</h2>
+  <div class="ajobs">${jobs.map(k=>`<div class="${k===t.k?'me':''}"><span class="k">${esc(ACAD.tracks.find(x=>x.k===k).n)}</span><p>${esc(l.job[k])}</p></div>`).join('')}</div>
+  <h2>Check yourself</h2>
+  <div class="aquiz" id="aq">${l.quiz.map((q,qi)=>{const ord=shuffled(q,id+qi);return `<div class="aqq" data-q="${qi}"><p class="q">${esc(q.q)}</p><div class="opts">${ord.map(oi=>`<button type="button" data-o="${oi}">${esc(q.o[oi])}</button>`).join('')}</div><p class="ex" hidden></p></div>`}).join('')}</div>
+  <p class="adone" id="adone" ${S.done[id]?'':'hidden'}>Lesson complete.</p>
+  <nav class="apn">${pv?`<a class="btn" href="#academy-${pv.id}">← ${esc(pv.t)}</a>`:'<span></span>'}${nx?`<a class="btn pri" href="#academy-${nx.id}">${esc(nx.t)} →</a>`:'<a class="btn pri" href="#academy-exam">Final check →</a>'}</nav>
+ </div></article>`;
+ const got=new Set();
+ $('#aq').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;const box=b.closest('.aqq'),qi=+box.dataset.q,q=l.quiz[qi],ok=+b.dataset.o===q.a;
+  box.querySelectorAll('button').forEach(x=>{x.classList.remove('no');if(+x.dataset.o===q.a&&ok)x.classList.add('yes')});if(!ok)b.classList.add('no');
+  const ex=box.querySelector('.ex');ex.hidden=false;ex.className='ex '+(ok?'good':'bad');ex.textContent=(ok?'Right. ':'Not quite. ')+(ok?q.e:'Try another answer.');
+  if(ok){got.add(qi);box.querySelectorAll('button').forEach(x=>x.disabled=true)}
+  if(got.size===l.quiz.length&&!S.done[id]){S.done[id]=Date.now();save();$('#adone').hidden=false}});
+ const tb=$('#ac-try');if(tb)tb.addEventListener('click',()=>tryIt(l.try));
+ scrollTo(0,0);
+}
+
+/* ---------- final check ---------- */
+let EX=null;
+function exam(){
+ const pool=[];LESSONS.forEach(l=>l.quiz.forEach((q,qi)=>pool.push({l,q,qi})));
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ EX={items:pool.slice(0,15),ans:{}};
+ ROOT.innerHTML=`<article class="alesson"><div class="in">
+  <nav class="crumb"><a href="#academy">Academy</a><span>›</span><span>Final check</span></nav>
+  <h1>Final check</h1><p class="meta">15 questions from all modules · 80% to pass · answers revealed at the end</p>
+  <div class="aquiz exam" id="ax">${EX.items.map((it,n)=>{const ord=shuffled(it.q,it.l.id+it.qi+'x');return `<div class="aqq" data-n="${n}"><p class="q"><span class="num">${n+1}</span>${esc(it.q.q)} <em class="mut">· ${esc(it.l.m.n)}</em></p><div class="opts">${ord.map(oi=>`<button type="button" data-o="${oi}" aria-pressed="false">${esc(it.q.o[oi])}</button>`).join('')}</div><p class="ex" hidden></p></div>`}).join('')}</div>
+  <div class="acts"><button class="btn pri" type="button" id="ax-go">See my score</button><span class="mut" id="ax-n">0 of 15 answered</span></div>
+  <div id="ax-res"></div>
+ </div></article>`;
+ $('#ax').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b||EX.done)return;const box=b.closest('.aqq'),n=+box.dataset.n;EX.ans[n]=+b.dataset.o;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ax-n').textContent=`${Object.keys(EX.ans).length} of 15 answered`});
+ $('#ax-go').addEventListener('click',()=>{if(EX.done)return;EX.done=true;let sc=0;
+  ROOT.querySelectorAll('#ax .aqq').forEach(box=>{const n=+box.dataset.n,it=EX.items[n],a=EX.ans[n],ok=a===it.q.a;if(ok)sc++;box.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.o===it.q.a)x.classList.add('yes');else if(+x.dataset.o===a)x.classList.add('no')});const ex=box.querySelector('.ex');ex.hidden=false;ex.className='ex '+(ok?'good':'bad');ex.innerHTML=`${ok?'Right.':'The answer: '+esc(it.q.o[it.q.a])+'.'} ${esc(it.q.e)} <a href="#academy-${it.l.id}">Review the lesson</a>`});
+  const pass=sc>=12;S.exam={best:Math.max(sc,(S.exam&&S.exam.best)||0),pass:!!(pass||(S.exam&&S.exam.pass)),date:pass?new Date().toISOString().slice(0,10):(S.exam&&S.exam.date)||''};save();
+  $('#ax-res').innerHTML=`<div class="ares ${pass?'pass':''}"><b>${sc}/15</b><p>${pass?'Passed. Put your name on your completion record.':'Below 80%. The explanations above link to the lessons to review; the next attempt draws new questions.'}</p>${pass?`<div class="cert"><label for="ac-name">Name on the record</label><input id="ac-name" maxlength="40" value="${esc(S.name)}" placeholder="Your name"><button class="btn pri" type="button" id="ac-cert">Download the record (PNG)</button></div>`:`<a class="btn" href="#academy-exam" id="ax-again">Try again</a>`}</div>`;
+  if(pass){$('#ac-name').addEventListener('input',e=>{S.name=e.target.value;save()});$('#ac-cert').addEventListener('click',()=>cert(sc))}
+  $('#ax-res').scrollIntoView({behavior:'smooth',block:'center'});
+  if(!pass){const a=$('#ax-again');a.addEventListener('click',e=>{e.preventDefault();exam()})}});
+ scrollTo(0,0);
+}
+let dl=null;ARDOISE.host('downloads').then(n=>{dl=n});
+function cert(sc){
+ const W=1600,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),t=TR(),FD=getComputedStyle(document.documentElement).getPropertyValue('--f-display').trim(),FT=getComputedStyle(document.documentElement).getPropertyValue('--f-text').trim();
+ x.fillStyle='#07110c';x.fillRect(0,0,W,H);x.strokeStyle='rgba(60,207,128,.5)';x.lineWidth=3;x.strokeRect(50,50,W-100,H-100);
+ x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=4;x.beginPath();x.arc(W-60,H-60,420,0,7);x.stroke();x.beginPath();x.arc(W-60,H-60,160,0,7);x.stroke();
+ x.fillStyle='#3ccf80';x.font=`600 30px ${FT}`;x.fillText('ARDOISE ACADEMY',120,170);
+ x.fillStyle='#fff';x.font=`700 96px ${FD}`;x.fillText('COMPLETION RECORD',120,290);
+ x.fillStyle='rgba(255,255,255,.75)';x.font=`400 34px ${FT}`;x.fillText('Football analysis: reading the game and what it changes on the job',120,360);
+ const nm=(S.name||'').trim()||'—';let sz=120;do{x.font=`700 ${sz}px ${FD}`;sz-=4}while(x.measureText(nm.toUpperCase()).width>W-240&&sz>40);x.fillStyle='#fff';x.fillText(nm.toUpperCase(),120,540);
+ x.fillStyle='rgba(255,255,255,.8)';x.font=`400 32px ${FT}`;
+ x.fillText(`${LESSONS.filter(l=>S.done[l.id]).length} of ${LESSONS.length} lessons completed · final check ${sc}/15 · track: ${t.n}`,120,620);
+ x.fillText(`Date: ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`,120,670);
+ x.fillStyle='rgba(255,255,255,.5)';x.font=`400 24px ${FT}`;x.fillText('Self-assessed learning record from the Ardoise app. It is not a coaching licence or an accredited qualification.',120,880);
+ c.toBlob(async b=>{const name=`ardoise-academy-${(nm.replace(/[^\w]+/g,'-')||'record').toLowerCase()}.png`;if(dl){try{await dl.save({filename:name,data:b});return}catch(e){/* repli */}}const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},'image/png');
+}
+
+/* ---------- events and routing ---------- */
+ROOT.addEventListener('click',e=>{
+ const tr=e.target.closest('[data-tr]');if(tr){S.track=tr.dataset.tr;save();home();return}
+ const tl=e.target.closest('[data-tl]');if(tl){const ev=ACAD.timeline[+tl.dataset.tl];tryIt(ev.iv?{h:'#coach',iv:ev.iv}:{h:ev.h});return}
+ if(e.target.closest('#ac-go')){const nx=nextLesson();go(nx?'#academy-'+nx:'#academy-exam')}
+});
+function show(){const p=ARDOISE.param('academy');if(p==='exam')exam();else if(BY[p])lesson(p);else home()}
+addEventListener('ardoise:route',e=>{if(e.detail.app==='academy')show()});
+if(!ROOT.hidden)show();else home();
+ARDOISE.academy={lessons:LESSONS.map(l=>({id:l.id,t:l.t,m:l.m.n}))};
+}

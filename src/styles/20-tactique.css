@@ -102,3 +102,31 @@
 #app-coach .gl p{margin:4px 0 16px;color:var(--mut)}
 #app-coach footer{font-size:14px;color:var(--mut);border-top:1px solid var(--rule)}
 #app-coach footer p{max-width:92ch;margin:0 0 8px}
+/* Innovation lab */
+#app-coach .ivg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+#app-coach .ivcat>b{display:block;font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+#app-coach .ivcat>div{display:flex;flex-wrap:wrap;gap:6px}
+#app-coach .ivcat button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px var(--f-text);cursor:pointer;transition:background .15s,border-color .15s}
+#app-coach .ivcat button:hover:not(:disabled){border-color:var(--g)}
+#app-coach .ivcat button[aria-pressed=true]{background:#ffd84d;border-color:#ffd84d;color:#1a1400}
+#app-coach .ivcat button:disabled{opacity:.38;cursor:not-allowed}
+#app-coach .ivw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+#app-coach .ivfig svg{display:block;width:100%;height:auto;border-radius:14px}
+#app-coach .ivleg{font-size:13px;margin:8px 0 0}
+#app-coach .ivhd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+#app-coach .ivm{width:100%;border-collapse:collapse;font-size:15px}
+#app-coach .ivm th{text-align:left;font-weight:500;color:var(--mut);padding:7px 0;border-bottom:1px solid var(--rule)}
+#app-coach .ivm td{padding:7px 6px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
+#app-coach .ivm td.ar{color:var(--mut)}#app-coach .ivm td.up{color:var(--g);font-weight:700}#app-coach .ivm td.dn{color:#c0392b;font-weight:700}
+#app-coach .ive{font-size:14px;margin:12px 0}
+#app-coach .ivc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+#app-coach .ivcard{background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:18px}
+#app-coach .ivcard.off{opacity:.7}
+#app-coach .ivcard .k{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+#app-coach .ivcard h3{font:700 24px/1.1 var(--f-display);text-transform:uppercase;margin:6px 0 4px}
+#app-coach .ivcard .tg{color:var(--mut);margin:0 0 10px;font-size:14px}
+#app-coach .ivcard .warn{background:#fff4c2;color:#4a3b00;border-radius:8px;padding:6px 10px;font-size:13px}
+#app-coach .ivcard dl{margin:0;display:grid;gap:8px}
+#app-coach .ivcard dt{font-weight:700;font-size:13px}#app-coach .ivcard dd{margin:0;font-size:14px;color:var(--ink)}
+@media(max-width:1000px){#app-coach .ivg{grid-template-columns:repeat(2,minmax(0,1fr))}#app-coach .ivc{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){#app-coach .ivw,#app-coach .ivc,#app-coach .ivg{grid-template-columns:1fr}}

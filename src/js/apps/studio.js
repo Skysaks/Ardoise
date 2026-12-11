@@ -47,7 +47,7 @@ function tri(c,x,y,w,h,ps,cols,u){let cx=x;ps.forEach((p,i)=>{const ww=Math.max(
 const LG=()=>DATA.find(x=>x.key===st.lg)||DATA[0];
 function mstats(m){let o=0,bt=0,best=[0,0],bv=0;m.m.forEach((r,i)=>r.forEach((v,j)=>{if(i+j>=3)o+=v;if(i&&j)bt+=v;if(v>bv){bv=v;best=[i,j]}}));return{o,bt,best,bv}}
 const when=iso=>new Date(iso).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-const FK={};F.forEach(f=>FK[f.k]=f);const MOD=F.filter(f=>!['wm','mm'].includes(f.k));
+const FK={};F.forEach(f=>FK[f.k]=f);const MOD=F.filter(f=>!OLD_SYS.includes(f.k));
 let CM=null;function coachM(){if(CM)return CM;const M={},RA={};F.forEach(A=>{M[A.k]={};F.forEach(B=>M[A.k][B.k]=E.T(A,B))});F.forEach(A=>RA[A.k]=MOD.reduce((s,B)=>s+M[A.k][B.k],0)/MOD.length);let MX=0;const I=(a,b)=>M[a][b]-RA[a]+RA[b];F.forEach(A=>F.forEach(B=>MX=Math.max(MX,Math.abs(I(A.k,B.k)))));CM={edge:(a,b)=>Math.round(I(a,b)/MX*100)};return CM}
 function zl(a){const cnt=f=>{let u=0,t=0;a.z.forEach(z=>{if(f(z)){u+=z.u;t+=z.t}});return[u,t]},L=[],add=(lab,[u,t])=>L.push({lab,u,t,d:u-t});
  if(a.ph==='att'){add('Build-up',(([u,t])=>[u+1,t])(cnt(z=>z.i===0)));add('Central midfield',cnt(z=>z.i===1&&z.j>0&&z.j<4));add('Final third',cnt(z=>z.i===2));add('Left flank',cnt(z=>z.i>0&&z.j===0));add('Right flank',cnt(z=>z.i>0&&z.j===4))}

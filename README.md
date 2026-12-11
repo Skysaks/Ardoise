@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Skysaks/Ardoise/actions/workflows/ci.yml/badge.svg)](https://github.com/Skysaks/Ardoise/actions/workflows/ci.yml)
 
-> **EN** — Four football tools on one slate, in 3D: season forecasts from 10,000 simulations per league, a tactics room with a 3D overload terrain, a movement lab in a floodlit 3D stadium (down to a player’s-eye camera), and a studio that turns it all into posts, carousels and videos. One offline HTML file.
+> **EN** — Five football tools on one slate, in 3D: season forecasts from 10,000 simulations per league, a tactics room with 19 systems, an innovation lab that measures what each role change costs and a 3D overload terrain, a movement lab in a floodlit 3D stadium, a content studio, and an academy (8 modules, 24 lessons, a final check) for future analysts, coaches and managers. One offline HTML file.
 
 **Démonstration** : [skysaks.github.io/Ardoise](https://skysaks.github.io/Ardoise/) · fichier autonome : [`dist/ardoise.html`](dist/ardoise.html) (à télécharger et ouvrir, hors ligne, sans installation).
 
@@ -12,11 +12,11 @@
 
 ## Le principe
 
-Une ardoise de vestiaire : le même support sert à lire un match, à préparer le suivant et à le raconter. Ardoise réunit quatre outils qui se répondent : une prévision devient un duel tactique, le duel devient une animation, l’animation devient un post.
+Une ardoise de vestiaire : le même support sert à lire un match, à préparer le suivant, à le raconter et à apprendre le métier. Ardoise réunit cinq outils qui se répondent : une prévision devient un duel tactique, le duel devient une innovation mesurée puis une animation, l’animation devient un post, et chaque leçon de l’académie renvoie vers l’outil qui la met en pratique.
 
-**Prévisions** → **Tactique** → **Mouvement** → **Studio**, avec une palette de commandes (<kbd>Ctrl</kbd> <kbd>K</kbd>, ou <kbd>/</kbd>) pour aller partout en trois frappes : un club, un système, « 352 v 4231 », un gabarit.
+**Prévisions** → **Tactique** → **Mouvement** → **Studio**, plus l’**Académie**, avec une palette de commandes (<kbd>Ctrl</kbd> <kbd>K</kbd>, ou <kbd>/</kbd>) pour aller partout en trois frappes : un club, un système, « 352 v 4231 », un gabarit.
 
-## Les quatre outils
+## Les cinq outils
 
 **Prévisions** — cinq championnats (Premier League, LaLiga, Serie A, Bundesliga, Ligue 1).
 - Notes d’attaque et de défense ajustées sur les buts (modèle de Poisson, pondération des matchs récents, rétrécissement vers la moyenne en début de saison).
@@ -26,8 +26,9 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 - **Ajout de résultats** : coller « Arsenal 2-0 Chelsea » met la prévision à jour dans le navigateur ; un match déjà présent dans les données n’est jamais compté deux fois.
 - Laboratoire de match (probabilités, xG, grille des scores), table de puissance (forme, xG pour/contre, fourchette de points), carte à partager.
 
-**Tactique** — douze systèmes, du WM au 3-4-2-1.
-- Modèle structurel par zones (15 zones, qui peut atteindre chaque zone en premier), avec et sans ballon.
+**Tactique** — 19 systèmes : 15 modernes (dont 4-3-2-1, 4-4-1-1, 4-2-2-2, 3-4-1-2, 3-1-4-2) et 4 historiques (pyramide 2-3-5, WM, MM, 4-2-4 de 1958).
+- Modèle structurel par zones (15 zones, qui peut atteindre chaque zone en premier), avec et sans ballon ; un gardien qui sort de son but compte comme joueur de champ.
+- **Labo d’innovation** : 18 innovations de rôle et d’équipe (latéral inversé, défenseur central qui monte au milieu, faux 9, attaquants intérieurs, mezzala, pivot qui décroche entre les centraux, gardien relanceur, attirer le pressing, défense de repli 2 + 3, surcharger pour isoler, cinq sur la dernière ligne, pressing individuel haut, bloc médian, bloc bas, piège sur la touche…). Jusqu’à trois combinées : joueurs déplacés, chiffres avant / après (surnombres par tiers, couloirs occupés, présence dans la surface, joueurs derrière le ballon, hauteur et largeur du bloc, avantage du duel), puis les conséquences : ce qu’on gagne, ce qu’on cède, le profil de joueur, la consigne, l’exercice, la réponse adverse, où on l’a vu. Applicable au tableau en un clic.
 - **Terrain 3D** : chaque zone s’élève du côté qui y a le surnombre.
 - Systèmes qui contrent, matrice des affrontements, plan de match, semaine d’entraînement, cas historiques, positions modifiables à la souris.
 
@@ -38,6 +39,17 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 **Studio** — 18 gabarits en quatre formats (4:5, 1:1, 9:16, 16:9), en image, carrousel ou vidéo.
 - Trois gabarits 3D rendus dans le visuel : **replay en stade 3D**, **skyline de saison**, **carte des surnombres**.
 - Couverture et dernière page, accroches, légendes Instagram / LinkedIn, post X, paragraphe de newsletter, script de voix off ; export PNG, ZIP et vidéo.
+
+**Académie** — apprendre l’analyse et ce qu’elle change dans le métier.
+- Trois parcours : **analyste**, **entraîneur**, **manager**, avec pour chacun le rôle, les livrables attendus, le chemin d’accès (filière FFF : BMF / UEFA B, BEF / UEFA A, BEFF, BEPF / UEFA Pro) et l’ordre des modules.
+- 8 modules, 24 leçons courtes : lire le jeu, espaces et surnombres, systèmes, rôles et leurs innovations, défendre et presser, attaquer, données et modèles, de l’analyse au métier.
+- Chaque leçon : figure calculée par le modèle structurel, points à retenir, conséquences pour chacun des trois métiers, lien « essayer » vers l’outil concerné (souvent le labo d’innovation déjà réglé), quiz corrigé.
+- Frise d’un siècle d’innovations tactiques (de la loi du hors-jeu de 1925 au pressing individuel d’Atalanta), chacune ouvrable sur le tableau.
+- Contrôle final de 15 questions tirées au sort ; à 80 %, un relevé de fin de parcours téléchargeable, présenté comme auto-évaluation, pas comme un diplôme.
+
+| Tactique : labo d’innovation | Académie : une leçon |
+|---|---|
+| ![Labo d’innovation : défenseur central qui monte au milieu](docs/captures/tactique-innovations.png) | ![Leçon sur l’évolution du latéral](docs/captures/academie-lecon.png) |
 
 | Prévisions : skyline 3D | Tactique : terrain des surnombres |
 |---|---|
@@ -82,9 +94,10 @@ src/
   index.html          gabarit : barre, accueil, quatre outils, palette ; ordre des feuilles et des scripts
   styles/             polices, coquille, une feuille par outil, 3D, palette
   js/coque/           état partagé, palette de commandes, routeur (#outil-paramètre)
-  js/coeur/           données, modèle de prévision, modèle structurel, coaching, moteur de mouvement
+  js/coeur/           données, modèle de prévision, modèle structurel, coaching, moteur de mouvement,
+                      innovations (07), contenu de l’académie (08)
   js/3d/stade.js      moteur 3D partagé : stade, joueurs, ballon, flèches, colonnes, skyline, caméras
-  js/apps/            accueil, prévisions, tactique, mouvement, studio
+  js/apps/            accueil, prévisions, tactique (avec le labo d’innovation), mouvement, studio, académie
   vendor/three.min.js sous-ensemble de three.js r187 (licence MIT)
   fonts/              Barlow Condensed, Source Sans 3, IBM Plex Mono (woff2, sous-ensemble latin)
 donnees/              référentiel des clubs, saison openfootball brute
@@ -107,6 +120,8 @@ docs/                 architecture, données, captures, licences
 - Les résultats ouverts peuvent avoir plusieurs semaines de retard ; la prévision part alors de la dernière date connue (affichée) tant que les résultats ne sont pas ajoutés à la main.
 - Le modèle ne voit ni blessures, ni transferts, ni changements d’entraîneur, ni expected goals réels ; les égalités se départagent à la différence de buts, sans confrontations directes.
 - Le moteur de mouvement est un modèle d’enseignement fondé sur des règles, pas des données de suivi.
+- Le labo d’innovation mesure des surnombres théoriques : il ignore l’intensité, la qualité des joueurs et la réaction de l’adversaire. Un score en baisse peut rester le bon choix ; les fiches de conséquences le disent.
+- Le contenu de l’académie est en anglais, comme le reste de l’interface ; les règles de diplômes citées sont celles de la FFF et peuvent évoluer.
 - Les vidéos du Studio dépendent de `MediaRecorder` (MP4 ou WebM selon le navigateur).
 
 ## Licence

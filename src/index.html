@@ -15,12 +15,13 @@
 <link rel="stylesheet" href="styles/40-studio.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/50-3d.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/60-palette.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/70-academie.css" data-bundle="styles">
 </head>
 <body>
 
 <nav class="topnav" aria-label="Ardoise">
  <a class="mark" href="#home" data-app="home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#0d4a2e"/><path d="M6 17c3-7 9-9 14-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="8" r="2.2" fill="#3ccf80"/></svg>Ardoise</a>
- <div class="tabs"><a href="#matchday" data-app="matchday">Forecasts</a><a href="#coach" data-app="coach">Tactics</a><a href="#lab" data-app="lab">Movement</a><a href="#studio" data-app="studio">Studio</a></div>
+ <div class="tabs"><a href="#matchday" data-app="matchday">Forecasts</a><a href="#coach" data-app="coach">Tactics</a><a href="#lab" data-app="lab">Movement</a><a href="#studio" data-app="studio">Studio</a><a href="#academy" data-app="academy">Academy</a></div>
  <button class="kbtn" id="pal-btn" type="button" aria-label="Search everything"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd class="mk">Ctrl K</kbd></button>
 </nav>
 <main>
@@ -30,7 +31,7 @@
   <div class="hero-in">
    <p class="kick">Football intelligence, in 3D</p>
    <h1>Read the game, plan it, show it.</h1>
-   <p class="hl">Four tools on one slate. Forecasts from 10,000 simulated seasons, a tactics room, a 3D movement lab and a studio that turns all of it into posts and videos.</p>
+   <p class="hl">Five tools on one slate. Forecasts from 10,000 simulated seasons, a tactics room with an innovation lab, a 3D movement lab, a content studio, and an academy to learn the trade.</p>
    <div class="hero-act"><a class="cta" href="#lab">Open the 3D lab</a><button class="cta ghost" type="button" id="hero-k">Search everything <kbd class="mk">Ctrl K</kbd></button></div>
    <p class="hero-cap" id="hero-cap">Live: build-up under pressure, 4-3-3 against 4-4-2</p>
   </div>
@@ -39,9 +40,10 @@
   <div class="now" id="now" aria-live="polite"><div class="nowc"><span>Loading the season…</span></div></div>
   <div class="flow" aria-label="How the tools connect">
    <a class="tool" href="#matchday"><b>Forecasts</b><span>Attack and defence ratings from goals, every remaining fixture simulated 10,000 times, a 3D skyline of the table.</span><i>Open →</i></a>
-   <a class="tool" href="#coach"><b>Tactics</b><span>Twelve systems, overloads zone by zone in a 3D terrain, counter-systems, game plans and the training week.</span><i>Open →</i></a>
+   <a class="tool" href="#coach"><b>Tactics</b><span>Nineteen systems, an innovation lab for roles and pressing, overloads in a 3D terrain, game plans and the training week.</span><i>Open →</i></a>
    <a class="tool" href="#lab"><b>Movement</b><span>Twenty-four roles across eight situations, in 2D or in a floodlit 3D stadium, down to a player's eye view.</span><i>Open →</i></a>
-   <a class="tool hi" href="#studio"><b>Studio</b><span>Eighteen templates, 3D scenes included: slides, carousels and videos with the words to post.</span><i>Open →</i></a>
+   <a class="tool" href="#studio"><b>Studio</b><span>Eighteen templates, 3D scenes included: slides, carousels and videos with the words to post.</span><i>Open →</i></a>
+   <a class="tool hi" href="#academy"><b>Academy</b><span>Eight modules, 24 lessons and a final check: football analysis and what it changes for analysts, coaches and managers.</span><i>Learn →</i></a>
   </div>
   <div class="hs">
    <div><h2>For coaches</h2><p>The opponent’s structure, your plan, the runs you want, the training week and a one-page card for the staff, in one sitting.</p></div>
@@ -178,6 +180,19 @@
  </div>
 </div></header>
 
+
+<section class="band" id="innov" style="background:var(--card)"><div class="in">
+ <h2 id="ivh">Innovation lab: change a role, measure what it costs</h2>
+ <p class="lede">Switch on up to three role or team innovations for your system. Players who move turn yellow, their old spots stay dashed, and every figure is recomputed by the same zone model as the board above. Then read the trade-off: what you gain, what you give away, who can play it and how opponents answer.</p>
+ <div class="ivg" id="ivg"></div>
+ <div class="ivw">
+  <div><div class="ivfig" id="ivf"></div><p class="mut ivleg">Yellow: moved players, arrow from their usual spot. White and blue tints: who has the numbers in each zone after the change. Attacking to the right.</p></div>
+  <div><div class="ivhd"><b>Before → after</b><div class="seg" id="ivp" role="group" aria-label="Phase"><button type="button" data-v="att">With the ball</button><button type="button" data-v="def">Without it</button></div></div>
+   <table class="ivm" id="ivm"></table><p class="ive" id="ive"></p>
+   <div class="acts"><button class="btn pri" id="iv-apply" type="button">Apply to the board</button><button class="btn" id="iv-clear" type="button">Clear</button></div><p class="mut" id="iv-msg" aria-live="polite"></p></div>
+ </div>
+ <div class="ivc" id="ivc"></div>
+</div></section>
 
 <section class="band" id="counter" style="border-top:1px solid var(--rule)"><div class="in">
  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between">
@@ -336,6 +351,7 @@
  <p>Settings and imported situations are kept in this browser only.</p>
 </div></footer>
 </section>
+<section id="app-academy" class="app" hidden></section>
 </main>
 <dialog id="palette" aria-label="Search everything"><div class="pal">
  <div class="palq"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="pal-q" type="text" role="combobox" aria-expanded="true" aria-controls="pal-l" autocomplete="off" spellcheck="false" placeholder="A club, a system, “352 v 4231”, a template…"><kbd>Esc</kbd></div>
@@ -350,12 +366,15 @@
 <script src="js/coeur/04-structure.js" data-bundle="coeur"></script>
 <script src="js/coeur/05-coaching.js" data-bundle="coeur"></script>
 <script src="js/coeur/06-mouvement.js" data-bundle="coeur"></script>
+<script src="js/coeur/07-innovations.js" data-bundle="coeur"></script>
+<script src="js/coeur/08-academie.js" data-bundle="coeur"></script>
 <script src="js/3d/stade.js"></script>
 <script src="js/apps/accueil.js"></script>
 <script src="js/apps/previsions.js"></script>
 <script src="js/apps/tactique.js"></script>
 <script src="js/apps/mouvement.js"></script>
 <script src="js/apps/studio.js"></script>
+<script src="js/apps/academie.js"></script>
 <script src="js/coque/80-palette.js"></script>
 <script src="js/coque/90-routeur.js"></script>
 

@@ -7,7 +7,7 @@ const st={a:'433',b:'442',ph:'att',sty:'pos',amb:'bal',cb:'442'};
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const cust=LS('cr.cust')||{},names=LS('cr.names')||{};
 function getF(k){const c=cust[k];if(!c)return FK[k];return{k,n:FK[k].n+' (custom)',p:FK[k].p.map((r,i)=>{const q=r.slice();if(c.def[i]){q[1]=c.def[i][0];q[2]=c.def[i][1]}if(c.att[i]){q[3]=c.att[i][0];q[4]=c.att[i][1]}return q})}}
-const MOD=F.filter(f=>!['wm','mm'].includes(f.k));
+const MOD=F.filter(f=>!OLD_SYS.includes(f.k));
 const M={},RA={};F.forEach(A=>{M[A.k]={};F.forEach(B=>{M[A.k][B.k]=E.T(A,B)})});F.forEach(A=>{RA[A.k]=MOD.reduce((s,B)=>s+M[A.k][B.k],0)/MOD.length});
 const I=(a,b)=>M[a][b]-RA[a]+RA[b];let MX=0;F.forEach(A=>F.forEach(B=>{MX=Math.max(MX,Math.abs(I(A.k,B.k)))}));
 const edge=(a,b)=>Math.round(I(a,b)/MX*100);
@@ -78,6 +78,7 @@ function board(){
  ROOT.querySelectorAll('[data-ph]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ph===st.ph));
  plan();
  if(T3.on)terrain(a);
+ if(typeof innov==='function'&&$('#ivg'))innov();
 }
 const ro=new ResizeObserver(()=>{drawPitch();board()});ro.observe(fig);
 
@@ -183,6 +184,28 @@ svgB.addEventListener('pointerdown',e=>{const g=e.target.closest('#pl g');if(!g)
 svgB.addEventListener('pointermove',e=>{if(drag==null)return;const r=fig.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,G=geo;let xm,ym;if(G.v){ym=(px-G.x0)/G.sc;xm=105-(py-G.y0)/G.sc}else{xm=(px-G.x0)/G.sc;ym=(py-G.y0)/G.sc}const x=Math.max(2,Math.min(98,xm/1.05)),y=Math.max(2,Math.min(98,ym/.68)),c=cust[st.a]||(cust[st.a]={att:{},def:{}});c[st.ph][drag]=[+x.toFixed(1),+y.toFixed(1)];board()});
 const endD=()=>{if(drag!=null){drag=null;svgB.classList.remove('dragging');LS('cr.cust',cust)}};svgB.addEventListener('pointerup',endD);svgB.addEventListener('pointercancel',endD);
 $('#rs').addEventListener('click',()=>{delete cust[st.a];LS('cr.cust',cust);board()});
+/* ---------- innovation lab ---------- */
+const iv={on:[],ph:'att'};
+const ivEdge=A=>Math.max(-100,Math.min(100,Math.round((E.T(A,FK[st.b])-RA[st.a]+RA[st.b])/MX*100)));
+function innov(){
+ const A0=getF(st.a),B=FK[st.b],r=INNOV.build(A0,iv.on);
+ $('#ivg').innerHTML=Object.entries(INNOV.cat).map(([c,lab])=>`<div class="ivcat"><b>${esc(lab)}</b><div>${INNOV.list.filter(m=>m.cat===c).map(m=>{const why=INNOV.applicable(A0,m.k);return `<button type="button" data-iv="${m.k}" aria-pressed="${iv.on.includes(m.k)}"${why?` disabled title="${esc(`Not for a ${A0.n}: ${why}`)}"`:` title="${esc(m.tag)}"`}>${esc(m.n)}</button>`}).join('')}</div></div>`).join('');
+ const ph=iv.ph;ROOT.querySelectorAll('#ivp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ph));
+ $('#ivf').innerHTML=INNOV.svg(r.A,B,ph,{ghost:A0,label:`${A0.n} against ${B.n}, ${ph==='att'?'with the ball':'without the ball'}, after the selected innovations`});
+ const m0=INNOV.metrics(A0,B,ph),m1=INNOV.metrics(r.A,B,ph),fmt=(m,v)=>m.fmt==='vs'?`${v[0]} v ${v[1]}`:m.fmt==='of'?`${v[0]} of ${v[1]}`:String(v[0]);
+ $('#ivm').innerHTML='<tbody>'+m0.map((m,i)=>{const a=m0[i].v[0],b=m1[i].v[0],d=Math.round((b-a)*100)/100,good=m.k==='height'||m.k==='width'?0:(m.fmt==='vs'&&ph==='def'&&m.k==='box'?0:Math.sign(d));return `<tr><th scope="row">${esc(m.l)}</th><td>${fmt(m,m0[i].v)}</td><td class="ar">→</td><td><b>${fmt(m,m1[i].v)}</b></td><td class="${!d?'':good>0?'up':good<0?'dn':''}">${d?(d>0?'+':'−')+Math.abs(d):''}</td></tr>`}).join('')+'</tbody>';
+ const e0=A0===FK[st.a]?edge(st.a,st.b):ivEdge(A0),e1=iv.on.length?ivEdge(r.A):e0;
+ $('#ive').innerHTML=`Matchup edge against their ${esc(B.n)}: <b>${sg(e0)}</b> → <b>${sg(e1)}</b>. <span class="mut">The model counts who can reach each zone, not pressing intensity or quality: a lower score can still be the right choice when the opponent cannot exploit it.</span>`;
+ $('#iv-apply').disabled=!r.notes.some(n=>n.ok);
+ $('#ivc').innerHTML=r.notes.map(n=>{const m=INNOV.by[n.k];if(!n.ok)return `<article class="ivcard off"><h3>${esc(m.n)}</h3><p>Not available for a ${esc(A0.n)}: ${esc(n.why)}.</p></article>`;
+  return `<article class="ivcard"><span class="k">${esc(INNOV.cat[m.cat])}</span><h3>${esc(m.n)}</h3><p class="tg">${esc(m.tag)}</p>${n.clash.length?`<p class="warn">Moves the same player as ${n.clash.map(k=>esc(INNOV.by[k].n)).join(', ')}: the later choice wins.</p>`:''}<dl><div><dt>You gain</dt><dd>${esc(m.gain)}</dd></div><div><dt>You give away</dt><dd>${esc(m.cost)}</dd></div><div><dt>Player profile</dt><dd>${esc(m.profile)}</dd></div><div><dt>Coaching cue</dt><dd>${esc(m.cue)}</dd></div><div><dt>Train it</dt><dd>${esc(m.train)}</dd></div><div><dt>How opponents answer</dt><dd>${esc(m.answer)}</dd></div><div><dt>Seen at</dt><dd>${esc(m.seen)}</dd></div></dl></article>`}).join('')||'<p class="mut">Pick an innovation above to see its consequences.</p>';
+ iv.last=r;
+}
+$('#ivg').addEventListener('click',e=>{const b=e.target.closest('button[data-iv]');if(!b||b.disabled)return;const k=b.dataset.iv;if(iv.on.includes(k))iv.on=iv.on.filter(x=>x!==k);else{iv.on.push(k);if(iv.on.length>3)iv.on.shift();iv.ph=INNOV.by[k].ph}$('#iv-msg').textContent='';innov()});
+$('#ivp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){iv.ph=b.dataset.v;innov()}});
+$('#iv-clear').addEventListener('click',()=>{iv.on=[];$('#iv-msg').textContent='';innov()});
+$('#iv-apply').addEventListener('click',()=>{const r=iv.last;if(!r)return;const base=FK[st.a],c={def:{},att:{}};r.A.p.forEach((q,i)=>{const o=base.p[i];if(q[1]!==o[1]||q[2]!==o[2])c.def[i]=[q[1],q[2]];if(q[3]!==o[3]||q[4]!==o[4])c.att[i]=[q[3],q[4]]});cust[st.a]=c;LS('cr.cust',cust);const names=iv.on.map(k=>INNOV.by[k].n).join(', ');iv.on=[];st.ph=iv.ph;board();innov();$('#iv-msg').textContent=`Applied to your ${FK[st.a].n}: ${names}. Drag players to fine-tune; “Reset shape” restores the original.`;ROOT.querySelector('#board').scrollIntoView({behavior:'smooth',block:'center'})});
+ARDOISE.innov=k=>{if(!INNOV.by[k])return;if(INNOV.applicable(getF(st.a),k)){const A=F.find(f=>!OLD_SYS.includes(f.k)&&!INNOV.applicable(f,k));if(A){st.a=A.k;board();counter();squad()}}iv.on=[k];iv.ph=INNOV.by[k].ph;innov();ROOT.querySelector('#innov').scrollIntoView({block:'start'})};
 const fromRoute=()=>{const m=ARDOISE.param('coach').match(/^([0-9a-z]+)-([0-9a-z]+)$/);if(m&&FK[m[1]]&&FK[m[2]]){st.a=m[1];st.b=m[2];st.cb=m[2];return true}return false};
 fromRoute();
 addEventListener('ardoise:route',e=>{if(e.detail.app==='coach'&&fromRoute()){board();counter();squad()}});

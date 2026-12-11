@@ -26,11 +26,13 @@ src/js/**/*.js ─────┘     • commentaire <!--instantane--> laissé 
 | (privé) | `<!--instantane-->` | `INSTANTANE` dans le build privé uniquement |
 | Cœur | `js/coeur/01-donnees.js` | `LIGUES` : saison openfootball générée par `npm run donnees` |
 | | `03-prevision.js` | `MODEL`, `DATA` : notes, simulations, auto-évaluation, import |
-| | `04-structure.js` | `F` (12 systèmes), `E` : modèle structurel par zones |
+| | `04-structure.js` | `F` (19 systèmes), `OLD_SYS` (systèmes historiques), `E` : modèle structurel par zones |
 | | `05-coaching.js` | contres, styles, ambitions, exercices, semaine type |
 | | `06-mouvement.js` | `AR` (24 rôles), `FORM`, `SITS` (8 situations), `ENG` : moteur de mouvement |
+| | `07-innovations.js` | `INNOV` : 18 innovations (déplacements de joueurs), mesures avant / après, mini-terrain SVG |
+| | `08-academie.js` | `ACAD` : parcours, modules, leçons, quiz, frise des innovations |
 | Moteur 3D | `js/3d/stade.js` | `A3D.Stadium`, `A3D.Skyline` |
-| Outils | `js/apps/accueil.js` … `studio.js` | un bloc `{ … }` par outil, limité à sa section (`#app-…`) |
+| Outils | `js/apps/accueil.js` … `studio.js`, `academie.js` | un bloc `{ … }` par outil, limité à sa section (`#app-…`) |
 | Coquille | `js/coque/80-palette.js`, `90-routeur.js` | palette de commandes, routeur à transitions de vue |
 
 Chaque outil interroge son propre sous-arbre (`ROOT.querySelector`), si bien que les identifiants peuvent se répéter d’un outil à l’autre sans conflit. Les outils communiquent par la route (`#coach-352-4231`, `#lab-433-442`, `#matchday-laliga`) et l’événement `ardoise:route`.
@@ -46,6 +48,16 @@ Chaque outil interroge son propre sous-arbre (`ROOT.querySelector`), si bien que
 ## Modèle structurel (`04-structure.js`)
 
 Chaque système a deux formes (avec et sans ballon). Le terrain est découpé en 3 tiers × 5 couloirs ; chaque zone reçoit, pour chaque équipe, une présence pondérée par la distance des joueurs. La différence de présence donne les surnombres, les lignes (sortie de balle, milieu, dernier tiers) et l’avantage d’un système sur l’autre, centré pour que le score mesure l’ajustement entre deux formes et non la force d’un dessin.
+
+## Innovations (`07-innovations.js`)
+
+Une innovation est une fonction qui déplace des joueurs d’un système (positions avec ou sans ballon) et renvoie une raison quand elle ne s’applique pas (« needs a back four »). `INNOV.build(système, [clés])` les enchaîne sur une copie, signale les joueurs déplacés deux fois, et ne modifie jamais `F`. `INNOV.metrics` relit le résultat avec le modèle structurel : surnombres par tiers, couloirs tenus dans le dernier tiers, joueurs dans la surface et derrière le ballon, hauteur et largeur du bloc, score d’équilibre des zones. Le tableau calcule en plus l’avantage du duel, comme pour une forme modifiée à la main, et peut écrire le résultat dans les positions personnalisées (`cr.cust`).
+
+Un gardien dans son but (x < 10) n’entre pas dans les comptes de zones ; s’il avance, il compte comme joueur de champ. C’est ce qui rend mesurable le « gardien relanceur ».
+
+## Académie (`08-academie.js`, `apps/academie.js`)
+
+Le contenu est une donnée : parcours (rôle, livrables, chemin d’accès, ordre des modules), modules, leçons (texte, points clés, conséquences par métier, figure `{a, b, ph, mech}`, lien `{h, iv, scroll}`, quiz), frise. L’application affiche l’accueil (`#academy`), une leçon (`#academy-<id>`) ou le contrôle final (`#academy-exam`). Les options des quiz sont mélangées de façon déterministe par question ; le contrôle final tire 15 questions au hasard. La progression est gardée dans `localStorage` (`ardoise.academie`). Les tests vérifient que chaque figure, chaque innovation citée et chaque lien de leçon existent.
 
 ## Moteur de mouvement (`06-mouvement.js`)
 

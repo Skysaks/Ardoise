@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const files = ['01-donnees', '03-prevision', '04-structure', '05-coaching', '06-mouvement'];
+const files = ['01-donnees', '03-prevision', '04-structure', '05-coaching', '06-mouvement', '07-innovations', '08-academie'];
 function load(extra = {}) {
   const store = {};
   const ctx = vm.createContext({
@@ -14,7 +14,7 @@ function load(extra = {}) {
     ...extra,
   });
   for (const f of files) vm.runInContext(readFileSync(new URL(`../src/js/coeur/${f}.js`, import.meta.url), 'utf8') + `\n;globalThis.__x=1;`, ctx, { filename: f });
-  vm.runInContext('globalThis.M=MODEL;globalThis.D=DATA;globalThis.Lg=LIGUES;globalThis.S=E;globalThis.En=ENG;globalThis.Fo=FORM;globalThis.Si=SITS;globalThis.Fs=F;', ctx);
+  vm.runInContext('globalThis.M=MODEL;globalThis.D=DATA;globalThis.Lg=LIGUES;globalThis.S=E;globalThis.En=ENG;globalThis.Fo=FORM;globalThis.Si=SITS;globalThis.Fs=F;globalThis.IV=INNOV;globalThis.AC=ACAD;globalThis.CO=COUNTER;globalThis.OLD=OLD_SYS;', ctx);
   return ctx;
 }
 const ctx = load();
@@ -99,4 +99,58 @@ test('moteur de mouvement : chaque situation produit des images complètes', () 
       for (const p of f.us.concat(f.th)) assert.ok(p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100, `${k} ${S.k}`);
     }
   }
+});
+
+test('chaque système a ses conseils pour le contrer', () => {
+  for (const A of ctx.Fs) {
+    assert.equal(A.p.length, 11, A.k);
+    assert.ok(Array.isArray(ctx.CO[A.k]) && ctx.CO[A.k].length >= 3, `conseils manquants pour ${A.k}`);
+  }
+  assert.ok(ctx.Fs.filter((A) => !ctx.OLD.includes(A.k)).length >= 15);
+});
+
+test('innovations : applicables à au moins un système moderne, joueurs déplacés, positions sur le terrain', () => {
+  const B = ctx.Fs.find((f) => f.k === '442');
+  for (const m of ctx.IV.list) {
+    for (const k of ['gain', 'cost', 'profile', 'cue', 'train', 'answer', 'seen', 'tag']) assert.ok(m[k] && m[k].length > 10, `${m.k}.${k}`);
+    const ok = ctx.Fs.filter((A) => !ctx.OLD.includes(A.k) && !ctx.IV.applicable(A, m.k));
+    assert.ok(ok.length >= 1, `${m.k} ne s’applique à aucun système`);
+    for (const A of ok) {
+      const r = ctx.IV.build(A, [m.k]);
+      assert.ok(r.notes[0].ok);
+      assert.notDeepEqual(r.A.p, A.p, `${m.k} ne déplace personne dans ${A.k}`);
+      for (const row of r.A.p) for (const v of row.slice(1)) assert.ok(v >= 0 && v <= 100, `${m.k} ${A.k}`);
+      assert.ok(ctx.IV.metrics(r.A, B, m.ph).length >= 5);
+      assert.ok(A.p.every((row, i) => row.join() === ctx.Fs.find((f) => f.k === A.k).p[i].join()), 'le système d’origine reste intact');
+    }
+  }
+  const A = ctx.Fs.find((f) => f.k === '352');
+  const r = ctx.IV.build(A, ['ifb']);
+  assert.equal(r.notes[0].ok, false, 'une innovation impossible est signalée, pas appliquée');
+  assert.deepEqual(r.A.p, A.p);
+});
+
+test('un gardien qui sort de son but compte dans les zones, pas celui qui reste sur sa ligne', () => {
+  const A = ctx.Fs.find((f) => f.k === '433'), B = ctx.Fs.find((f) => f.k === '442');
+  const n = (X) => ctx.S.analyse(X, B, 'att').z.reduce((s, z) => s + z.u, 0);
+  assert.equal(n(A), 10);
+  assert.equal(n(ctx.IV.build(A, ['gk']).A), 11);
+});
+
+test('académie : leçons complètes, quiz valides, liens et figures qui existent', () => {
+  const ids = new Set(), FK = Object.fromEntries(ctx.Fs.map((f) => [f.k, f]));
+  const routes = ['matchday', 'coach', 'lab', 'studio', 'academy'];
+  const okHref = (h) => { const m = h.match(/^#([a-z]+)(?:-(.+))?$/); if (!m || !routes.includes(m[1])) return false; if (m[1] === 'coach' && m[2]) { const [a, b] = m[2].split('-'); return !!(FK[a] && FK[b]); } return true; };
+  let q = 0;
+  for (const m of ctx.AC.modules) for (const l of m.lessons) {
+    assert.ok(!ids.has(l.id), `identifiant en double : ${l.id}`); ids.add(l.id);
+    assert.ok(l.body.length >= 2 && l.key.length >= 3, l.id);
+    for (const k of ['analyst', 'coach', 'manager']) assert.ok(l.job[k], `${l.id} : métier ${k}`);
+    for (const x of l.quiz) { q++; assert.ok(x.o.length >= 3 && x.a >= 0 && x.a < x.o.length && x.e, `${l.id} : ${x.q}`); }
+    if (l.fig) { assert.ok(FK[l.fig.a] && FK[l.fig.b], l.id); for (const k of l.fig.mech || []) assert.ok(ctx.IV.by[k] && !ctx.IV.applicable(FK[l.fig.a], k), `${l.id} : ${k}`); }
+    if (l.try) { assert.ok(okHref(l.try.h), `${l.id} : lien ${l.try.h}`); if (l.try.iv) assert.ok(ctx.IV.by[l.try.iv]); }
+  }
+  assert.ok(q >= 45, 'assez de questions pour le contrôle final');
+  for (const t of ctx.AC.tracks) for (const k of t.modules) assert.ok(ctx.AC.modules.some((m) => m.k === k), `${t.k} : module ${k}`);
+  for (const e of ctx.AC.timeline) assert.ok(e.iv ? ctx.IV.by[e.iv] : okHref(e.h), `frise : ${e.t}`);
 });

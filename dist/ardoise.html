@@ -267,6 +267,34 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-text)
 #app-coach .gl p{margin:4px 0 16px;color:var(--mut)}
 #app-coach footer{font-size:14px;color:var(--mut);border-top:1px solid var(--rule)}
 #app-coach footer p{max-width:92ch;margin:0 0 8px}
+/* Innovation lab */
+#app-coach .ivg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+#app-coach .ivcat>b{display:block;font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+#app-coach .ivcat>div{display:flex;flex-wrap:wrap;gap:6px}
+#app-coach .ivcat button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px var(--f-text);cursor:pointer;transition:background .15s,border-color .15s}
+#app-coach .ivcat button:hover:not(:disabled){border-color:var(--g)}
+#app-coach .ivcat button[aria-pressed=true]{background:#ffd84d;border-color:#ffd84d;color:#1a1400}
+#app-coach .ivcat button:disabled{opacity:.38;cursor:not-allowed}
+#app-coach .ivw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+#app-coach .ivfig svg{display:block;width:100%;height:auto;border-radius:14px}
+#app-coach .ivleg{font-size:13px;margin:8px 0 0}
+#app-coach .ivhd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+#app-coach .ivm{width:100%;border-collapse:collapse;font-size:15px}
+#app-coach .ivm th{text-align:left;font-weight:500;color:var(--mut);padding:7px 0;border-bottom:1px solid var(--rule)}
+#app-coach .ivm td{padding:7px 6px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums;white-space:nowrap}
+#app-coach .ivm td.ar{color:var(--mut)}#app-coach .ivm td.up{color:var(--g);font-weight:700}#app-coach .ivm td.dn{color:#c0392b;font-weight:700}
+#app-coach .ive{font-size:14px;margin:12px 0}
+#app-coach .ivc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+#app-coach .ivcard{background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:18px}
+#app-coach .ivcard.off{opacity:.7}
+#app-coach .ivcard .k{font:600 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+#app-coach .ivcard h3{font:700 24px/1.1 var(--f-display);text-transform:uppercase;margin:6px 0 4px}
+#app-coach .ivcard .tg{color:var(--mut);margin:0 0 10px;font-size:14px}
+#app-coach .ivcard .warn{background:#fff4c2;color:#4a3b00;border-radius:8px;padding:6px 10px;font-size:13px}
+#app-coach .ivcard dl{margin:0;display:grid;gap:8px}
+#app-coach .ivcard dt{font-weight:700;font-size:13px}#app-coach .ivcard dd{margin:0;font-size:14px;color:var(--ink)}
+@media(max-width:1000px){#app-coach .ivg{grid-template-columns:repeat(2,minmax(0,1fr))}#app-coach .ivc{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){#app-coach .ivw,#app-coach .ivc,#app-coach .ivg{grid-template-columns:1fr}}
 #app-lab{color-scheme:light dark;--bg:light-dark(#fff,#0a110d);--ink:light-dark(#0c1611,#e8f0eb);--mut:light-dark(#55645c,#97a69d);--rule:light-dark(#e1e8e3,#1f2b25);--card:light-dark(#f2f6f3,#121c17);--pitch:light-dark(#1b6e41,#14532f);--g:light-dark(#0f7a45,#3ccf80);--aw:light-dark(#2a52c9,#7896f2);--acc:light-dark(#d23a26,#ff6b57);--deep:light-dark(#0d4a2e,#0c2a1c)}
 *{box-sizing:border-box;min-width:0}
 #app-lab{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-text);overflow-x:clip}
@@ -462,7 +490,7 @@ canvas.a3d:active{cursor:grabbing}
 #app-home .nowc .big{font:700 40px/1 var(--f-display);color:var(--g)}
 #app-home .nowc .mut{color:var(--mut);font-size:13px}
 #app-home .nowc .cl{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:13px}
-#app-home .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#app-home .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 #app-home .tool{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--deep);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
 #app-home .tool:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
 #app-home .tool.hi{background:#3ccf80;color:#05170c}
@@ -470,7 +498,7 @@ canvas.a3d:active{cursor:grabbing}
 #app-home .hs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:clamp(28px,4vw,56px) 0 0}
 #app-home .hs h2{font:700 24px var(--f-display);text-transform:uppercase;margin:0 0 6px}#app-home .hs p{margin:0;color:var(--mut)}
 #app-home .foot{color:var(--mut);font-size:14px;padding:28px 0 48px}
-@media(max-width:1000px){#app-home .now{grid-template-columns:repeat(2,minmax(0,1fr))}#app-home .flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){#app-home .now{grid-template-columns:repeat(2,minmax(0,1fr))}#app-home .flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#app-home .now,#app-home .flow,#app-home .hs{grid-template-columns:1fr}#app-home .hero{min-height:88svh}}
 
 /* Prévisions : import, auto-évaluation, forme */
@@ -512,13 +540,107 @@ canvas.a3d:active{cursor:grabbing}
 @media(max-width:560px){#palette .palf{display:none}#palette .pg{width:64px}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @media(max-width:700px){.topnav .tabs{order:3;width:100%}.topnav .kbtn{order:2}}
+@media(max-width:430px){.topnav .tabs a{padding:0 10px;font-size:14px}}
+/* Académie */
+#app-academy .in{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+#app-academy .band{padding:clamp(32px,5vw,64px) 0}
+#app-academy .ahero{background:linear-gradient(160deg,#07110c 0%,#0d4a2e 120%);color:#fff;padding:clamp(40px,7vw,96px) 0 clamp(32px,5vw,56px)}
+#app-academy .kick{font:600 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#3ccf80;margin:0 0 14px}
+#app-academy h1{font:700 clamp(40px,6.4vw,84px)/.95 var(--f-display);text-transform:uppercase;margin:0;max-width:16ch;text-wrap:balance}
+#app-academy .ahero .sub{font-size:clamp(17px,1.7vw,20px);opacity:.85;max-width:62ch;margin:18px 0 26px}
+#app-academy .aprog{display:flex;align-items:center;gap:14px;max-width:520px;margin-bottom:22px}
+#app-academy .aprog .bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+#app-academy .aprog .bar i{display:block;height:100%;background:#3ccf80;border-radius:99px;transition:width .4s}
+#app-academy .aprog span{font-size:14px;opacity:.85;white-space:nowrap}
+#app-academy .atr{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.1)}
+#app-academy .atr button{min-height:42px;padding:0 18px;border-radius:10px;border:0;background:transparent;color:#fff;font:600 15px var(--f-text);cursor:pointer;opacity:.8}
+#app-academy .atr button[aria-pressed=true]{background:#3ccf80;color:#05170c;opacity:1}
+#app-academy h2{font:700 clamp(26px,3vw,36px)/1.05 var(--f-display);text-transform:uppercase;margin:0 0 10px}
+#app-academy h3{font:700 20px var(--f-display);text-transform:uppercase;margin:16px 0 6px}
+#app-academy .lede{color:var(--mut);max-width:70ch;margin:0 0 22px}
+#app-academy .k{font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--g)}
+#app-academy .atrk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+#app-academy .atrk h2{text-transform:none;font-size:clamp(26px,2.6vw,34px);margin:8px 0}
+#app-academy .atrk ul{margin:0;padding-left:18px}#app-academy .atrk li{margin:4px 0}
+#app-academy .atrk .btn{margin-top:18px}
+#app-academy .amods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#app-academy .amod{background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:18px;display:flex;flex-direction:column}
+#app-academy .amod.full{border-color:var(--g)}
+#app-academy .amod .mh{display:flex;align-items:center;gap:8px}
+#app-academy .amod .num{font:700 30px var(--f-display);color:var(--g)}
+#app-academy .amod .core{font:600 11px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:99px;background:color-mix(in oklab,var(--g) 15%,transparent);color:var(--g)}
+#app-academy .amod .cnt{margin-left:auto;font:500 13px var(--f-mono);color:var(--mut)}
+#app-academy .amod h3{margin:8px 0 4px;font-size:22px}
+#app-academy .amod p{color:var(--mut);font-size:14px;margin:0 0 12px}
+#app-academy .amod ol{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid var(--rule)}
+#app-academy .amod li a{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none;font-size:14px;font-weight:600}
+#app-academy .amod li a:hover span{color:var(--g)}
+#app-academy .amod li a em{font-style:normal;color:var(--mut);font-weight:400;white-space:nowrap}
+#app-academy .amod li a.ok span::before{content:"✓ ";color:var(--g)}
+#app-academy .atl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
+#app-academy .atl article{scroll-snap-align:start;background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column}
+#app-academy .atl .y{font:700 34px var(--f-display);color:var(--g)}
+#app-academy .atl h3{margin:2px 0 6px;font-size:20px}
+#app-academy .atl p{font-size:14px;margin:0 0 10px}#app-academy .atl p.c{color:var(--mut)}
+#app-academy .atl .btn{margin-top:auto;align-self:flex-start}
+#app-academy .aex{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+#app-academy .alesson{padding:clamp(28px,4vw,56px) 0 64px}
+#app-academy .crumb{display:flex;gap:8px;font-size:14px;color:var(--mut);margin-bottom:14px}#app-academy .crumb a{color:var(--g);font-weight:600;text-decoration:none}
+#app-academy .alesson h1{color:var(--ink);font-size:clamp(36px,5vw,64px);max-width:20ch}
+#app-academy .meta{color:var(--mut);margin:10px 0 28px}#app-academy .okc{color:var(--g)}
+#app-academy .agrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start;margin-bottom:36px}
+#app-academy .atext p{font-size:18px;line-height:1.65;margin:0 0 16px;max-width:66ch}
+#app-academy .akey{background:var(--card);border-left:4px solid var(--g);border-radius:0 14px 14px 0;padding:14px 18px;margin-top:8px}
+#app-academy .akey ul{margin:6px 0 0;padding-left:18px}
+#app-academy .afig{margin:0;position:sticky;top:80px}
+#app-academy .afig svg{display:block;width:100%;height:auto;border-radius:14px}
+#app-academy .afig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+#app-academy .atry{margin-top:14px}
+#app-academy .ajobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:36px}
+#app-academy .ajobs>div{background:var(--card);border-radius:16px;padding:16px}
+#app-academy .ajobs>div.me{background:var(--deep);color:#fff}#app-academy .ajobs>div.me .k{color:#3ccf80}
+#app-academy .ajobs p{margin:6px 0 0}
+#app-academy .aquiz{display:grid;gap:16px;max-width:820px}
+#app-academy .aqq{border:1px solid var(--rule);border-radius:16px;padding:16px}
+#app-academy .aqq .q{font-weight:650;margin:0 0 10px}
+#app-academy .aqq .q .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card);font:600 13px var(--f-mono);margin-right:8px}
+#app-academy .opts{display:grid;gap:8px}
+#app-academy .opts button{text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 15px var(--f-text);cursor:pointer}
+#app-academy .opts button:hover:not(:disabled){border-color:var(--g)}
+#app-academy .opts button[aria-pressed=true]{border-color:var(--g);background:color-mix(in oklab,var(--g) 12%,var(--bg))}
+#app-academy .opts button.yes{border-color:var(--g);background:color-mix(in oklab,var(--g) 22%,var(--bg));font-weight:650}
+#app-academy .opts button.no{border-color:#c0392b;background:color-mix(in oklab,#c0392b 14%,var(--bg))}
+#app-academy .opts button:disabled{cursor:default}
+#app-academy .ex{margin:10px 0 0;font-size:14px}#app-academy .ex.good{color:var(--g)}#app-academy .ex.bad{color:#c0392b}#app-academy .ex a{color:inherit;font-weight:650}
+#app-academy .adone{font-weight:700;color:var(--g);margin:16px 0 0}
+#app-academy .apn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px}
+#app-academy .acts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:20px}
+#app-academy .ares{margin-top:24px;padding:20px;border-radius:18px;background:var(--card)}
+#app-academy .ares.pass{background:var(--deep);color:#fff}
+#app-academy .ares b{font:700 56px var(--f-display)}
+#app-academy .cert{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#app-academy .cert input{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:500 16px var(--f-text);min-width:240px}
+#app-academy .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:650 15px var(--f-text);text-decoration:none;cursor:pointer}
+#app-academy .btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}
+#app-academy .ahero .btn{border-color:rgba(255,255,255,.3)}
+@media(max-width:1000px){#app-academy .amods{grid-template-columns:repeat(2,minmax(0,1fr))}#app-academy .agrid,#app-academy .atrk{grid-template-columns:1fr}#app-academy .afig{position:static}}
+@media(max-width:640px){#app-academy .amods,#app-academy .ajobs{grid-template-columns:1fr}#app-academy .atr{display:flex;width:100%}#app-academy .atr button{flex:1;padding:0 8px}}
+#app-academy .ahg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:48px;align-items:center}
+#app-academy .ahero h1{font-size:clamp(40px,5.6vw,76px)}
+#app-academy .anext{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;backdrop-filter:blur(10px);transition:transform .2s,background .2s}
+#app-academy .anext:hover{transform:translateY(-3px);background:rgba(255,255,255,.11)}
+#app-academy .anext .k{color:#3ccf80}
+#app-academy .anext .afig{position:static}#app-academy .anext svg{border-radius:12px}
+#app-academy .anext b{font:700 30px/1 var(--f-display);text-transform:uppercase}
+#app-academy .anext .mut{color:rgba(255,255,255,.7);font-size:14px}
+@media(max-width:1000px){#app-academy .ahg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <nav class="topnav" aria-label="Ardoise">
  <a class="mark" href="#home" data-app="home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#0d4a2e"/><path d="M6 17c3-7 9-9 14-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="8" r="2.2" fill="#3ccf80"/></svg>Ardoise</a>
- <div class="tabs"><a href="#matchday" data-app="matchday">Forecasts</a><a href="#coach" data-app="coach">Tactics</a><a href="#lab" data-app="lab">Movement</a><a href="#studio" data-app="studio">Studio</a></div>
+ <div class="tabs"><a href="#matchday" data-app="matchday">Forecasts</a><a href="#coach" data-app="coach">Tactics</a><a href="#lab" data-app="lab">Movement</a><a href="#studio" data-app="studio">Studio</a><a href="#academy" data-app="academy">Academy</a></div>
  <button class="kbtn" id="pal-btn" type="button" aria-label="Search everything"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd class="mk">Ctrl K</kbd></button>
 </nav>
 <main>
@@ -528,7 +650,7 @@ canvas.a3d:active{cursor:grabbing}
   <div class="hero-in">
    <p class="kick">Football intelligence, in 3D</p>
    <h1>Read the game, plan it, show it.</h1>
-   <p class="hl">Four tools on one slate. Forecasts from 10,000 simulated seasons, a tactics room, a 3D movement lab and a studio that turns all of it into posts and videos.</p>
+   <p class="hl">Five tools on one slate. Forecasts from 10,000 simulated seasons, a tactics room with an innovation lab, a 3D movement lab, a content studio, and an academy to learn the trade.</p>
    <div class="hero-act"><a class="cta" href="#lab">Open the 3D lab</a><button class="cta ghost" type="button" id="hero-k">Search everything <kbd class="mk">Ctrl K</kbd></button></div>
    <p class="hero-cap" id="hero-cap">Live: build-up under pressure, 4-3-3 against 4-4-2</p>
   </div>
@@ -537,9 +659,10 @@ canvas.a3d:active{cursor:grabbing}
   <div class="now" id="now" aria-live="polite"><div class="nowc"><span>Loading the season…</span></div></div>
   <div class="flow" aria-label="How the tools connect">
    <a class="tool" href="#matchday"><b>Forecasts</b><span>Attack and defence ratings from goals, every remaining fixture simulated 10,000 times, a 3D skyline of the table.</span><i>Open →</i></a>
-   <a class="tool" href="#coach"><b>Tactics</b><span>Twelve systems, overloads zone by zone in a 3D terrain, counter-systems, game plans and the training week.</span><i>Open →</i></a>
+   <a class="tool" href="#coach"><b>Tactics</b><span>Nineteen systems, an innovation lab for roles and pressing, overloads in a 3D terrain, game plans and the training week.</span><i>Open →</i></a>
    <a class="tool" href="#lab"><b>Movement</b><span>Twenty-four roles across eight situations, in 2D or in a floodlit 3D stadium, down to a player's eye view.</span><i>Open →</i></a>
-   <a class="tool hi" href="#studio"><b>Studio</b><span>Eighteen templates, 3D scenes included: slides, carousels and videos with the words to post.</span><i>Open →</i></a>
+   <a class="tool" href="#studio"><b>Studio</b><span>Eighteen templates, 3D scenes included: slides, carousels and videos with the words to post.</span><i>Open →</i></a>
+   <a class="tool hi" href="#academy"><b>Academy</b><span>Eight modules, 24 lessons and a final check: football analysis and what it changes for analysts, coaches and managers.</span><i>Learn →</i></a>
   </div>
   <div class="hs">
    <div><h2>For coaches</h2><p>The opponent’s structure, your plan, the runs you want, the training week and a one-page card for the staff, in one sitting.</p></div>
@@ -676,6 +799,19 @@ canvas.a3d:active{cursor:grabbing}
  </div>
 </div></header>
 
+
+<section class="band" id="innov" style="background:var(--card)"><div class="in">
+ <h2 id="ivh">Innovation lab: change a role, measure what it costs</h2>
+ <p class="lede">Switch on up to three role or team innovations for your system. Players who move turn yellow, their old spots stay dashed, and every figure is recomputed by the same zone model as the board above. Then read the trade-off: what you gain, what you give away, who can play it and how opponents answer.</p>
+ <div class="ivg" id="ivg"></div>
+ <div class="ivw">
+  <div><div class="ivfig" id="ivf"></div><p class="mut ivleg">Yellow: moved players, arrow from their usual spot. White and blue tints: who has the numbers in each zone after the change. Attacking to the right.</p></div>
+  <div><div class="ivhd"><b>Before → after</b><div class="seg" id="ivp" role="group" aria-label="Phase"><button type="button" data-v="att">With the ball</button><button type="button" data-v="def">Without it</button></div></div>
+   <table class="ivm" id="ivm"></table><p class="ive" id="ive"></p>
+   <div class="acts"><button class="btn pri" id="iv-apply" type="button">Apply to the board</button><button class="btn" id="iv-clear" type="button">Clear</button></div><p class="mut" id="iv-msg" aria-live="polite"></p></div>
+ </div>
+ <div class="ivc" id="ivc"></div>
+</div></section>
 
 <section class="band" id="counter" style="border-top:1px solid var(--rule)"><div class="in">
  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between">
@@ -834,6 +970,7 @@ canvas.a3d:active{cursor:grabbing}
  <p>Settings and imported situations are kept in this browser only.</p>
 </div></footer>
 </section>
+<section id="app-academy" class="app" hidden></section>
 </main>
 <dialog id="palette" aria-label="Search everything"><div class="pal">
  <div class="palq"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="pal-q" type="text" role="combobox" aria-expanded="true" aria-controls="pal-l" autocomplete="off" spellcheck="false" placeholder="A club, a system, “352 v 4231”, a template…"><kbd>Esc</kbd></div>
@@ -842,7 +979,7 @@ canvas.a3d:active{cursor:grabbing}
 </div></dialog>
 <script>/* Ardoise shell: shared helpers available to every app before it starts. */
 window.ARDOISE={
- apps:['home','matchday','coach','lab','studio'],
+ apps:['home','matchday','coach','lab','studio','academy'],
  route(){const m=(location.hash||'').match(/^#([a-z]+)(?:-(.+))?$/);return m&&this.apps.includes(m[1])?{app:m[1],param:m[2]||''}:{app:'home',param:''}},
  param(app){const r=this.route();return r.app===app?r.param:''},
  /* Capacités offertes par la page hôte quand l'outil est publié chez un hébergeur d'applications (téléchargements) ; rien hors ligne. */
@@ -5298,7 +5435,8 @@ var MODEL = (function () {
   prepare();
   return { run: run, rerun: rerun, evaluate: evaluate, importResults: importResults, clearImports: clearImports, SIMS: SIMS, MAXG: MAXG, snapshot: !!SNAP };
 })();
-/* Formation shapes (in and out of possession) and the zone-balance structural model. */
+/* Formation shapes (in and out of possession) and the zone-balance structural model.
+   A goalkeeper standing in goal is left out of the zone counts; one who steps up (x ≥ 10) counts as an outfield player. */
 var F=[
 {k:"442",n:"4-4-2",p:[["GK",4,50,6,50],["LB",20,15,45,8],["CB",17,38,26,33],["CB",17,62,26,67],["RB",20,85,45,92],["LM",33,15,68,12],["CM",31,40,45,40],["CM",31,60,52,60],["RM",33,85,68,88],["ST",47,42,82,40],["ST",47,58,80,60]]},
 {k:"433",n:"4-3-3",p:[["GK",4,50,6,50],["LB",20,15,74,7],["CB",17,38,28,32],["CB",17,62,28,68],["RB",20,85,74,93],["DM",28,50,40,50],["CM",38,35,58,36],["CM",38,65,58,64],["LW",42,14,80,25],["RW",42,86,80,75],["ST",52,50,86,50]]},
@@ -5310,17 +5448,26 @@ var F=[
 {k:"3421",n:"3-4-2-1",p:[["GK",4,50,6,50],["LWB",22,10,70,8],["CB",16,30,28,25],["CB",14,50,22,50],["CB",16,70,28,75],["RWB",22,90,70,92],["CM",32,40,46,40],["CM",32,60,46,60],["AM",42,32,74,34],["AM",42,68,74,66],["ST",52,50,86,50]]},
 {k:"532",n:"5-3-2",p:[["GK",4,50,6,50],["LWB",18,10,58,8],["CB",13,30,24,28],["CB",11,50,20,50],["CB",13,70,24,72],["RWB",18,90,58,92],["CM",27,30,50,32],["DM",25,50,40,50],["CM",27,70,50,68],["ST",42,42,80,42],["ST",42,58,80,58]]},
 {k:"541",n:"5-4-1",p:[["GK",4,50,6,50],["LWB",18,10,55,8],["CB",13,30,22,28],["CB",11,50,18,50],["CB",13,70,22,72],["RWB",18,90,55,92],["LM",26,14,70,18],["CM",25,38,44,40],["CM",25,62,44,60],["RM",26,86,70,82],["ST",42,50,82,50]]},
+{k:"4321",n:"4-3-2-1",p:[["GK",4,50,6,50],["LB",20,15,60,8],["CB",17,38,26,33],["CB",17,62,26,67],["RB",20,85,60,92],["CM",30,30,50,30],["DM",27,50,40,50],["CM",30,70,50,70],["AM",42,38,74,36],["AM",42,62,74,64],["ST",52,50,86,50]]},
+{k:"4411",n:"4-4-1-1",p:[["GK",4,50,6,50],["LB",20,15,50,8],["CB",17,38,26,34],["CB",17,62,26,66],["RB",20,85,50,92],["LM",33,15,72,12],["CM",31,40,46,40],["CM",31,60,50,60],["RM",33,85,72,88],["AM",44,50,72,48],["ST",50,50,86,52]]},
+{k:"4222",n:"4-2-2-2",p:[["GK",4,50,6,50],["LB",20,15,62,8],["CB",17,38,26,33],["CB",17,62,26,67],["RB",20,85,62,92],["DM",29,40,42,40],["DM",29,60,42,60],["AM",40,30,70,34],["AM",40,70,70,66],["ST",50,42,84,42],["ST",50,58,84,58]]},
+{k:"3412",n:"3-4-1-2",p:[["GK",4,50,6,50],["LWB",22,10,70,8],["CB",16,30,28,25],["CB",14,50,22,50],["CB",16,70,28,75],["RWB",22,90,70,92],["CM",31,40,46,40],["CM",31,60,46,60],["AM",42,50,70,50],["ST",50,42,84,40],["ST",50,58,84,60]]},
+{k:"3142",n:"3-1-4-2",p:[["GK",4,50,6,50],["CB",16,30,28,24],["CB",14,50,22,50],["CB",16,70,28,76],["DM",24,50,38,50],["LWB",26,10,72,8],["CM",32,38,58,36],["CM",32,62,58,64],["RWB",26,90,72,92],["ST",48,42,84,42],["ST",48,58,84,58]]},
+{k:"424",n:"4-2-4 (1958)",p:[["GK",4,50,6,50],["LB",18,14,40,10],["CB",15,40,22,40],["CB",15,60,22,60],["RB",18,86,40,90],["CM",32,40,50,40],["CM",32,60,54,60],["LW",32,18,80,10],["RW",44,85,80,90],["ST",50,42,86,42],["ST",50,58,86,58]]},
+{k:"235",n:"2-3-5 pyramid",p:[["GK",4,50,6,50],["LB",14,35,26,36],["RB",14,65,26,64],["LH",26,22,44,22],["CH",26,50,46,50],["RH",26,78,44,78],["OL",46,10,80,8],["IL",46,36,80,36],["CF",50,50,86,50],["IR",46,64,80,64],["OR",46,90,80,92]]},
 {k:"wm",n:"WM 3-2-2-3",p:[["GK",4,50,6,50],["LB",15,22,25,25],["CH",13,50,22,50],["RB",15,78,25,75],["LH",28,32,42,32],["RH",28,68,42,68],["IL",42,38,62,36],["IR",42,62,62,64],["OL",50,10,80,8],["OR",50,90,80,92],["CF",58,50,86,50]]},
 {k:"mm",n:"MM 3-2-3-2",p:[["GK",4,50,6,50],["LB",15,22,25,25],["CH",13,50,22,50],["RB",15,78,25,75],["LH",28,35,42,35],["RH",28,65,42,65],["OL",45,12,76,10],["CF",44,50,58,50],["OR",45,88,76,90],["IL",55,40,84,40],["IR",55,60,84,60]]}
 ];
+/* Historical systems: shown on the board and in history, left out of the modern matrix and counter-finder. */
+var OLD_SYS=['wm','mm','235','424'];
 var E=(function(){
  var ZX=[0,33.34,66.67,100],ZY=[0,20,37,63,80,100],SIG=10;
- function pts(f,ph,mir){return f.p.map(function(r){var x=ph==="att"?r[3]:r[1],y=ph==="att"?r[4]:r[2];if(mir){x=100-x;y=100-y}return{role:r[0],x:x,y:y}})}
+ function pts(f,ph,mir){return f.p.map(function(r){var x=ph==="att"?r[3]:r[1],y=ph==="att"?r[4]:r[2],deep=r[0]==="GK"&&x<10;if(mir){x=100-x;y=100-y}return{role:r[0],x:x,y:y,deep:deep}})}
  function zoneOf(p){var i=p.x<ZX[1]?0:p.x<ZX[2]?1:2,j=p.y<ZY[1]?0:p.y<ZY[2]?1:p.y<ZY[3]?2:p.y<ZY[4]?3:4;return i*5+j}
  function analyse(A,B,ph){
   var us=pts(A,ph==="att"?"att":"def",false),th=pts(B,ph==="att"?"def":"att",true),z=[],i,j;
   for(i=0;i<3;i++)for(j=0;j<5;j++)z.push({i:i,j:j,cx:(ZX[i]+ZX[i+1])/2,cy:(ZY[j]+ZY[j+1])/2,u:0,t:0,su:0,st:0});
-  function add(list,key,soft){list.forEach(function(p){if(p.role==="GK")return;z[zoneOf(p)][key]++;z.forEach(function(q){var dx=(p.x-q.cx)*1.05,dy=(p.y-q.cy)*.68;q[soft]+=Math.exp(-(dx*dx+dy*dy)/(2*SIG*SIG))})})}
+  function add(list,key,soft){list.forEach(function(p){if(p.deep)return;z[zoneOf(p)][key]++;z.forEach(function(q){var dx=(p.x-q.cx)*1.05,dy=(p.y-q.cy)*.68;q[soft]+=Math.exp(-(dx*dx+dy*dy)/(2*SIG*SIG))})})}
   add(us,"u","su");add(th,"t","st");
   return{us:us,th:th,z:z,ph:ph};
  }
@@ -5343,6 +5490,13 @@ var COUNTER={
 '3421':['Their two 10s live in the half-spaces: screen them with a deep pair and keep full-backs narrow.','Stretch their back five by holding width on both flanks at once.','Press their outside centre-backs as the trigger, curving your wingers’ runs to cut off the wing-back.'],
 '532':['Circulate fast and switch play: three midfielders cannot cover the whole width.','Attack the gap between wing-back and outside centre-back for cut-backs.','Keep a solid rest defence of three plus two against their two strikers.'],
 '541':['Be patient: move the ball until a gap opens between their midfield four and back five.','Overload one flank with three players, then switch.','Shoot from distance and prepare set pieces; a low block concedes territory and corners.'],
+'4321':['The christmas tree is narrow: attack the flanks, where only a full-back defends.','Its two 10s sit between your lines: screen them with a double pivot and keep your full-backs narrow when the ball is central.','Mark the single pivot and their 10s receive with their backs to goal.'],
+'4411':['The second striker drops onto your pivot: give him a minder or play two holding midfielders.','Their two banks of four are flat: rotate a player into the half-space between them.','Draw their wide midfielders inside, then attack the full-backs 2 v 1.'],
+'4222':['Four central players leave the flanks to the full-backs alone: overload wide.','Pin their double pivot with your 10s while your wingers attack behind their full-backs.','Switch play quickly: the box slides slowly from side to side.'],
+'3412':['Their 10 is the link: man-mark him and their build-up is pushed wide.','Two central midfielders must cover the whole width: play three in the middle.','Attack the space behind the wing-backs straight after a regain.'],
+'3142':['The lone pivot is screened by two shuttlers: put a player either side of him.','Wing-backs defend the flank alone: make it 2 v 1 with winger and full-back.','Three forwards against their back three remove the spare man in their build-up.'],
+'424':['Only two midfielders: a third central player wins the middle.','Their wingers push high: attack the space behind them.','Press the two central midfielders; four forwards rarely help defend.'],
+'235':['Two backs only: counter fast into the space behind the half-backs.','The centre-half carries both midfield and defence: overload him.','Keep the ball deep to draw the five forwards out of shape.'],
 'wm':['A centre-forward who drops deep drags their man-marking centre-half out of the line.','Inside forwards who drop between their half-backs stretch the W’s middle.','Their full-backs face wingers one on one: double up on one flank.'],
 'mm':['Mark the withdrawn centre-forward with a midfielder, not your centre-half.','Keep the back line compact so their advanced inside forwards cannot run in behind.','Attack the flanks behind their high wingers.']};
 var CS=[
@@ -5518,6 +5672,621 @@ var ENG=(function(){
  }
  return{frames:frames,teamPos:teamPos};
 })();
+/* Role and tactical innovations: each one moves players of a system, and the structural model measures what changes.
+   Coordinates as in F: x 0 (own goal) to 100 (opponent's goal), y 0 (left touchline) to 100; [role, defX, defY, attX, attY]. */
+var INNOV = (function () {
+  var COL = { att: [3, 4], def: [1, 2] };
+  var clamp = function (v) { return Math.max(3, Math.min(97, v)); };
+  function idx(P, roles, side, ph) {
+    var c = COL[ph || 'att'][1], out = [];
+    P.forEach(function (r, i) {
+      if (roles.indexOf(r[0]) < 0) return;
+      if (side === 'L' && r[c] > 50) return;
+      if (side === 'R' && r[c] < 50) return;
+      out.push(i);
+    });
+    return out.sort(function (a, b) { return P[a][c] - P[b][c]; });
+  }
+  var one = function (P, roles, side, ph) { var l = idx(P, roles, side, ph); return l.length ? l[0] : -1; };
+  function put(P, i, ph, x, y) { var c = COL[ph]; P[i][c[0]] = clamp(x); P[i][c[1]] = clamp(y); }
+  var cbs = function (P) { return idx(P, ['CB']); };
+  var back4 = function (P) { return cbs(P).length === 2 && one(P, ['LB']) >= 0 && one(P, ['RB']) >= 0; };
+  var back3 = function (P) { return cbs(P).length === 3 && one(P, ['LWB']) >= 0 && one(P, ['RWB']) >= 0; };
+  var outfield = function (P) { return P.map(function (r, i) { return i; }).filter(function (i) { return P[i][0] !== 'GK'; }); };
+
+  var CAT = { role: 'Roles', buildup: 'Build-up', attack: 'Attack and rest defence', press: 'Out of possession' };
+
+  var L = [
+    { k: 'ifb', cat: 'role', ph: 'att', n: 'Inverted full-back', tag: 'The left-back steps inside, next to the pivot.',
+      apply: function (P) { if (!back4(P)) return 'needs a back four'; put(P, one(P, ['LB']), 'att', 46, 38); },
+      gain: 'A fourth player in central midfield, and a screen against counters through the middle.',
+      cost: 'The left flank loses its width: the winger must hold the touchline alone, and a quick switch can find space behind the full-back’s starting position.',
+      profile: 'A full-back who receives on the half-turn under pressure and passes forward; often a converted midfielder.',
+      cue: 'Step inside when the centre-back has the ball and the winger is wide; step back out the moment the ball is lost on that side.',
+      train: 'Positional game where the full-back starts wide and earns a point for every pass received in the zone beside the pivot.',
+      answer: 'Press his starting zone, send a winger in behind him, or put a forward on the pivot pair.',
+      seen: 'Pep Guardiola’s Bayern from 2013 (Philipp Lahm, David Alaba), then Manchester City.' },
+
+    { k: 'hybrid', cat: 'role', ph: 'att', n: 'Centre-back into midfield', tag: 'A centre-back steps up beside the pivot; the full-backs form a back three.',
+      apply: function (P) {
+        if (!back4(P)) return 'needs a back four';
+        var c = cbs(P); put(P, c[1], 'att', 44, 58); put(P, c[0], 'att', 24, 50);
+        put(P, one(P, ['LB']), 'att', 26, 22); put(P, one(P, ['RB']), 'att', 26, 78);
+        if (one(P, ['DM']) >= 0) idx(P, ['CM']).forEach(function (i) { put(P, i, 'att', 62, P[i][4] < 50 ? 34 : 66); });
+      },
+      gain: 'A box of four in midfield (a 3-2-2-3 or 3-2-4-1 shape) and a back three already in place against counters.',
+      cost: 'The stepping centre-back leaves the last line; full-backs must defend as wide centre-backs across a large width.',
+      profile: 'A centre-back with a midfielder’s passing range and recovery pace; full-backs at ease in a back three.',
+      cue: 'Step up when the ball is on the far side or with the goalkeeper; drop back on every loss.',
+      train: '7 v 7 + 3 build-up game: the centre-back scores a bonus point each time he receives between the lines and plays forward.',
+      answer: 'A front three pressing the back three man for man, and a 10 assigned to the stepping defender.',
+      seen: 'Manchester City’s 2022–23 treble season, with John Stones.' },
+
+    { k: 'f9', cat: 'role', ph: 'att', n: 'False 9', tag: 'The centre-forward drops into midfield.',
+      apply: function (P) { var s = idx(P, ['ST', 'CF']); if (s.length !== 1) return 'needs a single centre-forward'; put(P, s[0], 'att', 66, P[s[0]][4]); },
+      gain: 'A spare man in midfield, and their centre-backs must choose between following the 9 and holding the line.',
+      cost: 'Nobody in the box: wingers or midfielders must attack the space the 9 leaves, or possession goes nowhere.',
+      profile: 'A creator first: close control, passing in tight spaces, goals from late arrivals.',
+      cue: 'Wingers run in behind the moment a centre-back follows the 9 out of the line.',
+      train: 'Third-man combinations: 9 drops, lays off to a midfielder, who finds the winger running into the space.',
+      answer: 'Centre-backs hold their line and a holding midfielder picks up the 9; defend the box and wait.',
+      seen: 'Nándor Hidegkuti for Hungary at Wembley in 1953; Lionel Messi for Pep Guardiola’s Barcelona from 2009.' },
+
+    { k: 'inside', cat: 'role', ph: 'att', n: 'Inside forwards', tag: 'Wingers move into the half-spaces; full-backs overlap outside.',
+      apply: function (P) {
+        var lw = one(P, ['LW', 'LM'], 'L'), rw = one(P, ['RW', 'RM'], 'R');
+        if (lw < 0 || rw < 0) return 'needs two wide forwards or wide midfielders';
+        put(P, lw, 'att', P[lw][3] + 2, 32); put(P, rw, 'att', P[rw][3] + 2, 68);
+        var lf = one(P, ['LB', 'LWB'], 'L'), rf = one(P, ['RB', 'RWB'], 'R');
+        if (lf >= 0) put(P, lf, 'att', 76, 6); if (rf >= 0) put(P, rf, 'att', 76, 94);
+      },
+      gain: 'Wide forwards attack the half-spaces and shoot on their stronger foot; full-backs provide the width.',
+      cost: 'Width now depends on the full-backs: when they arrive late, the attack narrows; space opens behind them on the counter.',
+      profile: 'Wingers playing on the opposite foot who finish; full-backs with the engine to overlap all match.',
+      cue: 'The full-back goes outside only once the winger has drawn the opposing full-back inside.',
+      train: '2 v 2 + overlapping full-back on the flank, finishing on goal; a goal after an inside dribble counts double.',
+      answer: 'Defend narrow and let them cross: a block that guards the half-spaces concedes few clear chances.',
+      seen: 'Bayern Munich with Arjen Robben and Franck Ribéry in the 2010s.' },
+
+    { k: 'mezzala', cat: 'role', ph: 'att', n: 'Mezzala', tag: 'A central midfielder drifts towards the left touchline.',
+      apply: function (P) { var m = one(P, ['CM', 'AM'], 'L'); if (m < 0) return 'needs a left-sided central midfielder'; put(P, m, 'att', 66, 20); },
+      gain: 'A 3 v 2 on the flank with full-back and winger, and runs into the channel the opposing full-back cannot cover alone.',
+      cost: 'The centre loses a player; if the ball is lost wide, the pivot is exposed.',
+      profile: 'A running midfielder who dribbles, crosses and arrives in the box.',
+      cue: 'Go wide only when the winger has moved inside, so the two never share a lane.',
+      train: 'Flank-overload game 3 v 2 into a cross or cut-back, then defend the counter 2 v 3.',
+      answer: 'Double up with full-back and wide midfielder and keep the ball on the flank.',
+      seen: 'The Italian “half-winger”, a long-standing role in three-man midfields.' },
+
+    { k: 'raum', cat: 'role', ph: 'att', n: 'Space interpreter', tag: 'The right-sided attacker leaves the touchline for the box.',
+      apply: function (P) { var w = one(P, ['RW', 'RM', 'AM'], 'R'); if (w < 0) return 'needs a right-sided attacker'; put(P, w, 'att', 85, 62); },
+      gain: 'An extra body between the centre-backs and at the far post, where markers rarely look.',
+      cost: 'The right flank needs another source of width; the player contributes little to build-up.',
+      profile: 'An attacker with timing and anticipation more than pace or dribbling.',
+      cue: 'Arrive late, from the blind side of the far centre-back.',
+      train: 'Crossing and cut-back finishing with a coach calling the far-post runner.',
+      answer: 'Zonal marking of the six-yard box and a midfielder who tracks the runner.',
+      seen: 'Thomas Müller, who described himself as a “Raumdeuter”, an interpreter of space.' },
+
+    { k: 'salida', cat: 'buildup', ph: 'att', n: 'Pivot drops between centre-backs', tag: 'The pivot drops, the centre-backs split, the full-backs push high.',
+      apply: function (P) {
+        if (!back4(P)) return 'needs a back four';
+        var d = one(P, ['DM']); if (d < 0) return 'needs a holding midfielder';
+        var c = cbs(P); put(P, d, 'att', 22, 50); put(P, c[0], 'att', 26, 22); put(P, c[1], 'att', 26, 78);
+        var lb = one(P, ['LB']), rb = one(P, ['RB']); put(P, lb, 'att', Math.max(64, P[lb][3]), 6); put(P, rb, 'att', Math.max(64, P[rb][3]), 94);
+      },
+      gain: 'A back three in build-up against a two-man press: three against two beats the first line, and the full-backs pin the opponent’s wingers.',
+      cost: 'The middle third loses its pivot: an intercepted pass leaves space in front of the defence.',
+      profile: 'A deep playmaker (regista) who reads the press and plays forward with both feet.',
+      cue: 'Drop only against two forwards; against one, stay in midfield and let the centre-backs split.',
+      train: 'Build-up 4 + GK v 2 + 3: score by passing into a target midfielder beyond the first line.',
+      answer: 'Press with three forwards to match the back three, or let them have it and mark the midfield.',
+      seen: 'Ricardo La Volpe’s Mexico, hence “salida lavolpiana”; Sergio Busquets at Barcelona.' },
+
+    { k: 'gk', cat: 'buildup', ph: 'att', n: 'Goalkeeper as extra player', tag: 'The goalkeeper steps out of goal and joins the build-up.',
+      apply: function (P) { put(P, one(P, ['GK']), 'att', 13, 50); },
+      gain: 'The goalkeeper becomes the free man: one more player than their press can mark.',
+      cost: 'A lost ball near the box becomes a shot on an empty goal.',
+      profile: 'A goalkeeper who passes with both feet, reads pressure and sweeps behind a high line.',
+      cue: 'Join in only when their forwards have committed to the centre-backs.',
+      train: 'Rondo 6 v 3 with the goalkeeper as a fixed player; pressers win a point by forcing a long ball.',
+      answer: 'Screen the passing lane from goalkeeper to pivot, or sit in a mid-block and refuse to press.',
+      seen: 'Manuel Neuer at the 2014 World Cup; Ederson at Manchester City.' },
+
+    { k: 'bait', cat: 'buildup', ph: 'att', n: 'Baiting the press', tag: 'Build very deep to draw their press forward.',
+      apply: function (P) {
+        if (!back4(P)) return 'needs a back four';
+        var c = cbs(P), d = one(P, ['DM', 'CM']);
+        put(P, one(P, ['GK']), 'att', 11, 50); put(P, c[0], 'att', 14, 30); put(P, c[1], 'att', 14, 70);
+        if (d >= 0) put(P, d, 'att', 24, 50);
+        put(P, one(P, ['LB']), 'att', 30, 8); put(P, one(P, ['RB']), 'att', 30, 92);
+      },
+      gain: 'Their press is drawn forward; once the first line is beaten, their midfield and defence must cover a huge space.',
+      cost: 'Mistakes happen next to your own goal; every player at the back needs technical security.',
+      profile: 'Composed centre-backs and a pivot who turns under pressure.',
+      cue: 'Keep the ball until two pressers commit, then play through or over them.',
+      train: 'Goal-kick game 6 + GK v 5: score through gates on the halfway line within 15 seconds of the first press.',
+      answer: 'Do not press: sit in a mid-block and there is nothing to bait.',
+      seen: 'Roberto De Zerbi’s Brighton in 2022–23.' },
+
+    { k: 'b32', cat: 'buildup', ph: 'att', n: '3 + 2 build-up base', tag: 'The right-back tucks into a back three; two midfielders screen.',
+      apply: function (P) {
+        if (!back4(P)) return 'needs a back four';
+        put(P, one(P, ['RB']), 'att', 26, 78); put(P, one(P, ['LB']), 'att', 70, 6);
+        var m = idx(P, ['DM', 'CM']).slice(0, 2);
+        if (m.length < 2) return 'needs two central midfielders';
+        put(P, m[0], 'att', 40, 42); put(P, m[1], 'att', 40, 58);
+      },
+      gain: 'A stable base of three plus two: two passing lines through the first press and cover against counters.',
+      cost: 'One full-back stays home, so one flank loses an attacker; fewer runners ahead of the ball.',
+      profile: 'A defensive full-back who can play as a wide centre-back.',
+      cue: 'The tucked full-back holds the line beside the centre-backs; the other provides the width.',
+      train: '11 v 11 phase play: back three plus double pivot against a front three; switch flanks within five passes.',
+      answer: 'Press 3 v 3 at the back and leave the double pivot to your midfield.',
+      seen: 'Arsenal’s lopsided build-up in 2022–23, with Ben White tucking in.' },
+
+    { k: 'rest', cat: 'attack', ph: 'att', n: 'Rest defence 2 + 3', tag: 'Two centre-backs and a screen of three stay behind the ball.',
+      apply: function (P) {
+        if (!back4(P)) return 'needs a back four';
+        var c = cbs(P); put(P, c[0], 'att', 32, 36); put(P, c[1], 'att', 32, 64);
+        put(P, one(P, ['LB']), 'att', 46, 30); put(P, one(P, ['RB']), 'att', 46, 70);
+        var d = one(P, ['DM']); if (d >= 0) put(P, d, 'att', 46, 50);
+      },
+      gain: 'Counters are stopped at the source and the team can counter-press the moment it loses the ball.',
+      cost: 'Fewer bodies in the final third: the attack relies on five players and fast circulation.',
+      profile: 'Full-backs and pivot who read danger early and win duels going forward.',
+      cue: 'Before every forward pass, count: two plus three behind the ball?',
+      train: 'Rest-defence game 7 v 4 + 4: on a loss, win the ball back within five seconds or the opponent scores a point.',
+      answer: 'Leave two forwards high to pin the rest defence and go long early.',
+      seen: 'A pillar of Pep Guardiola’s teams; Jürgen Klopp’s counter-pressing (gegenpressing) rests on the same idea.' },
+
+    { k: 'oi', cat: 'attack', ph: 'att', n: 'Overload to isolate', tag: 'Crowd the left flank; leave one winger alone on the right.',
+      apply: function (P) {
+        var w = one(P, ['RW', 'RM', 'RWB'], 'R'); if (w < 0) return 'needs a right-sided wide player';
+        outfield(P).forEach(function (i) { if (i !== w) put(P, i, 'att', P[i][3], P[i][4] - 12); });
+        put(P, w, 'att', 82, 95);
+      },
+      gain: 'Four or five players on one flank pull the block across; the far-side winger gets a 1 v 1 with space.',
+      cost: 'The structure is lopsided: a loss on the crowded side can be countered through the empty half.',
+      profile: 'An isolated winger who beats a man; passers who switch play in one ball.',
+      cue: 'Switch only after their block has slid across: one touch, then go.',
+      train: '8 v 8 on a wide pitch: a goal scored within three passes of a switch counts double.',
+      answer: 'A block that refuses to slide and keeps its far full-back tight to the winger.',
+      seen: 'A principle of Johan Cruyff’s Barcelona carried on by Pep Guardiola.' },
+
+    { k: 'cutback', cat: 'attack', ph: 'att', n: 'Half-space runs for cut-backs', tag: 'Two midfielders run between full-back and centre-back.',
+      apply: function (P) {
+        var m = idx(P, ['CM', 'AM']); if (m.length < 2) return 'needs two central or attacking midfielders';
+        var l = m.filter(function (i) { return P[i][4] < 50; })[0], r = m.filter(function (i) { return P[i][4] >= 50; })[0];
+        if (l == null || r == null) return 'needs a midfielder on each side';
+        put(P, l, 'att', 84, 30); put(P, r, 'att', 84, 70);
+      },
+      gain: 'Runners attack the channel between full-back and centre-back, the route to cut-backs towards the penalty spot.',
+      cost: 'Midfield empties behind the runners: the rest defence must hold on its own.',
+      profile: 'Box-to-box midfielders with timing and stamina.',
+      cue: 'Run when the winger receives facing the full-back, not before.',
+      train: 'Cut-back patterns: overlap or underlap into the half-space, pass back to the penalty spot, rotate runners.',
+      answer: 'Defensive midfielders track the runners into the box; full-backs stay close to the centre-backs.',
+      seen: 'A signature move of Manchester City and Liverpool in the late 2010s.' },
+
+    { k: 'five', cat: 'attack', ph: 'att', n: 'Five on the last line', tag: 'Wing-backs become wingers; two midfielders move up into the half-spaces.',
+      apply: function (P) {
+        if (!back3(P)) return 'needs a back three with wing-backs';
+        put(P, one(P, ['LWB']), 'att', 82, 5); put(P, one(P, ['RWB']), 'att', 82, 95);
+        var m = idx(P, ['CM', 'AM']); if (m.length < 2) return 'needs two central midfielders';
+        var l = m.filter(function (i) { return P[i][4] < 50; })[0], r = m.filter(function (i) { return P[i][4] >= 50; })[0];
+        if (l != null) put(P, l, 'att', 74, 34); if (r != null) put(P, r, 'att', 74, 66);
+      },
+      gain: 'Five players occupy all five lanes of the final line: a back four cannot mark them all.',
+      cost: 'Only three or four players remain behind the ball; the wing-backs have a long way back.',
+      profile: 'Wing-backs with winger skills and stamina; centre-backs comfortable defending wide spaces.',
+      cue: 'Every lane occupied, no two players in the same lane.',
+      train: '5 v 4 + GK attacking game across five marked lanes; a goal from a switch of lane counts double.',
+      answer: 'Defend with a back five, or press the back three before the ball reaches the front line.',
+      seen: 'Antonio Conte’s Chelsea (2016–17) and Inter (2020–21).' },
+
+    { k: 'manpress', cat: 'press', ph: 'def', n: 'High man-oriented press', tag: 'The whole team jumps forward to mark a man each.',
+      apply: function (P) { var up = { CB: 12, CH: 12, LB: 14, RB: 14, LWB: 14, RWB: 14, DM: 16, CM: 18 }; outfield(P).forEach(function (i) { var r = P[i][0]; put(P, i, 'def', P[i][1] + (up[r] || 23), P[i][2]); }); },
+      gain: 'Every passing option is marked: their build-up turns into long balls, and regains happen near their goal.',
+      cost: 'Duels all over the pitch: one lost duel and a runner is in behind with no cover.',
+      profile: 'Athletic defenders who win duels in space; relentless forwards.',
+      cue: 'Know your man before the goal kick; the trigger is the first pass.',
+      train: 'Man-to-man 8 v 8 in a wide area: a regain within ten seconds of the trigger scores a point.',
+      answer: 'Long balls over the press and runners who drag markers out of position.',
+      seen: 'Marcelo Bielsa’s teams; Gian Piero Gasperini’s Atalanta, Europa League winners in 2024.' },
+
+    { k: 'midblock', cat: 'press', ph: 'def', n: 'Compact mid-block', tag: 'Two narrow lines between 25 and 50 metres from goal.',
+      apply: function (P) {
+        outfield(P).forEach(function (i) { var r = P[i], x = r[0] === 'CB' ? 26 : ['LB', 'RB', 'LWB', 'RWB'].indexOf(r[0]) >= 0 ? 27 : ['ST', 'CF', 'AM'].indexOf(r[0]) >= 0 ? 48 : 38; put(P, i, 'def', x, 50 + (r[2] - 50) * 0.72); });
+      },
+      gain: 'Central lanes are closed; the opponent is pushed wide, where the touchline helps.',
+      cost: 'Territory is conceded and so are crosses and set pieces; the team must defend for long spells.',
+      profile: 'Disciplined midfielders who shuffle all match; a dominant aerial back line.',
+      cue: 'The ball moves, the block moves: everyone slides together, distances unchanged.',
+      train: '11 v 11 shadow play: the block slides to coach’s signals, then live 8 v 6 with crosses.',
+      answer: 'Quick switches and runs from deep, or patience until a gap opens between the lines.',
+      seen: 'Diego Simeone’s Atlético Madrid, LaLiga champions in 2014 and 2021.' },
+
+    { k: 'lowblock', cat: 'press', ph: 'def', n: 'Low block', tag: 'The block retreats to the edge of its own box.',
+      apply: function (P) { outfield(P).forEach(function (i) { put(P, i, 'def', Math.max(8, P[i][1] - 9), 50 + (P[i][2] - 50) * 0.8); }); },
+      gain: 'Space behind the defence disappears and the box is crowded.',
+      cost: 'Constant pressure, few counters, and set pieces conceded; one error is often decisive.',
+      profile: 'Concentration over ninety minutes; forwards who hold the ball up alone.',
+      cue: 'Protect the box first, then the edge of the box; clear wide, never through the middle.',
+      train: 'Defending crosses 8 v 6; the far-side winger tracks into the box on every cross.',
+      answer: 'Set pieces, shots from distance, and players who receive between the lines and turn.',
+      seen: 'Otto Rehhagel’s Greece, champions of Europe in 2004.' },
+
+    { k: 'trap', cat: 'press', ph: 'def', n: 'Touchline trap', tag: 'The block shifts towards the ball side and squeezes the flank.',
+      apply: function (P) { outfield(P).forEach(function (i) { put(P, i, 'def', P[i][1] + 4, P[i][2] - 12); }); },
+      gain: 'The touchline acts as an extra defender: the opponent’s full-back has no forward pass.',
+      cost: 'The far side is empty: a quick switch beats the whole block.',
+      profile: 'A far-side winger and full-back who read the switch.',
+      cue: 'Trigger on the pass to the full-back; the nearest midfielder blocks the inside pass.',
+      train: 'Pressing-trigger game 6 v 6 + GKs: a regain within five seconds of the trap counts double.',
+      answer: 'Switch play early, or bounce passes off a midfielder dropping inside.',
+      seen: 'Arrigo Sacchi’s Milan in the late 1980s moved up and across as one unit.' }
+  ];
+  var BY = {}; L.forEach(function (m) { BY[m.k] = m; });
+
+  function build(A, keys) {
+    var P = A.p.map(function (r) { return r.slice(); }), notes = [], touched = {};
+    (keys || []).forEach(function (k) {
+      var m = BY[k]; if (!m) return;
+      var before = P.map(function (r) { return r.slice(); }), why = m.apply(P);
+      if (why) { P = before; notes.push({ k: k, ok: false, why: why }); return; }
+      var clash = [];
+      P.forEach(function (r, i) { if (r.join() !== before[i].join()) { if (touched[i] && touched[i] !== k) clash.push(touched[i]); touched[i] = k; } });
+      notes.push({ k: k, ok: true, clash: clash.filter(function (c, n, a) { return a.indexOf(c) === n; }) });
+    });
+    return { A: { k: A.k, n: A.n, p: P }, notes: notes };
+  }
+  function applicable(A, k) { var P = A.p.map(function (r) { return r.slice(); }); var why = BY[k].apply(P); return why || ''; }
+
+  // Figures the structural model gives for one phase; used to show before / after.
+  function metrics(A, B, ph) {
+    var a = E.analyse(A, B, ph), us = a.us.filter(function (p) { return !p.deep; }), out = [];
+    var third = function (i, f) { return a.z.filter(function (z) { return z.i === i && (!f || f(z)); }).reduce(function (s, z) { return [s[0] + z.u, s[1] + z.t]; }, [0, 0]); };
+    if (ph === 'att') {
+      out.push({ k: 'build', l: 'Build-up third', v: third(0), fmt: 'vs' });
+      out.push({ k: 'mid', l: 'Central midfield', v: third(1, function (z) { return z.j >= 1 && z.j <= 3; }), fmt: 'vs' });
+      out.push({ k: 'final', l: 'Final third', v: third(2), fmt: 'vs' });
+      out.push({ k: 'lanes', l: 'Lanes held in the final third', v: [new Set(us.filter(function (p) { return p.x >= 66.67; }).map(function (p) { return p.y < 20 ? 0 : p.y < 37 ? 1 : p.y < 63 ? 2 : p.y < 80 ? 3 : 4; })).size, 5], fmt: 'of' });
+      out.push({ k: 'box', l: 'Players in the box', v: [us.filter(function (p) { return p.x >= 83 && p.y > 21 && p.y < 79; }).length], fmt: 'n' });
+      out.push({ k: 'rest', l: 'Behind the ball (own half)', v: [us.filter(function (p) { return p.x < 50; }).length], fmt: 'n' });
+    } else {
+      out.push({ k: 'press', l: 'Their build-up third', v: third(2), fmt: 'vs' });
+      out.push({ k: 'mid', l: 'Central midfield', v: third(1, function (z) { return z.j >= 1 && z.j <= 3; }), fmt: 'vs' });
+      out.push({ k: 'box', l: 'Your defensive third', v: third(0), fmt: 'vs' });
+      var xs = us.map(function (p) { return p.x; }), ys = us.map(function (p) { return p.y; });
+      out.push({ k: 'height', l: 'Block height (m from own goal)', v: [Math.round(xs.reduce(function (s, x) { return s + x; }, 0) / xs.length * 1.05)], fmt: 'n' });
+      out.push({ k: 'width', l: 'Block width (m)', v: [Math.round((Math.max.apply(null, ys) - Math.min.apply(null, ys)) * 0.68)], fmt: 'n' });
+    }
+    out.push({ k: 'score', l: 'Zone balance score', v: [Math.round(E.phaseScore(a) * 100) / 100], fmt: 'n' });
+    return out;
+  }
+
+  // Small horizontal pitch: zone shading of the result, ghosts and arrows for players who moved.
+  var uid = 0;
+  function svg(A, B, ph, o) {
+    o = o || {}; var id = 'iv' + (++uid), a = E.analyse(A, B, ph), g = o.ghost ? E.analyse(o.ghost, B, ph) : null;
+    var X = function (x) { return (x * 1.05).toFixed(1); }, Y = function (y) { return (y * 0.68).toFixed(1); }, s = '';
+    s += '<svg viewBox="-2 -2 109 72" class="mini3" role="img" aria-label="' + (o.label || 'Pitch') + '"><defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd84d"/></marker></defs>';
+    s += '<rect x="-2" y="-2" width="109" height="72" rx="3" fill="#1b6e41"/>';
+    a.z.forEach(function (z) { var d = z.su - z.st, al = Math.min(0.42, Math.abs(d) * 0.3); if (al < 0.04) return; s += '<rect x="' + X(E.ZX[z.i]) + '" y="' + Y(E.ZY[z.j]) + '" width="' + ((E.ZX[z.i + 1] - E.ZX[z.i]) * 1.05).toFixed(1) + '" height="' + ((E.ZY[z.j + 1] - E.ZY[z.j]) * 0.68).toFixed(1) + '" fill="' + (d > 0 ? 'rgba(255,255,255,' + al + ')' : 'rgba(70,110,240,' + (al * 1.4).toFixed(2) + ')') + '"/>'; });
+    s += '<g fill="none" stroke="rgba(255,255,255,.75)" stroke-width=".5"><rect x="0" y="0" width="105" height="68"/><line x1="52.5" y1="0" x2="52.5" y2="68"/><circle cx="52.5" cy="34" r="9.15"/><rect x="0" y="13.84" width="16.5" height="40.32"/><rect x="88.5" y="13.84" width="16.5" height="40.32"/></g>';
+    a.th.forEach(function (p) { s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="2.2" fill="#2a52c9" stroke="#fff" stroke-width=".4"/>'; });
+    if (g) a.us.forEach(function (p, i) { var q = g.us[i]; if (Math.hypot(p.x - q.x, p.y - q.y) < 2) return; s += '<circle cx="' + X(q.x) + '" cy="' + Y(q.y) + '" r="2.2" fill="none" stroke="#ffd84d" stroke-width=".5" stroke-dasharray="1 .8"/><line x1="' + X(q.x) + '" y1="' + Y(q.y) + '" x2="' + X(p.x) + '" y2="' + Y(p.y) + '" stroke="#ffd84d" stroke-width=".7" marker-end="url(#' + id + ')"/>'; });
+    a.us.forEach(function (p, i) { var mv = g && Math.hypot(p.x - g.us[i].x, p.y - g.us[i].y) >= 2; s += '<circle cx="' + X(p.x) + '" cy="' + Y(p.y) + '" r="2.4" fill="' + (mv ? '#ffd84d' : '#fff') + '" stroke="#0d4a2e" stroke-width=".4"/>'; if (o.labels !== false) s += '<text x="' + X(p.x) + '" y="' + (Y(p.y) - 3.2) + '" text-anchor="middle" font-size="2.6" font-weight="700" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width=".5" paint-order="stroke" font-family="IBM Plex Mono,monospace">' + p.role + '</text>'; });
+    return s + '</svg>';
+  }
+  return { list: L, by: BY, cat: CAT, build: build, applicable: applicable, metrics: metrics, svg: svg };
+})();
+/* Academy: a learning path in football analysis and what it changes for analysts, coaches and managers.
+   Each lesson: text, key points, consequences for each job, an optional figure (system v system, phase, innovations),
+   a link into one of the tools and a short quiz. */
+var ACAD = {
+  tracks: [
+    { k: 'analyst', n: 'Analyst', who: 'Video and data analyst, opposition scout, performance analyst.',
+      job: 'Turns matches into evidence the staff can act on: what happened, why it happened, what to do about it.',
+      deliver: ['Opposition report before every match', 'Post-match review with tagged clips', 'Set-piece library and the opponent’s routines', 'A handful of indicators the coach actually reads'],
+      modules: ['m1', 'm7', 'm2', 'm6', 'm5', 'm8'],
+      path: 'No licence is required. Clubs hire on evidence: a portfolio of reports and clips, fluency with video and data tools, and often a first coaching badge (in France the BMF, equivalent to the UEFA B) to speak the coaches’ language.' },
+    { k: 'coach', n: 'Coach', who: 'Coach, assistant coach, academy coach (entraîneur, entraîneur adjoint).',
+      job: 'Turns a game model into sessions, cues and corrections players can apply on Saturday.',
+      deliver: ['A game model written down in principles', 'A training week built backwards from the match', 'Two or three coaching cues per session', 'Individual feedback, short and concrete'],
+      modules: ['m2', 'm3', 'm5', 'm6', 'm4', 'm8'],
+      path: 'In France the federation path runs BMF (UEFA B), BEF (UEFA A), then BEFF (UEFA Elite Youth A) for academies or BEPF (UEFA Pro) for the professional game. Check the current FFF rules for each level.' },
+    { k: 'manager', n: 'Manager', who: 'Head coach, manager, technical director.',
+      job: 'Owns the style, picks the team, leads the staff, speaks for the team and shapes recruitment.',
+      deliver: ['A style and a game model the whole club recognises', 'Team selection and in-game decisions', 'Staff roles: who decides what, by when', 'Player profiles for recruitment'],
+      modules: ['m3', 'm4', 'm8', 'm7', 'm1', 'm5'],
+      path: 'Head coaches in Ligue 1 and Ligue 2 must hold the BEPF (UEFA Pro licence) under the FFF’s rules for coaches. Below that, requirements depend on the level of competition.' }
+  ],
+
+  modules: [
+    { k: 'm1', n: 'Reading the game', d: 'Moments, principles, and how to watch a match without being fooled by the score.', lessons: [
+      { id: 'moments', t: 'Four moments and set pieces', min: 5,
+        body: ['A match is not ninety minutes of the same thing. Coaches split it into four moments: organised attack (we have the ball and our shape), defensive transition (we just lost it), organised defence (they have the ball and we are set), and attacking transition (we just won it). Set pieces are a fifth, separate game.',
+          'Every team behaves differently in each moment. A side that dominates possession can be fragile in defensive transition; a deep block can be lethal in attacking transition. Describing a team moment by moment is the first discipline of analysis.',
+          'The board in Ardoise shows two of these moments as shapes: with the ball and without it. Transitions are the seconds in between, when shapes are broken and the fastest decision wins.'],
+        key: ['Describe teams moment by moment, never “in general”', 'Transitions decide many matches because shapes are broken', 'Set pieces are a game of their own and deserve their own plan'],
+        job: { analyst: 'Structure every report by moment: a reader should find “their defensive transition” in five seconds.', coach: 'Each training session should target one moment; mixing all four in one drill teaches none.', manager: 'Ask the staff for one sentence per moment: that is your game model in its shortest form.' },
+        fig: { a: '433', b: '442', ph: 'att' }, try: { l: 'Switch phases on the board', h: '#coach-433-442' },
+        quiz: [
+          { q: 'Your team has just lost the ball in midfield. Which moment is this?', o: ['Organised defence', 'Defensive transition', 'Attacking transition', 'Organised attack'], a: 1, e: 'Losing the ball starts the defensive transition: the shape is still the attacking one and the team must react before it can reorganise.' },
+          { q: 'Why describe a team moment by moment?', o: ['It is shorter', 'Teams often behave very differently in each moment', 'Data providers require it', 'Only transitions matter'], a: 1, e: 'Strong in possession and weak in transition is a common profile; an average over the whole match hides it.' }] },
+      { id: 'principles', t: 'Principles of play', min: 6,
+        body: ['Below formations sit principles, the rules every player applies whatever the system. In attack: width (stretch the block), depth (threaten behind and offer a safe ball back), penetration (go forward when possible), support (always a passing angle near the ball) and mobility (movement that drags defenders).',
+          'In defence they mirror each other: pressure on the ball, cover behind the presser, balance on the far side, compactness between lines, and delay when outnumbered, to buy time for team-mates to recover.',
+          'Principles are what you coach and what you judge. “He played badly” is an opinion; “he gave no passing angle when the centre-back had the ball” is an observation tied to a principle.'],
+        key: ['Attack: width, depth, penetration, support, mobility', 'Defence: pressure, cover, balance, compactness, delay', 'Tie every judgement to a principle'],
+        job: { analyst: 'Tag clips by principle, not by player: the coach can then pull “support in build-up” across ten matches.', coach: 'Write the game model as principles, then translate each into one coaching cue.', manager: 'Principles survive changes of system and players; make them the club’s shared language.' },
+        try: { l: 'Read the board’s zone counts', h: '#coach-433-442' },
+        quiz: [
+          { q: 'A defender steps out to press the ball carrier. Which principle must his team-mate apply at once?', o: ['Width', 'Cover', 'Penetration', 'Mobility'], a: 1, e: 'When one player presses, the nearest team-mate covers the space behind him.' },
+          { q: 'Which is an observation rather than an opinion?', o: ['“He looked lazy.”', '“He offered no passing angle in build-up.”', '“He is not good enough.”', '“He had a bad day.”'], a: 1, e: 'An observation can be checked on video and tied to a principle; the others cannot.' }] },
+      { id: 'watching', t: 'Watching like an analyst', min: 6,
+        body: ['Fans follow the ball. Analysts watch the players without it: where the full-backs stand when the centre-back has the ball, how far apart the two banks of four are, who presses first. The first fifteen minutes usually reveal the planned structure; changes after half-time reveal the coach’s reading of the match.',
+          'Take timestamped notes and keep two columns: what you saw, and what you think it means. Mixing them is how reports go wrong. Then check the hypothesis against more clips before writing it down as a fact.',
+          'Beware the score. A team that wins is described as well organised, a team that loses as disorganised, often from the same footage. Judge the process (chances created, structure held), then the result.'],
+        key: ['Watch off the ball, unit by unit', 'Separate observation from interpretation', 'Judge process before outcome'],
+        job: { analyst: 'Live, note one unit per half; after the match, verify every claim with at least two clips.', coach: 'Ask for evidence before changing a session because of one bad half.', manager: 'Do not let the score write the debrief; ask what you would say had the late goal not gone in.' },
+        try: { l: 'Watch the runs in the 3D stadium', h: '#lab-433-442' },
+        quiz: [
+          { q: 'Which part of a match usually shows the planned structure most clearly?', o: ['The last ten minutes', 'The first fifteen minutes', 'Stoppage time', 'The goals'], a: 1, e: 'Before goals and fatigue change things, teams play their plan.' },
+          { q: 'Your team lost 1–0 to a deflected late goal after creating more chances. What does outcome bias push you to do?', o: ['Review the chances created', 'Call the plan a failure', 'Check the shot quality', 'Separate process and result'], a: 1, e: 'Outcome bias judges the decision by the result. The process may have been sound.' }] }
+    ] },
+
+    { k: 'm2', n: 'Space and numbers', d: 'Zones, lanes, half-spaces, overloads and the players who stay behind the ball.', lessons: [
+      { id: 'zones', t: 'Thirds, lanes and half-spaces', min: 5,
+        body: ['Analysts cut the pitch into three thirds (build-up, middle, final) and five vertical lanes: two wings, two half-spaces and the centre. The grid is a shared language: “they lose the ball in our right half-space of the middle third” means the same thing to everyone.',
+          'The half-spaces, between the wing and the centre, are prized because a player there can pass in every direction, shoot, cross or combine, and defenders disagree about who should mark him: the full-back or the centre-back, the winger or the midfielder.',
+          'A good attacking structure occupies all five lanes without two players in the same lane on the same line. The Innovation lab counts the lanes you hold in the final third.'],
+        key: ['Three thirds × five lanes = fifteen zones', 'Half-spaces create marking doubts', 'Occupy every lane, never two players in one'],
+        job: { analyst: 'Use the zone grid for every location you write down; it makes reports comparable across matches.', coach: 'Mark the five lanes with cones in positional games: players learn the structure faster.', manager: 'Recruit for the zones your game model needs filled, not just for a position name.' },
+        fig: { a: '433', b: '442', ph: 'att' }, try: { l: 'Count lanes in the Innovation lab', h: '#coach-433-442', iv: 'inside' },
+        quiz: [
+          { q: 'Why are half-spaces valuable for an attacker?', o: ['They are closer to the corner flag', 'Marking responsibility is unclear and every action is possible', 'Offside does not apply there', 'Referees watch them less'], a: 1, e: 'Between full-back and centre-back, the receiver can pass, shoot or dribble, and defenders hesitate over who marks him.' },
+          { q: 'How many zones does the grid used in Ardoise have?', o: ['9', '12', '15', '18'], a: 2, e: 'Three thirds times five lanes.' }] },
+      { id: 'overloads', t: 'Overloads and the free man', min: 6,
+        body: ['Football is decided locally. A team can be outnumbered overall and still have three against two where the ball is. Analysts distinguish numerical superiority (more players), positional superiority (better placed, for example between the lines) and qualitative superiority (a better player in a duel).',
+          'The free man is the player nobody marks. Build-up is the search for him: two centre-backs against one striker means one is free; a pivot against two forwards may be the free man if their midfield stays back.',
+          'Every overload is paid for somewhere else. Push a full-back inside to make three against two in midfield and the flank goes from two against two to one against two. The Innovation lab shows the receipt for each change.'],
+        key: ['Numbers, position, quality: three kinds of superiority', 'Build-up is a search for the free man', 'Every overload creates an underload elsewhere'],
+        job: { analyst: 'Report where the opponent is outnumbered, and what they leave thin to get there.', coach: 'Train recognition: in rondos and positional games, reward the pass to the free man.', manager: 'When a plan creates an overload, ask the staff where the matching gap is, and who covers it.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['ifb'] }, try: { l: 'Invert a full-back', h: '#coach-433-442', iv: 'ifb' },
+        quiz: [
+          { q: 'A full-back moves inside to make 3 v 2 in midfield. What usually happens on his flank?', o: ['Nothing changes', 'The flank becomes thinner', 'The winger is now offside', 'The opponent loses a player'], a: 1, e: 'The overload in the centre is paid for on the flank, where the winger is often left alone.' },
+          { q: 'A world-class winger beats his full-back one against one. Which superiority is this?', o: ['Numerical', 'Positional', 'Qualitative', 'Structural'], a: 2, e: 'Same numbers, but a better player in the duel.' }] },
+      { id: 'restdef', t: 'Rest defence and counter-pressing', min: 6,
+        body: ['Rest defence is the group that stays behind the ball while the team attacks, ready for the moment it is lost. A common reference is two centre-backs plus three in front (a “2 + 3”), though the right number depends on how many forwards the opponent leaves up.',
+          'It works with counter-pressing: winning the ball back within seconds of losing it, while the opponent is still disorganised. Close support around the ball means players are near to press; a solid rest defence means a counter that escapes the press still meets defenders.',
+          'The trade-off is direct: each extra player behind the ball is one fewer in the final third. Teams that dominate possession invest more in rest defence because counters are their main danger.'],
+        key: ['Rest defence = who stays behind the ball', 'Counter-press + rest defence = few counters conceded', 'Each player behind the ball is one fewer attacker'],
+        job: { analyst: 'Count the opponent’s rest defence when they attack: it tells you how many to leave high for your counters.', coach: 'Make it a rule players can check: “before the forward pass, two plus three behind”.', manager: 'Decide the risk level: how many players may attack at once is a club decision, not a player’s mood.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['rest'] }, try: { l: 'Set a 2 + 3 rest defence', h: '#coach-433-442', iv: 'rest' },
+        quiz: [
+          { q: 'What is a “2 + 3” rest defence?', o: ['Two strikers and three midfielders pressing', 'Two centre-backs plus three players in front of them staying behind the ball', 'A 2-3-5 formation', 'Two set-piece takers'], a: 1, e: 'Five players remain behind the ball when the team attacks, two of them centre-backs.' },
+          { q: 'Why do possession teams invest heavily in rest defence?', o: ['To score more goals', 'Because counters are their main danger', 'Because rules require it', 'To rest players'], a: 1, e: 'With many players committed forward, a lost ball can become a counter against a thin defence.' }] }
+    ] },
+
+    { k: 'm3', n: 'Systems', d: 'Formations as starting shapes, how they meet, and how to choose one.', lessons: [
+      { id: 'shapes', t: 'A formation is a starting shape', min: 5,
+        body: ['“4-3-3” describes where players stand at kick-off, nothing more. With the ball, a 4-3-3 often becomes a 2-3-5 or a 3-2-5; without it, a 4-5-1 or a 4-4-2 when a midfielder steps up beside the striker.',
+          'Coaches therefore describe two shapes: in possession and out of possession, and the movements that link them. Two teams both listed as 4-2-3-1 can play completely different football.',
+          'On the board, the same eleven players change shape when you switch phase. The lines and zone counts under the board change with them.'],
+        key: ['The listed formation is a kick-off position', 'Describe the shape with the ball and without it', 'The movements between shapes are the real system'],
+        job: { analyst: 'Draw the opponent’s two shapes, not their team-sheet formation.', coach: 'Teach the transition from one shape to the other as its own pattern.', manager: 'Pick players for the shapes you need, including the movement between them.' },
+        fig: { a: '4231', b: '433', ph: 'def' }, try: { l: 'Toggle phases on the board', h: '#coach-4231-433' },
+        quiz: [
+          { q: 'A team listed as 4-3-3 attacks with five players across the last line. Which shape is that closest to?', o: ['4-4-2', '2-3-5 or 3-2-5', '5-4-1', '4-1-4-1'], a: 1, e: 'Five on the last line, with two or three behind and a pivot, is the classic attacking shape of a modern 4-3-3.' },
+          { q: 'Two teams are both listed as 4-2-3-1. What can you conclude?', o: ['They play the same way', 'Very little: their shapes with and without the ball may differ', 'Both press high', 'Both have a target man'], a: 1, e: 'The team-sheet formation says little about how a team actually plays.' }] },
+      { id: 'matchups', t: 'How systems meet', min: 6,
+        body: ['When two systems meet, count line against line. Two strikers against a back three leaves one centre-back free; one striker against a back four leaves two free. A single pivot against two attacking midfielders is outnumbered unless someone helps.',
+          'Each mismatch is an opportunity for one side and a problem the other must solve, by moving a player, changing a role or accepting the risk. That is why coaches adjust at half-time: the first half showed which mismatches mattered.',
+          'The matrix in Ardoise scores every system against every other from zone counts only. It is a starting point for preparation, not a prediction: players, roles and quality change everything.'],
+        key: ['Count line against line: who is free?', 'Every mismatch must be solved or accepted', 'Structure is a starting point, not a forecast'],
+        job: { analyst: 'Open each report with the line-by-line count and the two mismatches that matter most.', coach: 'Prepare the answer to each mismatch in training: who moves, on what cue.', manager: 'Decide before the match which mismatch you will exploit and which risk you will accept.' },
+        fig: { a: '352', b: '4231', ph: 'att' }, try: { l: 'Compare 3-5-2 and 4-2-3-1', h: '#coach-352-4231' },
+        quiz: [
+          { q: 'Your back three faces two strikers. In build-up, what do you have?', o: ['A free centre-back', 'A numerical disadvantage', 'An offside trap', 'Nothing special'], a: 0, e: 'Three against two leaves one centre-back unmarked.' },
+          { q: 'What does a structural matrix of systems ignore?', o: ['Where players stand', 'Player quality, roles and intensity', 'The number of players', 'The size of zones'], a: 1, e: 'Zone counts say nothing about who is better, faster or fresher.' }] },
+      { id: 'choosing', t: 'Choosing a system', min: 6,
+        body: ['Coaches usually choose in this order: the players you have, the way you want to play, then the opponent. A back three needs centre-backs who can defend wide spaces and wing-backs with endurance; a 4-3-3 with a single pivot needs a pivot who can cover alone.',
+          'The game model ties it together: a short document of principles for each moment. The system is the shape that makes those principles easiest for these players.',
+          'Changing system for each opponent has a cost: players need repetitions to execute movements automatically. Many coaches keep one main system and prepare one alternative.'],
+        key: ['Players first, style second, opponent third', 'The game model comes before the formation', 'Changing system costs training time'],
+        job: { analyst: 'Show the coach which of your players fit which shapes, with evidence.', coach: 'Master one main system and one alternative; switching weekly dilutes training.', manager: 'Make the system a recruitment criterion: every signing should fit the main shape.' },
+        try: { l: 'Find counters to a system', h: '#coach-4231-442' },
+        quiz: [
+          { q: 'What usually comes first when choosing a system?', o: ['The opponent', 'The players available', 'What the champions play', 'The weather'], a: 1, e: 'A system the players cannot execute will fail, however clever it looks.' },
+          { q: 'What is a game model?', o: ['A video game', 'A written set of principles for each moment', 'A formation diagram', 'A fitness test'], a: 1, e: 'The game model states how the team wants to play in each moment; the system serves it.' }] }
+    ] },
+
+    { k: 'm4', n: 'Roles and their innovations', d: 'Full-backs, number nines and midfielders: how roles changed, and what each change costs.', lessons: [
+      { id: 'fullbacks', t: 'Full-backs: from overlap to inversion', min: 7,
+        body: ['For decades the modern full-back overlapped: he ran outside the winger to cross. Then wingers moved inside to shoot on their stronger foot, and full-backs provided all the width. More recently some coaches inverted them: the full-back steps into midfield beside the pivot.',
+          'Each version changes the team. Overlapping full-backs give width and crosses but leave space behind. Inverted full-backs add a central midfielder and protect against counters, but the winger must hold the touchline alone. Wing-backs in a back three get the whole flank.',
+          'The consequence for recruitment is direct: an inverted full-back is often a converted midfielder, an overlapping one a converted winger.'],
+        key: ['Overlap: width and crosses, space behind', 'Inversion: central overload, flank left to the winger', 'The role decides the profile you recruit'],
+        job: { analyst: 'Note which role the opponent’s full-backs play: it tells you where their space is.', coach: 'A full-back who inverts needs midfield drills, not crossing drills.', manager: 'Decide the role before buying the player: the same position name hides different jobs.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['ifb'] }, try: { l: 'Test the inverted full-back', h: '#coach-433-442', iv: 'ifb' },
+        quiz: [
+          { q: 'What does an inverted full-back add?', o: ['Width on his flank', 'A player in central midfield', 'A second striker', 'Height at set pieces'], a: 1, e: 'He steps inside next to the pivot, adding a central player.' },
+          { q: 'Which teams popularised the inverted full-back in the 2010s?', o: ['Greece at Euro 2004', 'Pep Guardiola’s Bayern, then Manchester City', 'Leicester City in 2016', 'Hungary in 1953'], a: 1, e: 'Philipp Lahm and David Alaba at Bayern from 2013, then Manchester City.' }] },
+      { id: 'nines', t: 'From target man to false 9', min: 6,
+        body: ['The classic centre-forward holds the ball up and finishes in the box. The false 9 does the opposite: he drops into midfield, creating a spare man there and forcing the centre-backs into a choice between following him and holding their line.',
+          'The idea is old. Nándor Hidegkuti dropped deep for Hungary when they beat England 6–3 at Wembley in 1953; England’s centre-half did not know whom to mark. Lionel Messi’s role for Pep Guardiola’s Barcelona revived it from 2009.',
+          'The cost is an empty box. A false 9 only works if wingers or midfielders run into the space he vacates.'],
+        key: ['A false 9 creates a spare man in midfield', 'It forces centre-backs into a decision', 'Someone must attack the space he leaves'],
+        job: { analyst: 'When the opponent plays a false 9, show who follows him and what space that opens.', coach: 'Pair the false 9 with timed runs from wide players, trained as a pattern.', manager: 'A false 9 needs runners around him: buy the system, not one player.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['f9'] }, try: { l: 'Drop the 9', h: '#coach-433-442', iv: 'f9' },
+        quiz: [
+          { q: 'What is the main risk of playing a false 9?', o: ['Too many players in the box', 'Nobody in the box unless others run in', 'Offside on every attack', 'Too many crosses'], a: 1, e: 'The 9 leaves the box; without runners, the attack has no target.' },
+          { q: 'Which player is remembered for dropping deep against England in 1953?', o: ['Ferenc Puskás', 'Nándor Hidegkuti', 'Alfredo Di Stéfano', 'Stanley Matthews'], a: 1, e: 'Hidegkuti’s deep position dragged England’s centre-half out of the line.' }] },
+      { id: 'midfield', t: 'Midfield roles and the hybrid defender', min: 7,
+        body: ['A regista plays deep and dictates; a mezzala drifts wide into the half-space and the flank; a box-to-box midfielder covers both boxes. Each changes where numbers are: a mezzala creates overloads on the flank, a deep regista can drop between the centre-backs to form a back three in build-up.',
+          'The hybrid centre-back is the newest twist: a defender who steps into midfield in possession. Manchester City used John Stones this way in 2022–23, turning a back four into a back three with a box of four in midfield.',
+          'Every role change moves numbers somewhere else. The Innovation lab measures it: switch on a role and read the before-and-after counts.'],
+        key: ['Regista dictates, mezzala widens, box-to-box connects', 'A pivot dropping between centre-backs makes a back three', 'A hybrid defender builds a box midfield'],
+        job: { analyst: 'Identify the opponent’s playmaker and where he receives: that is your pressing target.', coach: 'Give each midfield role one zone to own and one cue to leave it.', manager: 'Hybrid roles need rare players; check the squad before choosing the idea.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['hybrid'] }, try: { l: 'Step a centre-back into midfield', h: '#coach-433-442', iv: 'hybrid' },
+        quiz: [
+          { q: 'What does a mezzala typically do?', o: ['Drops between the centre-backs', 'Drifts from central midfield towards the flank', 'Plays as a striker', 'Stays in front of the defence'], a: 1, e: 'The “half-winger” moves wide into the half-space and flank.' },
+          { q: 'What shape does a centre-back stepping into midfield often create?', o: ['A back five', 'A back three with a box of four in midfield', 'A 4-4-2 diamond', 'A 2-3-5 pyramid'], a: 1, e: 'Three defenders behind, two plus two in midfield: the box midfield.' }] }
+    ] },
+
+    { k: 'm5', n: 'Defending and pressing', d: 'Block heights, pressing triggers, and the box.', lessons: [
+      { id: 'blocks', t: 'Low, mid and high blocks', min: 6,
+        body: ['A block is the defending team’s shape and height. A high block defends near the opponent’s goal and presses their build-up; a mid-block waits around the halfway line; a low block protects its own box.',
+          'Height is a choice of risk. A high block wins the ball close to goal but leaves space behind; a low block removes that space but concedes territory, crosses and set pieces. Compactness, the distance between the lines, matters as much as height.',
+          'Diego Simeone’s Atlético Madrid built two LaLiga titles (2014 and 2021) on a compact mid-block; Greece won Euro 2004 defending deep.'],
+        key: ['High: regains near goal, space behind', 'Low: no space behind, constant pressure', 'Compactness matters as much as height'],
+        job: { analyst: 'Measure the opponent’s block height and where they start pressing; it decides your build-up plan.', coach: 'Train the block’s movement as one unit with coach’s signals before adding live play.', manager: 'Block height is a statement of ambition: choose it, communicate it, stick to it.' },
+        fig: { a: '442', b: '433', ph: 'def', mech: ['midblock'] }, try: { l: 'Set a mid-block', h: '#coach-442-433', iv: 'midblock' },
+        quiz: [
+          { q: 'What is the main risk of a high block?', o: ['Too many crosses conceded', 'Space behind the defence', 'Too little possession', 'Tired forwards only'], a: 1, e: 'A high line leaves room behind for runs and long balls.' },
+          { q: 'Which statement about compactness is right?', o: ['Only block height matters', 'The distance between lines matters as much as height', 'Compact teams cannot press', 'Compactness is a set-piece term'], a: 1, e: 'A high but stretched block is easy to play through.' }] },
+      { id: 'triggers', t: 'Pressing triggers and traps', min: 6,
+        body: ['Teams do not press all the time; they press on triggers: a backward pass, a pass to a full-back near the touchline, a poor first touch, a receiver facing his own goal, a slow or bouncing ball.',
+          'A pressing trap guides the ball where the team wants it, often to the flank, where the touchline acts as an extra defender, then closes every short option at once.',
+          'Man-oriented pressing marks every option directly, as Gian Piero Gasperini’s Atalanta and Marcelo Bielsa’s teams do; zonal pressing protects spaces and jumps when the ball enters them. Many teams mix both.'],
+        key: ['Press on triggers, not all the time', 'Traps use the touchline as a defender', 'Man-oriented or zonal, or a mix'],
+        job: { analyst: 'List the opponent’s triggers with clips; players recognise what they have seen.', coach: 'One trigger per session; reward regains that follow it.', manager: 'Pressing style shapes the squad’s physical profile and the training load; plan both.' },
+        fig: { a: '433', b: '4231', ph: 'def', mech: ['trap'] }, try: { l: 'Set a touchline trap', h: '#coach-433-4231', iv: 'trap' },
+        quiz: [
+          { q: 'Which is a classic pressing trigger?', o: ['A goal kick taken long', 'A backward pass', 'A player substitution', 'A throw-in for your team'], a: 1, e: 'A backward pass lets the pressing team step up together.' },
+          { q: 'Why do teams set traps near the touchline?', o: ['Referees see better there', 'The touchline acts as an extra defender', 'Offside is easier', 'It is closer to the bench'], a: 1, e: 'The ball carrier loses half his options.' }] },
+      { id: 'box', t: 'Defending the box and set pieces', min: 6,
+        body: ['Crosses and set pieces are defended zonally (players guard spaces), man to man (players guard opponents) or mixed, with a few zones and a few markers. Each has a weakness: zones can be attacked by runs between them; markers can be blocked or outrun.',
+          'Set pieces are a large source of goals at every level, and many clubs now employ specialist set-piece coaches. Routines are rehearsed like plays in other sports.',
+          'For an underdog with little possession, a well-drilled corner or free kick may be the most reliable route to a goal.'],
+        key: ['Zonal, man to man or mixed: know the weakness of each', 'Set pieces deserve a dedicated plan and coach', 'Underdogs lean on set pieces'],
+        job: { analyst: 'Keep a library of the opponent’s routines and who attacks which zone.', coach: 'Walk through set pieces on the day before the match; keep it short and specific.', manager: 'A set-piece specialist is one of the cheapest ways to add goals.' },
+        fig: { a: '541', b: '433', ph: 'def', mech: ['lowblock'] }, try: { l: 'Make a set-piece post in the Studio', h: '#studio' },
+        quiz: [
+          { q: 'What is the main weakness of pure zonal marking at set pieces?', o: ['Players are blocked off', 'Attackers can run into the gaps between zones', 'Nobody heads the ball', 'It is illegal'], a: 1, e: 'Attackers time runs into the space between two defenders’ zones.' },
+          { q: 'Why do underdogs invest in set pieces?', o: ['They have more possession', 'They create few chances in open play, so dead balls matter more', 'Referees favour them', 'Set pieces are easier to defend'], a: 1, e: 'With little of the ball, set pieces become a bigger share of their chances.' }] }
+    ] },
+
+    { k: 'm6', n: 'Attacking', d: 'Build-up, chance creation and counter-attacks.', lessons: [
+      { id: 'buildup', t: 'Beating the first line', min: 6,
+        body: ['Build-up aims to get the ball past the opponent’s first line of pressure with control. The base structure is chosen against their press: three at the back against two forwards, two against one.',
+          'Common tools: a pivot dropping between the centre-backs (the “salida lavolpiana”, named after Ricardo La Volpe), a goalkeeper used as an extra player, and third-man combinations, where the pass goes to a player who lays it off to a third team-mate facing forward.',
+          'Some teams build very deep on purpose to bait the press, as Roberto De Zerbi’s Brighton did: once the press is beaten, the opponent’s team is stretched over a huge space.'],
+        key: ['Build-up structure answers the opponent’s press', 'Dropping pivot, goalkeeper, third man', 'Baiting the press stretches the opponent'],
+        job: { analyst: 'Show how the opponent presses goal kicks; the build-up plan starts there.', coach: 'Train build-up against the opponent’s exact press shape on MD−4 or MD−3.', manager: 'Building through a press needs technical defenders and goalkeeper: recruit for it or play longer.' },
+        fig: { a: '433', b: '4231', ph: 'att', mech: ['salida', 'gk'] }, try: { l: 'Drop the pivot, use the keeper', h: '#coach-433-4231', iv: 'salida' },
+        quiz: [
+          { q: 'Against two pressing forwards, what build-up base gives a free man?', o: ['Two centre-backs alone', 'Three players at the back', 'A long ball every time', 'One centre-back'], a: 1, e: 'Three against two leaves one player free to carry or pass.' },
+          { q: 'What is a third-man combination?', o: ['A substitution', 'A pass to a player who lays it off to a third, facing forward', 'Three players in the wall', 'A corner routine'], a: 1, e: 'The third player receives facing forward, which the first pass could not achieve.' }] },
+      { id: 'chances', t: 'Creating chances', min: 6,
+        body: ['Chances come from a few recurring mechanisms: getting a runner between full-back and centre-back for a cut-back towards the penalty spot; overloading one flank to isolate a winger on the other; switching play before the block slides; combinations around the box.',
+          'Cut-backs are valuable because the receiver faces goal with defenders running towards their own net. Crosses from deep are easier to defend.',
+          'A team rarely needs more than three or four mechanisms. What matters is that every player knows his role in each one.'],
+        key: ['Cut-back, overload-isolate, switch, combinations', 'A cut-back finds the shooter facing goal', 'Three or four patterns, drilled until automatic'],
+        job: { analyst: 'Classify every chance your team created by mechanism; the list shows what to train.', coach: 'Turn each mechanism into a pattern drill, then into a game with bonus points.', manager: 'Choose the mechanisms that suit your forwards: a cross-heavy plan needs aerial strikers.' },
+        fig: { a: '433', b: '442', ph: 'att', mech: ['oi'] }, try: { l: 'Overload to isolate', h: '#coach-433-442', iv: 'oi' },
+        quiz: [
+          { q: 'Why is a cut-back often a good chance?', o: ['It is always taken by the striker', 'The receiver faces goal while defenders move towards their own goal', 'It cannot be offside', 'It is a set piece'], a: 1, e: 'Defenders turn to face their own goal; the shooter does not.' },
+          { q: 'What does “overload to isolate” aim for?', o: ['Five players in the box', 'A one-against-one for the winger on the far side', 'A long ball to the striker', 'A slower game'], a: 1, e: 'The crowded flank pulls the block across, leaving the far winger alone with his marker.' }] },
+      { id: 'transitions', t: 'Counter-attacks', min: 5,
+        body: ['An attacking transition starts with the regain. The first pass should go forward if it can; the runners spread into different lanes; the ball carrier attacks the space while the defenders are still turning.',
+          'Numbers matter less than speed and decisions: four against three becomes nothing after six or seven seconds if the attack slows down.',
+          'Counter-attacking teams plan where they want to win the ball, which is a defensive decision: a mid-block that wins it around the halfway line leaves the most space to run into.'],
+        key: ['First pass forward, runners in separate lanes', 'Speed beats numbers', 'Where you win the ball decides your counter'],
+        job: { analyst: 'Measure where your team regains the ball and how long counters last before the first shot.', coach: 'Train counters with a time limit: finish within ten seconds or lose the point.', manager: 'A counter-attacking plan needs fast forwards and runners; recruit them before choosing it.' },
+        fig: { a: '442', b: '433', ph: 'att' }, try: { l: 'Watch a counter-attack animated', h: '#lab-442-433' },
+        quiz: [
+          { q: 'What usually kills a counter-attack?', o: ['Too many runners', 'Slowing down while defenders recover', 'A forward pass', 'Running in separate lanes'], a: 1, e: 'Each extra second lets the defence reorganise.' },
+          { q: 'Why is where you win the ball a defensive decision for a counter-attacking team?', o: ['It is not', 'Block height decides where regains happen and how much space lies ahead', 'Referees decide it', 'Only strikers matter'], a: 1, e: 'A mid-block regain leaves the opponent’s half open for the counter.' }] }
+    ] },
+
+    { k: 'm7', n: 'Data and models', d: 'Expected goals, probabilities, simulations and the biases that fool analysts.', lessons: [
+      { id: 'xg', t: 'Expected goals, properly used', min: 6,
+        body: ['Expected goals (xG) gives each shot the probability that a shot like it is scored, based on features such as distance, angle, body part and type of assist. A shot worth 0.1 xG goes in about one time in ten.',
+          'xG measures chance quality, not finishing. Over one match it is noisy; over many matches it is a better guide to future results than goals, because finishing streaks tend not to last.',
+          'Use it to judge process: a team that keeps creating more xG than it concedes is usually doing something right, whatever last week’s score.'],
+        key: ['xG = probability that a similar shot is scored', 'Noisy in one match, useful over many', 'Judges process, not finishing'],
+        job: { analyst: 'Report xG trends over several matches, never a single game’s total as a verdict.', coach: 'Use xG conceded by zone to target defensive work.', manager: 'Do not sack a process that creates good chances because of a few missed ones.' },
+        try: { l: 'See the forecast model', h: '#matchday' },
+        quiz: [
+          { q: 'A shot has an xG of 0.25. What does it mean?', o: ['It will be scored', 'Shots like it are scored about one time in four', 'The striker is 25% fit', 'The keeper has a 25% save rate'], a: 1, e: 'xG is the scoring rate of comparable shots.' },
+          { q: 'Why is xG over many matches often a better guide than goals?', o: ['Goals are not recorded', 'Finishing luck tends to even out, chance quality persists', 'xG counts own goals', 'Referees use xG'], a: 1, e: 'Chance creation is more stable than conversion.' }] },
+      { id: 'probability', t: 'Probabilities and simulations', min: 7,
+        body: ['A forecast of 25% is not a prediction that something will not happen: it should happen about one time in four. A forecaster is judged over many forecasts, by calibration (do 25% events happen about 25% of the time?) and scores such as log loss.',
+          'Ardoise’s forecasts rate each team’s attack and defence from goals, then simulate the rest of the season 10,000 times, match by match. The share of seasons in which a team finishes first is its title chance.',
+          'Models are only as good as their inputs. This one sees results, not injuries, transfers or tactics. It publishes its own track record against a naive guess, so you can decide how much to trust it.'],
+        key: ['Judge forecasts over many events, not one', 'Simulations turn match probabilities into season outcomes', 'Know what the model cannot see'],
+        job: { analyst: 'Always state what a model ignores before quoting its number.', coach: 'Use probabilities to set realistic targets: points needed, not hopes.', manager: 'Ask for calibration evidence before trusting any model, including your own staff’s.' },
+        try: { l: 'Check the model’s track record', h: '#matchday', scroll: 'eval' },
+        quiz: [
+          { q: 'Events forecast at 25% happened 60% of the time over many matches. What does that show?', o: ['The model is well calibrated', 'The model underestimates those events', 'The model is perfect', 'Nothing'], a: 1, e: 'Calibration compares forecast and observed frequencies; 60% against 25% is a large gap.' },
+          { q: 'How does a season simulation produce a title chance?', o: ['It asks experts', 'It counts the share of simulated seasons a team finishes first', 'It uses last season’s table', 'It averages betting odds'], a: 1, e: '10,000 seasons, count how many each team wins.' }] },
+      { id: 'bias', t: 'Biases that fool analysts', min: 6,
+        body: ['Outcome bias judges a decision by its result. Recency bias overweights the last match. Confirmation bias looks for clips that support what we already believe. Small samples make all three worse.',
+          'Defences exist: write down the reasoning before the match, review decisions on evidence collected in advance (counts, not impressions), and ask what you would conclude had the score been different.',
+          'A review is honest when it can say “good decision, bad outcome” and “bad decision, good outcome”.'],
+        key: ['Outcome, recency and confirmation bias', 'Write reasons before, count evidence after', 'Separate decision quality from result'],
+        job: { analyst: 'Collect the evidence you will judge by before the match, not after.', coach: 'Review training decisions over several matches, with counts.', manager: 'Protect the staff from result-driven reviews; it keeps them honest with you.' },
+        try: { l: 'See surprises in the latest results', h: '#matchday', scroll: 'last' },
+        quiz: [
+          { q: 'You changed the press, won 3–0, and conclude the change worked. Which bias may be at work?', o: ['Outcome bias', 'Selection bias', 'Survivorship bias', 'None'], a: 0, e: 'The result alone does not show the press was the cause.' },
+          { q: 'What is a defence against confirmation bias?', o: ['Watching only goals', 'Deciding in advance what evidence would prove you wrong', 'Asking the players', 'Using more clips that agree'], a: 1, e: 'Stating the disconfirming evidence first keeps the review honest.' }] }
+    ] },
+
+    { k: 'm8', n: 'From analysis to the job', d: 'The weekly cycle, the opposition report, and who decides what in a staff.', lessons: [
+      { id: 'week', t: 'The weekly cycle', min: 6,
+        body: ['Most staffs organise the week backwards from the match (MD). MD+1 is recovery and review; MD−4 brings tension (small spaces, duels); MD−3 duration (large spaces, the plan in full shape); MD−2 speed; MD−1 activation and set pieces. Names vary, the logic holds: load early, freshness late.',
+          'Analysis feeds every day: the review on MD+1, the opposition report by MD−4, set-piece routines for MD−1.',
+          'The training week in Ardoise’s Tactics room builds such a week from the game plan, with drills tagged by objective.'],
+        key: ['Plan backwards from match day', 'Load early, freshness late', 'Analysis has a deadline each day'],
+        job: { analyst: 'Know your deadlines: opposition report before MD−4, clips before the team meeting.', coach: 'Match each day’s drills to the load target, not to what is fun.', manager: 'Protect the cycle: travel, media and friendlies must fit around it.' },
+        try: { l: 'Build a training week', h: '#coach-433-442', scroll: 'week' },
+        quiz: [
+          { q: 'Which day usually carries small spaces and many duels?', o: ['MD+1', 'MD−4', 'MD−1', 'Match day'], a: 1, e: 'Tension day: high intensity in small areas, far enough from the match to recover.' },
+          { q: 'What happens on MD−1 in most cycles?', o: ['The hardest session', 'Activation and set pieces', 'A friendly match', 'Recovery only'], a: 1, e: 'Short, sharp, and set pieces fresh in the mind.' }] },
+      { id: 'report', t: 'The opposition report', min: 6,
+        body: ['A useful report answers three questions: how do they play in each moment, where can we hurt them, where can they hurt us. Then it proposes a plan. Everything else goes in an appendix.',
+          'For players, less is more: three key messages, a few clips each, a short meeting. Visuals beat paragraphs: a pitch with arrows is understood in seconds.',
+          'The Studio exists for this: turn the board, an animation or a forecast into a clear visual, with the text ready to send.'],
+        key: ['How they play, where we hurt them, where they hurt us', 'Three messages for players', 'Visuals over paragraphs'],
+        job: { analyst: 'Write the coach’s version and the players’ version; they are different documents.', coach: 'Pick the three messages yourself; the analyst prepares the evidence.', manager: 'One voice in front of the players: agree the messages with the staff first.' },
+        try: { l: 'Make a game-plan card', h: '#studio' },
+        quiz: [
+          { q: 'How many key messages should a players’ meeting usually carry?', o: ['One hundred', 'About three', 'None', 'As many as the analyst found'], a: 1, e: 'Players retain a few clear ideas, not a full report.' },
+          { q: 'What are the three questions of an opposition report?', o: ['Who, when, why', 'How they play, where we hurt them, where they hurt us', 'Budget, travel, kit', 'Goals, cards, corners'], a: 1, e: 'Description, opportunity and threat, then a plan.' }] },
+      { id: 'roles', t: 'Who decides what', min: 7,
+        body: ['In a professional staff the analyst produces evidence, assistants and specialist coaches run parts of training, the head coach (often called manager in England) decides style, team and match strategy, and a director of football or technical director shapes recruitment and the long-term plan.',
+          'Friction usually comes from unclear decision rights. Who decides the team? Who signs off the set-piece plan? Who talks to the media? Writing it down saves conflict.',
+          'Qualifications follow the same ladder. In France, the federation path runs BMF (UEFA B), BEF (UEFA A), BEFF (UEFA Elite Youth A) and BEPF (UEFA Pro); Ligue 1 and Ligue 2 head coaches must hold the BEPF. Analysts need no licence but are hired on their work.'],
+        key: ['Analyst: evidence; coach: training; manager: decisions', 'Write down decision rights', 'Licences for coaches, portfolios for analysts'],
+        job: { analyst: 'Build a public portfolio of reports and visuals; it is your licence.', coach: 'Plan your badges early: each level needs hours on the pitch as well as courses.', manager: 'Define decision rights with the club before the first match, not after the first crisis.' },
+        try: { l: 'Pick your track above', h: '#academy' },
+        quiz: [
+          { q: 'Which qualification must a Ligue 1 head coach hold?', o: ['BMF', 'BEF', 'BEPF (UEFA Pro)', 'None'], a: 2, e: 'The FFF’s rules for coaches require the BEPF for Ligue 1 and Ligue 2 head coaches.' },
+          { q: 'Where does staff friction most often come from?', o: ['Kit colours', 'Unclear decision rights', 'Too many analysts', 'Weather'], a: 1, e: 'When nobody knows who decides, everyone decides.' }] }
+    ] }
+  ],
+
+  timeline: [
+    { y: '1925', t: 'Offside law changes; the WM is born', w: 'Two defenders instead of three now played attackers onside. Herbert Chapman’s Arsenal pulled the centre-half back between the full-backs: the WM.', c: 'Rules shape tactics: every law change is worth an analyst’s afternoon.', h: '#coach-wm-235' },
+    { y: '1953', t: 'Hungary and the deep-lying centre-forward', w: 'Nándor Hidegkuti dropped deep at Wembley; England’s man-marking centre-half had nobody to mark. Hungary won 6–3.', c: 'A role, not a formation, broke the opponent.', h: '#coach-mm-wm' },
+    { y: '1958', t: 'Brazil’s 4-2-4', w: 'Four defenders and four forwards; Mário Zagallo tracked back from the left wing to make it a 4-3-3 without the ball. Brazil won the World Cup.', c: 'The shape without the ball matters as much as the team sheet.', h: '#coach-424-wm' },
+    { y: '1960s', t: 'Catenaccio and the libero', w: 'Helenio Herrera’s Inter used a sweeper behind a man-marking defence and counter-attacked, winning two European Cups.', c: 'Defensive security can be a winning identity, not just a survival plan.', h: '#coach-532-433' },
+    { y: '1974', t: 'Total football', w: 'Rinus Michels’ Netherlands, with Johan Cruyff, rotated positions and pressed high as a unit.', c: 'Players who can play several roles make rotations possible; recruitment follows the idea.', h: '#coach-433-433' },
+    { y: '1989', t: 'Sacchi’s zonal pressing', w: 'Arrigo Sacchi’s Milan defended with a compact, high zonal 4-4-2 that moved as one block and won the European Cup in 1989 and 1990.', c: 'Collective distances replaced individual marking as the core of defending.', h: '#coach-442-442' },
+    { y: '2004', t: 'Greece win Euro 2004', w: 'Otto Rehhagel’s Greece defended deep with tight marking and won both the semi-final and the final with headers from corners.', c: 'For underdogs, set pieces and a low block are a credible plan.', h: '#coach-532-4231' },
+    { y: '2009', t: 'Positional play and the false 9', w: 'Pep Guardiola’s Barcelona combined positional play, counter-pressing and Lionel Messi as a false 9.', c: 'Structure in possession becomes a training method: positional games everywhere.', iv: 'f9' },
+    { y: '2011', t: 'Gegenpressing', w: 'Jürgen Klopp’s Dortmund won consecutive Bundesliga titles in 2011 and 2012 by pressing immediately after losing the ball.', c: 'Transitions become a planned moment, with its own drills and fitness demands.', iv: 'rest' },
+    { y: '2013', t: 'Inverted full-backs', w: 'At Bayern, Guardiola moved Philipp Lahm and David Alaba into midfield in possession.', c: 'A position name no longer describes a job; roles do.', iv: 'ifb' },
+    { y: '2016', t: 'Chelsea’s back three', w: 'Antonio Conte switched to a 3-4-3 after a defeat at Arsenal; Chelsea won 13 league matches in a row and the title.', c: 'A mid-season change of system can work when the players fit it.', h: '#coach-343-4231' },
+    { y: '2023', t: 'The hybrid centre-back', w: 'Manchester City’s treble season: John Stones stepped from defence into midfield to form a box of four.', c: 'Defenders need midfield skills; recruitment profiles change.', iv: 'hybrid' },
+    { y: '2023', t: 'Baiting the press', w: 'Roberto De Zerbi’s Brighton built very deep on purpose to pull opponents forward, then played through them.', c: 'Goalkeepers and centre-backs become playmakers; mistakes are part of the price.', iv: 'bait' },
+    { y: '2024', t: 'Man-oriented pressing wins in Europe', w: 'Gian Piero Gasperini’s Atalanta, known for man-oriented pressing all over the pitch, won the Europa League.', c: 'Athletic profiles and duel-winning become selection criteria.', iv: 'manpress' }
+  ]
+};
 </script>
 <script>/* Moteur 3D partagé (three.js) : stade de nuit, terrain, joueurs, ballon, flèches, colonnes de zones, caméras.
    Coordonnées des vues : x de 0 (notre but) à 100 (but adverse), y de 0 (touche gauche) à 100. */
@@ -6084,7 +6853,7 @@ const st={a:'433',b:'442',ph:'att',sty:'pos',amb:'bal',cb:'442'};
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 const cust=LS('cr.cust')||{},names=LS('cr.names')||{};
 function getF(k){const c=cust[k];if(!c)return FK[k];return{k,n:FK[k].n+' (custom)',p:FK[k].p.map((r,i)=>{const q=r.slice();if(c.def[i]){q[1]=c.def[i][0];q[2]=c.def[i][1]}if(c.att[i]){q[3]=c.att[i][0];q[4]=c.att[i][1]}return q})}}
-const MOD=F.filter(f=>!['wm','mm'].includes(f.k));
+const MOD=F.filter(f=>!OLD_SYS.includes(f.k));
 const M={},RA={};F.forEach(A=>{M[A.k]={};F.forEach(B=>{M[A.k][B.k]=E.T(A,B)})});F.forEach(A=>{RA[A.k]=MOD.reduce((s,B)=>s+M[A.k][B.k],0)/MOD.length});
 const I=(a,b)=>M[a][b]-RA[a]+RA[b];let MX=0;F.forEach(A=>F.forEach(B=>{MX=Math.max(MX,Math.abs(I(A.k,B.k)))}));
 const edge=(a,b)=>Math.round(I(a,b)/MX*100);
@@ -6155,6 +6924,7 @@ function board(){
  ROOT.querySelectorAll('[data-ph]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ph===st.ph));
  plan();
  if(T3.on)terrain(a);
+ if(typeof innov==='function'&&$('#ivg'))innov();
 }
 const ro=new ResizeObserver(()=>{drawPitch();board()});ro.observe(fig);
 
@@ -6260,6 +7030,28 @@ svgB.addEventListener('pointerdown',e=>{const g=e.target.closest('#pl g');if(!g)
 svgB.addEventListener('pointermove',e=>{if(drag==null)return;const r=fig.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,G=geo;let xm,ym;if(G.v){ym=(px-G.x0)/G.sc;xm=105-(py-G.y0)/G.sc}else{xm=(px-G.x0)/G.sc;ym=(py-G.y0)/G.sc}const x=Math.max(2,Math.min(98,xm/1.05)),y=Math.max(2,Math.min(98,ym/.68)),c=cust[st.a]||(cust[st.a]={att:{},def:{}});c[st.ph][drag]=[+x.toFixed(1),+y.toFixed(1)];board()});
 const endD=()=>{if(drag!=null){drag=null;svgB.classList.remove('dragging');LS('cr.cust',cust)}};svgB.addEventListener('pointerup',endD);svgB.addEventListener('pointercancel',endD);
 $('#rs').addEventListener('click',()=>{delete cust[st.a];LS('cr.cust',cust);board()});
+/* ---------- innovation lab ---------- */
+const iv={on:[],ph:'att'};
+const ivEdge=A=>Math.max(-100,Math.min(100,Math.round((E.T(A,FK[st.b])-RA[st.a]+RA[st.b])/MX*100)));
+function innov(){
+ const A0=getF(st.a),B=FK[st.b],r=INNOV.build(A0,iv.on);
+ $('#ivg').innerHTML=Object.entries(INNOV.cat).map(([c,lab])=>`<div class="ivcat"><b>${esc(lab)}</b><div>${INNOV.list.filter(m=>m.cat===c).map(m=>{const why=INNOV.applicable(A0,m.k);return `<button type="button" data-iv="${m.k}" aria-pressed="${iv.on.includes(m.k)}"${why?` disabled title="${esc(`Not for a ${A0.n}: ${why}`)}"`:` title="${esc(m.tag)}"`}>${esc(m.n)}</button>`}).join('')}</div></div>`).join('');
+ const ph=iv.ph;ROOT.querySelectorAll('#ivp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ph));
+ $('#ivf').innerHTML=INNOV.svg(r.A,B,ph,{ghost:A0,label:`${A0.n} against ${B.n}, ${ph==='att'?'with the ball':'without the ball'}, after the selected innovations`});
+ const m0=INNOV.metrics(A0,B,ph),m1=INNOV.metrics(r.A,B,ph),fmt=(m,v)=>m.fmt==='vs'?`${v[0]} v ${v[1]}`:m.fmt==='of'?`${v[0]} of ${v[1]}`:String(v[0]);
+ $('#ivm').innerHTML='<tbody>'+m0.map((m,i)=>{const a=m0[i].v[0],b=m1[i].v[0],d=Math.round((b-a)*100)/100,good=m.k==='height'||m.k==='width'?0:(m.fmt==='vs'&&ph==='def'&&m.k==='box'?0:Math.sign(d));return `<tr><th scope="row">${esc(m.l)}</th><td>${fmt(m,m0[i].v)}</td><td class="ar">→</td><td><b>${fmt(m,m1[i].v)}</b></td><td class="${!d?'':good>0?'up':good<0?'dn':''}">${d?(d>0?'+':'−')+Math.abs(d):''}</td></tr>`}).join('')+'</tbody>';
+ const e0=A0===FK[st.a]?edge(st.a,st.b):ivEdge(A0),e1=iv.on.length?ivEdge(r.A):e0;
+ $('#ive').innerHTML=`Matchup edge against their ${esc(B.n)}: <b>${sg(e0)}</b> → <b>${sg(e1)}</b>. <span class="mut">The model counts who can reach each zone, not pressing intensity or quality: a lower score can still be the right choice when the opponent cannot exploit it.</span>`;
+ $('#iv-apply').disabled=!r.notes.some(n=>n.ok);
+ $('#ivc').innerHTML=r.notes.map(n=>{const m=INNOV.by[n.k];if(!n.ok)return `<article class="ivcard off"><h3>${esc(m.n)}</h3><p>Not available for a ${esc(A0.n)}: ${esc(n.why)}.</p></article>`;
+  return `<article class="ivcard"><span class="k">${esc(INNOV.cat[m.cat])}</span><h3>${esc(m.n)}</h3><p class="tg">${esc(m.tag)}</p>${n.clash.length?`<p class="warn">Moves the same player as ${n.clash.map(k=>esc(INNOV.by[k].n)).join(', ')}: the later choice wins.</p>`:''}<dl><div><dt>You gain</dt><dd>${esc(m.gain)}</dd></div><div><dt>You give away</dt><dd>${esc(m.cost)}</dd></div><div><dt>Player profile</dt><dd>${esc(m.profile)}</dd></div><div><dt>Coaching cue</dt><dd>${esc(m.cue)}</dd></div><div><dt>Train it</dt><dd>${esc(m.train)}</dd></div><div><dt>How opponents answer</dt><dd>${esc(m.answer)}</dd></div><div><dt>Seen at</dt><dd>${esc(m.seen)}</dd></div></dl></article>`}).join('')||'<p class="mut">Pick an innovation above to see its consequences.</p>';
+ iv.last=r;
+}
+$('#ivg').addEventListener('click',e=>{const b=e.target.closest('button[data-iv]');if(!b||b.disabled)return;const k=b.dataset.iv;if(iv.on.includes(k))iv.on=iv.on.filter(x=>x!==k);else{iv.on.push(k);if(iv.on.length>3)iv.on.shift();iv.ph=INNOV.by[k].ph}$('#iv-msg').textContent='';innov()});
+$('#ivp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){iv.ph=b.dataset.v;innov()}});
+$('#iv-clear').addEventListener('click',()=>{iv.on=[];$('#iv-msg').textContent='';innov()});
+$('#iv-apply').addEventListener('click',()=>{const r=iv.last;if(!r)return;const base=FK[st.a],c={def:{},att:{}};r.A.p.forEach((q,i)=>{const o=base.p[i];if(q[1]!==o[1]||q[2]!==o[2])c.def[i]=[q[1],q[2]];if(q[3]!==o[3]||q[4]!==o[4])c.att[i]=[q[3],q[4]]});cust[st.a]=c;LS('cr.cust',cust);const names=iv.on.map(k=>INNOV.by[k].n).join(', ');iv.on=[];st.ph=iv.ph;board();innov();$('#iv-msg').textContent=`Applied to your ${FK[st.a].n}: ${names}. Drag players to fine-tune; “Reset shape” restores the original.`;ROOT.querySelector('#board').scrollIntoView({behavior:'smooth',block:'center'})});
+ARDOISE.innov=k=>{if(!INNOV.by[k])return;if(INNOV.applicable(getF(st.a),k)){const A=F.find(f=>!OLD_SYS.includes(f.k)&&!INNOV.applicable(f,k));if(A){st.a=A.k;board();counter();squad()}}iv.on=[k];iv.ph=INNOV.by[k].ph;innov();ROOT.querySelector('#innov').scrollIntoView({block:'start'})};
 const fromRoute=()=>{const m=ARDOISE.param('coach').match(/^([0-9a-z]+)-([0-9a-z]+)$/);if(m&&FK[m[1]]&&FK[m[2]]){st.a=m[1];st.b=m[2];st.cb=m[2];return true}return false};
 fromRoute();
 addEventListener('ardoise:route',e=>{if(e.detail.app==='coach'&&fromRoute()){board();counter();squad()}});
@@ -6486,7 +7278,7 @@ function tri(c,x,y,w,h,ps,cols,u){let cx=x;ps.forEach((p,i)=>{const ww=Math.max(
 const LG=()=>DATA.find(x=>x.key===st.lg)||DATA[0];
 function mstats(m){let o=0,bt=0,best=[0,0],bv=0;m.m.forEach((r,i)=>r.forEach((v,j)=>{if(i+j>=3)o+=v;if(i&&j)bt+=v;if(v>bv){bv=v;best=[i,j]}}));return{o,bt,best,bv}}
 const when=iso=>new Date(iso).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-const FK={};F.forEach(f=>FK[f.k]=f);const MOD=F.filter(f=>!['wm','mm'].includes(f.k));
+const FK={};F.forEach(f=>FK[f.k]=f);const MOD=F.filter(f=>!OLD_SYS.includes(f.k));
 let CM=null;function coachM(){if(CM)return CM;const M={},RA={};F.forEach(A=>{M[A.k]={};F.forEach(B=>M[A.k][B.k]=E.T(A,B))});F.forEach(A=>RA[A.k]=MOD.reduce((s,B)=>s+M[A.k][B.k],0)/MOD.length);let MX=0;const I=(a,b)=>M[a][b]-RA[a]+RA[b];F.forEach(A=>F.forEach(B=>MX=Math.max(MX,Math.abs(I(A.k,B.k)))));CM={edge:(a,b)=>Math.round(I(a,b)/MX*100)};return CM}
 function zl(a){const cnt=f=>{let u=0,t=0;a.z.forEach(z=>{if(f(z)){u+=z.u;t+=z.t}});return[u,t]},L=[],add=(lab,[u,t])=>L.push({lab,u,t,d:u-t});
  if(a.ph==='att'){add('Build-up',(([u,t])=>[u+1,t])(cnt(z=>z.i===0)));add('Central midfield',cnt(z=>z.i===1&&z.j>0&&z.j<4));add('Final third',cnt(z=>z.i===2));add('Left flank',cnt(z=>z.i>0&&z.j===0));add('Right flank',cnt(z=>z.i>0&&z.j===4))}
@@ -6845,6 +7637,139 @@ const fontsReady=document.fonts&&document.fonts.load?Promise.all(['400','600','7
 fontsReady.then(()=>setTimeout(()=>{MODEL.run();ctl();render()},30));
 }
 </script>
+<script>/* Academy: tracks, modules, lessons with figures and quizzes, a timeline of tactical innovations, a final check. */
+{
+const ROOT=document.getElementById('app-academy');const $=s=>ROOT.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ardoise.academie';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){return{}}};
+const S=Object.assign({track:'analyst',done:{},name:'',exam:null},load());
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){/* stockage indisponible */}};
+const LESSONS=[];ACAD.modules.forEach((m,mi)=>m.lessons.forEach((l,li)=>LESSONS.push(Object.assign({m,mi,li},l))));
+const BY={};LESSONS.forEach(l=>BY[l.id]=l);
+const FK={};F.forEach(f=>FK[f.k]=f);
+const TR=()=>ACAD.tracks.find(t=>t.k===S.track)||ACAD.tracks[0];
+const order=()=>{const t=TR(),first=t.modules.map(k=>ACAD.modules.find(m=>m.k===k)),rest=ACAD.modules.filter(m=>!t.modules.includes(m.k));return first.concat(rest)};
+const doneN=()=>LESSONS.filter(l=>S.done[l.id]).length;
+const nextLesson=()=>{for(const m of order())for(const l of m.lessons)if(!S.done[l.id])return l.id;return null};
+// Options shuffled per question, the same way every time, so the right answer is not always in the same place.
+function shuffled(q,seed){const idx=q.o.map((_,i)=>i);let h=0;for(const ch of seed)h=(h*31+ch.charCodeAt(0))|0;for(let i=idx.length-1;i>0;i--){h=(h*1103515245+12345)|0;const j=Math.abs(h)%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]]}return idx}
+function go(h){if(location.hash===h)window.dispatchEvent(new HashChangeEvent('hashchange'));else location.hash=h}
+function tryIt(t){if(!t)return;go(t.h);setTimeout(()=>{if(t.iv&&ARDOISE.innov)ARDOISE.innov(t.iv);else if(t.scroll){const el=document.getElementById(t.scroll);if(el)el.scrollIntoView({block:'start'})}},140)}
+function figure(f){if(!f||!FK[f.a]||!FK[f.b])return'';const A=FK[f.a],B=FK[f.b],r=f.mech&&f.mech.length?INNOV.build(A,f.mech):null;
+ const cap=`${A.n} against ${B.n}, ${f.ph==='att'?'with the ball':'without the ball'}${r?`, with ${f.mech.map(k=>INNOV.by[k].n.toLowerCase()).join(' and ')}`:''}. White tint: your team has the numbers; blue: they do.${r?' Yellow: players who moved.':''}`;
+ return `<figure class="afig">${INNOV.svg(r?r.A:A,B,f.ph,{ghost:r?A:null,label:cap})}<figcaption>${esc(cap)}</figcaption></figure>`}
+
+/* ---------- home ---------- */
+function home(){
+ const t=TR(),n=doneN(),N=LESSONS.length,nx=nextLesson();
+ const up=nx?BY[nx]:null,upFig=up&&(up.fig||LESSONS.find(l=>l.m===up.m&&l.fig)?.fig);
+ ROOT.innerHTML=`<header class="ahero"><div class="in ahg"><div>
+  <p class="kick">Ardoise Academy</p>
+  <h1>Learn to read football, and what it changes on the job.</h1>
+  <p class="sub">${ACAD.modules.length} modules, ${N} short lessons, each tied to a tool you can open. Pick the job you are aiming for: the path, the deliverables and the order of modules follow.</p>
+  <div class="aprog"><div class="bar"><i style="width:${(n/N*100).toFixed(1)}%"></i></div><span><b>${n}</b> of ${N} lessons${S.exam&&S.exam.pass?' · final check passed':''}</span></div>
+  <div class="atr" role="group" aria-label="Your track">${ACAD.tracks.map(x=>`<button type="button" data-tr="${x.k}" aria-pressed="${x.k===t.k}">${esc(x.n)}</button>`).join('')}</div>
+ </div>${up?`<a class="anext" href="#academy-${up.id}"><span class="k">${n?'Up next':'Start here'} · module ${up.mi+1}</span>${upFig?figure(Object.assign({},upFig)).replace(/<figcaption>.*?<\/figcaption>/,''):''}<b>${esc(up.t)}</b><span class="mut">${esc(up.m.n)} · ${up.min} min</span></a>`:`<a class="anext" href="#academy-exam"><span class="k">All lessons done</span><b>Take the final check</b></a>`}</div></header>
+ <section class="band"><div class="in">
+  <div class="atrk"><div><span class="k">${esc(t.n)}</span><h2>${esc(t.job)}</h2><p class="mut">${esc(t.who)}</p>
+   <button class="btn pri" type="button" id="ac-go">${nx?(n?'Continue: ':'Start: ')+esc(BY[nx].t):'Take the final check'}</button></div>
+   <div><h3>What you deliver</h3><ul>${t.deliver.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><h3>Getting there</h3><p>${esc(t.path)}</p></div></div>
+ </div></section>
+ <section class="band" style="background:var(--card)"><div class="in">
+  <h2>Modules, in the order that suits a${/^[aeiou]/i.test(t.n)?'n':''} ${esc(t.n.toLowerCase())}</h2>
+  <div class="amods">${order().map((m,i)=>{const d=m.lessons.filter(l=>S.done[l.id]).length,core=t.modules.includes(m.k);return `<article class="amod${d===m.lessons.length?' full':''}"><div class="mh"><span class="num">${String(ACAD.modules.indexOf(m)+1).padStart(2,'0')}</span>${core?'<span class="core">Core</span>':''}<span class="cnt">${d}/${m.lessons.length}</span></div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p><ol>${m.lessons.map(l=>`<li><a href="#academy-${l.id}"${S.done[l.id]?' class="ok"':''}><span>${esc(l.t)}</span><em>${l.min} min</em></a></li>`).join('')}</ol></article>`}).join('')}</div>
+ </div></section>
+ <section class="band"><div class="in">
+  <h2>A century of tactical innovation</h2>
+  <p class="lede">Each step changed what coaches ask of players, and what clubs recruit. Open any of them on the board or in the Innovation lab.</p>
+  <div class="atl">${ACAD.timeline.map((e,i)=>`<article><span class="y">${esc(e.y)}</span><h3>${esc(e.t)}</h3><p>${esc(e.w)}</p><p class="c"><b>Consequence:</b> ${esc(e.c)}</p><button type="button" class="btn" data-tl="${i}">See it</button></article>`).join('')}</div>
+ </div></section>
+ <section class="band" style="background:var(--card)"><div class="in aex">
+  <div><h2>Final check</h2><p class="lede">Fifteen questions drawn from every module. Score 80% or more to unlock a completion record you can download. ${S.exam?`Best score so far: <b>${S.exam.best}/15</b>.`:''}</p></div>
+  <a class="btn pri" href="#academy-exam">Take the final check</a>
+ </div></section>`;
+}
+
+/* ---------- lesson ---------- */
+function lesson(id){
+ const l=BY[id];if(!l)return home();
+ const i=LESSONS.indexOf(l),pv=LESSONS[i-1],nx=LESSONS[i+1],t=TR();
+ const jobs=[t.k].concat(['analyst','coach','manager'].filter(k=>k!==t.k));
+ ROOT.innerHTML=`<article class="alesson"><div class="in">
+  <nav class="crumb"><a href="#academy">Academy</a><span>›</span><span>Module ${l.mi+1} · ${esc(l.m.n)}</span></nav>
+  <h1>${esc(l.t)}</h1><p class="meta">${l.min} min · lesson ${l.li+1} of ${l.m.lessons.length}${S.done[id]?' · <b class="okc">completed</b>':''}</p>
+  <div class="agrid"><div class="atext">${l.body.map(p=>`<p>${esc(p)}</p>`).join('')}
+   <aside class="akey"><b>Remember</b><ul>${l.key.map(k=>`<li>${esc(k)}</li>`).join('')}</ul></aside></div>
+   <div>${figure(l.fig)}${l.try?`<button class="btn pri atry" type="button" id="ac-try">${esc(l.try.l)} →</button>`:''}</div></div>
+  <h2>On the job</h2>
+  <div class="ajobs">${jobs.map(k=>`<div class="${k===t.k?'me':''}"><span class="k">${esc(ACAD.tracks.find(x=>x.k===k).n)}</span><p>${esc(l.job[k])}</p></div>`).join('')}</div>
+  <h2>Check yourself</h2>
+  <div class="aquiz" id="aq">${l.quiz.map((q,qi)=>{const ord=shuffled(q,id+qi);return `<div class="aqq" data-q="${qi}"><p class="q">${esc(q.q)}</p><div class="opts">${ord.map(oi=>`<button type="button" data-o="${oi}">${esc(q.o[oi])}</button>`).join('')}</div><p class="ex" hidden></p></div>`}).join('')}</div>
+  <p class="adone" id="adone" ${S.done[id]?'':'hidden'}>Lesson complete.</p>
+  <nav class="apn">${pv?`<a class="btn" href="#academy-${pv.id}">← ${esc(pv.t)}</a>`:'<span></span>'}${nx?`<a class="btn pri" href="#academy-${nx.id}">${esc(nx.t)} →</a>`:'<a class="btn pri" href="#academy-exam">Final check →</a>'}</nav>
+ </div></article>`;
+ const got=new Set();
+ $('#aq').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;const box=b.closest('.aqq'),qi=+box.dataset.q,q=l.quiz[qi],ok=+b.dataset.o===q.a;
+  box.querySelectorAll('button').forEach(x=>{x.classList.remove('no');if(+x.dataset.o===q.a&&ok)x.classList.add('yes')});if(!ok)b.classList.add('no');
+  const ex=box.querySelector('.ex');ex.hidden=false;ex.className='ex '+(ok?'good':'bad');ex.textContent=(ok?'Right. ':'Not quite. ')+(ok?q.e:'Try another answer.');
+  if(ok){got.add(qi);box.querySelectorAll('button').forEach(x=>x.disabled=true)}
+  if(got.size===l.quiz.length&&!S.done[id]){S.done[id]=Date.now();save();$('#adone').hidden=false}});
+ const tb=$('#ac-try');if(tb)tb.addEventListener('click',()=>tryIt(l.try));
+ scrollTo(0,0);
+}
+
+/* ---------- final check ---------- */
+let EX=null;
+function exam(){
+ const pool=[];LESSONS.forEach(l=>l.quiz.forEach((q,qi)=>pool.push({l,q,qi})));
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ EX={items:pool.slice(0,15),ans:{}};
+ ROOT.innerHTML=`<article class="alesson"><div class="in">
+  <nav class="crumb"><a href="#academy">Academy</a><span>›</span><span>Final check</span></nav>
+  <h1>Final check</h1><p class="meta">15 questions from all modules · 80% to pass · answers revealed at the end</p>
+  <div class="aquiz exam" id="ax">${EX.items.map((it,n)=>{const ord=shuffled(it.q,it.l.id+it.qi+'x');return `<div class="aqq" data-n="${n}"><p class="q"><span class="num">${n+1}</span>${esc(it.q.q)} <em class="mut">· ${esc(it.l.m.n)}</em></p><div class="opts">${ord.map(oi=>`<button type="button" data-o="${oi}" aria-pressed="false">${esc(it.q.o[oi])}</button>`).join('')}</div><p class="ex" hidden></p></div>`}).join('')}</div>
+  <div class="acts"><button class="btn pri" type="button" id="ax-go">See my score</button><span class="mut" id="ax-n">0 of 15 answered</span></div>
+  <div id="ax-res"></div>
+ </div></article>`;
+ $('#ax').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b||EX.done)return;const box=b.closest('.aqq'),n=+box.dataset.n;EX.ans[n]=+b.dataset.o;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ax-n').textContent=`${Object.keys(EX.ans).length} of 15 answered`});
+ $('#ax-go').addEventListener('click',()=>{if(EX.done)return;EX.done=true;let sc=0;
+  ROOT.querySelectorAll('#ax .aqq').forEach(box=>{const n=+box.dataset.n,it=EX.items[n],a=EX.ans[n],ok=a===it.q.a;if(ok)sc++;box.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.o===it.q.a)x.classList.add('yes');else if(+x.dataset.o===a)x.classList.add('no')});const ex=box.querySelector('.ex');ex.hidden=false;ex.className='ex '+(ok?'good':'bad');ex.innerHTML=`${ok?'Right.':'The answer: '+esc(it.q.o[it.q.a])+'.'} ${esc(it.q.e)} <a href="#academy-${it.l.id}">Review the lesson</a>`});
+  const pass=sc>=12;S.exam={best:Math.max(sc,(S.exam&&S.exam.best)||0),pass:!!(pass||(S.exam&&S.exam.pass)),date:pass?new Date().toISOString().slice(0,10):(S.exam&&S.exam.date)||''};save();
+  $('#ax-res').innerHTML=`<div class="ares ${pass?'pass':''}"><b>${sc}/15</b><p>${pass?'Passed. Put your name on your completion record.':'Below 80%. The explanations above link to the lessons to review; the next attempt draws new questions.'}</p>${pass?`<div class="cert"><label for="ac-name">Name on the record</label><input id="ac-name" maxlength="40" value="${esc(S.name)}" placeholder="Your name"><button class="btn pri" type="button" id="ac-cert">Download the record (PNG)</button></div>`:`<a class="btn" href="#academy-exam" id="ax-again">Try again</a>`}</div>`;
+  if(pass){$('#ac-name').addEventListener('input',e=>{S.name=e.target.value;save()});$('#ac-cert').addEventListener('click',()=>cert(sc))}
+  $('#ax-res').scrollIntoView({behavior:'smooth',block:'center'});
+  if(!pass){const a=$('#ax-again');a.addEventListener('click',e=>{e.preventDefault();exam()})}});
+ scrollTo(0,0);
+}
+let dl=null;ARDOISE.host('downloads').then(n=>{dl=n});
+function cert(sc){
+ const W=1600,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),t=TR(),FD=getComputedStyle(document.documentElement).getPropertyValue('--f-display').trim(),FT=getComputedStyle(document.documentElement).getPropertyValue('--f-text').trim();
+ x.fillStyle='#07110c';x.fillRect(0,0,W,H);x.strokeStyle='rgba(60,207,128,.5)';x.lineWidth=3;x.strokeRect(50,50,W-100,H-100);
+ x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=4;x.beginPath();x.arc(W-60,H-60,420,0,7);x.stroke();x.beginPath();x.arc(W-60,H-60,160,0,7);x.stroke();
+ x.fillStyle='#3ccf80';x.font=`600 30px ${FT}`;x.fillText('ARDOISE ACADEMY',120,170);
+ x.fillStyle='#fff';x.font=`700 96px ${FD}`;x.fillText('COMPLETION RECORD',120,290);
+ x.fillStyle='rgba(255,255,255,.75)';x.font=`400 34px ${FT}`;x.fillText('Football analysis: reading the game and what it changes on the job',120,360);
+ const nm=(S.name||'').trim()||'—';let sz=120;do{x.font=`700 ${sz}px ${FD}`;sz-=4}while(x.measureText(nm.toUpperCase()).width>W-240&&sz>40);x.fillStyle='#fff';x.fillText(nm.toUpperCase(),120,540);
+ x.fillStyle='rgba(255,255,255,.8)';x.font=`400 32px ${FT}`;
+ x.fillText(`${LESSONS.filter(l=>S.done[l.id]).length} of ${LESSONS.length} lessons completed · final check ${sc}/15 · track: ${t.n}`,120,620);
+ x.fillText(`Date: ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`,120,670);
+ x.fillStyle='rgba(255,255,255,.5)';x.font=`400 24px ${FT}`;x.fillText('Self-assessed learning record from the Ardoise app. It is not a coaching licence or an accredited qualification.',120,880);
+ c.toBlob(async b=>{const name=`ardoise-academy-${(nm.replace(/[^\w]+/g,'-')||'record').toLowerCase()}.png`;if(dl){try{await dl.save({filename:name,data:b});return}catch(e){/* repli */}}const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)},'image/png');
+}
+
+/* ---------- events and routing ---------- */
+ROOT.addEventListener('click',e=>{
+ const tr=e.target.closest('[data-tr]');if(tr){S.track=tr.dataset.tr;save();home();return}
+ const tl=e.target.closest('[data-tl]');if(tl){const ev=ACAD.timeline[+tl.dataset.tl];tryIt(ev.iv?{h:'#coach',iv:ev.iv}:{h:ev.h});return}
+ if(e.target.closest('#ac-go')){const nx=nextLesson();go(nx?'#academy-'+nx:'#academy-exam')}
+});
+function show(){const p=ARDOISE.param('academy');if(p==='exam')exam();else if(BY[p])lesson(p);else home()}
+addEventListener('ardoise:route',e=>{if(e.detail.app==='academy')show()});
+if(!ROOT.hidden)show();else home();
+ARDOISE.academy={lessons:LESSONS.map(l=>({id:l.id,t:l.t,m:l.m.n}))};
+}
+</script>
 <script>/* Palette de commandes (Ctrl K / ⌘ K) : aller partout en trois frappes, y compris « 352 v 4231 ». */
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6857,7 +7782,8 @@ const fk=s=>{const k=s.replace(/[^0-9a-z]/gi,'').toLowerCase();return F.find(f=>
 function items(){
  const I=[
   {g:'Go to',t:'Home',h:'#home'},{g:'Go to',t:'Forecasts',h:'#matchday',k:'predictions table probabilities'},{g:'Go to',t:'Tactics',h:'#coach',k:'formation counter plan'},
-  {g:'Go to',t:'Movement lab',h:'#lab',k:'animation roles runs'},{g:'Go to',t:'Studio',h:'#studio',k:'content slides video'},
+  {g:'Go to',t:'Movement lab',h:'#lab',k:'animation roles runs'},{g:'Go to',t:'Studio',h:'#studio',k:'content slides video'},{g:'Go to',t:'Academy',h:'#academy',k:'learn course lessons analyst coach manager'},
+  {g:'Tool',t:'Innovation lab',run:()=>{go('#coach');setTimeout(()=>{const t=document.getElementById('innov');if(t)t.scrollIntoView()},120)},k:'roles innovations inverted full-back false 9 press'},
   {g:'3D',t:'Movement in the 3D stadium',run:()=>click('#lab','#app-lab [data-view3d=on]'),k:'three stadium camera'},
   {g:'3D',t:'Player’s-eye camera',run:()=>{click('#lab','#app-lab [data-view3d=on]');setTimeout(()=>{const b=document.querySelector('#app-lab [data-cam=pov]');if(b)b.click()},200)},k:'pov first person'},
   {g:'3D',t:'Overload terrain',run:()=>click('#coach','#app-coach [data-terrain=on]'),k:'zones columns tactics'},
@@ -6868,6 +7794,9 @@ function items(){
  DATA.forEach(L=>{I.push({g:'League',t:L.name,h:'#matchday-'+L.key});(L.teams||[]).forEach(t=>I.push({g:'Club',t:t.name,s:L.name,h:'#matchday-'+L.key,k:t.full+' '+t.abbr}))});
  F.forEach(f=>I.push({g:'System',t:f.n,s:'Tactics',h:'#coach-'+f.k+'-442'}));
  SITS.forEach((s,i)=>I.push({g:'Situation',t:s.n,s:'Movement',run:()=>{go('#lab');setTimeout(()=>{const b=document.querySelector(`#app-lab #sits [data-id="s${i}"]`);if(b)b.click()},90)}}));
+ INNOV.list.forEach(m=>I.push({g:'Innovation',t:m.n,s:'Tactics',k:m.tag+' '+INNOV.cat[m.cat],run:()=>{go('#coach');setTimeout(()=>ARDOISE.innov&&ARDOISE.innov(m.k),120)}}));
+ ACAD.modules.forEach((m,mi)=>m.lessons.forEach(l=>I.push({g:'Lesson',t:l.t,s:`Academy · ${m.n}`,k:l.key.join(' '),h:'#academy-'+l.id})));
+ I.push({g:'Academy',t:'Final check',h:'#academy-exam',k:'exam quiz test certificate'});
  document.querySelectorAll('#app-studio #tp [data-t]').forEach(b=>I.push({g:'Template',t:b.textContent.trim().split('\n')[0],s:'Studio',run:()=>click('#studio',`#app-studio #tp [data-t="${b.dataset.t}"]`)}));
  return I;
 }
@@ -6913,7 +7842,7 @@ if(/Mac|iPhone|iPad/.test(navigator.platform||''))document.querySelectorAll('kbd
   document.querySelectorAll('.topnav a[data-app]').forEach(a=>{if(a.dataset.app===r.app)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.dispatchEvent(new CustomEvent('ardoise:route',{detail:r}));
   if(prev!==r.app){window.scrollTo(0,0);prev=r.app}
-  document.title=r.app==='home'?'Ardoise':`Ardoise · ${{matchday:'Forecasts',coach:'Tactics',lab:'Movement',studio:'Studio'}[r.app]}`};
+  document.title=r.app==='home'?'Ardoise':`Ardoise · ${{matchday:'Forecasts',coach:'Tactics',lab:'Movement',studio:'Studio',academy:'Academy'}[r.app]}`};
  const rm=matchMedia('(prefers-reduced-motion: reduce)');
  addEventListener('hashchange',()=>{if(document.startViewTransition&&!rm.matches)document.startViewTransition(show);else show()});show();
 }

@@ -10,7 +10,8 @@ const fk=s=>{const k=s.replace(/[^0-9a-z]/gi,'').toLowerCase();return F.find(f=>
 function items(){
  const I=[
   {g:'Go to',t:'Home',h:'#home'},{g:'Go to',t:'Forecasts',h:'#matchday',k:'predictions table probabilities'},{g:'Go to',t:'Tactics',h:'#coach',k:'formation counter plan'},
-  {g:'Go to',t:'Movement lab',h:'#lab',k:'animation roles runs'},{g:'Go to',t:'Studio',h:'#studio',k:'content slides video'},
+  {g:'Go to',t:'Movement lab',h:'#lab',k:'animation roles runs'},{g:'Go to',t:'Studio',h:'#studio',k:'content slides video'},{g:'Go to',t:'Academy',h:'#academy',k:'learn course lessons analyst coach manager'},
+  {g:'Tool',t:'Innovation lab',run:()=>{go('#coach');setTimeout(()=>{const t=document.getElementById('innov');if(t)t.scrollIntoView()},120)},k:'roles innovations inverted full-back false 9 press'},
   {g:'3D',t:'Movement in the 3D stadium',run:()=>click('#lab','#app-lab [data-view3d=on]'),k:'three stadium camera'},
   {g:'3D',t:'Player’s-eye camera',run:()=>{click('#lab','#app-lab [data-view3d=on]');setTimeout(()=>{const b=document.querySelector('#app-lab [data-cam=pov]');if(b)b.click()},200)},k:'pov first person'},
   {g:'3D',t:'Overload terrain',run:()=>click('#coach','#app-coach [data-terrain=on]'),k:'zones columns tactics'},
@@ -21,6 +22,9 @@ function items(){
  DATA.forEach(L=>{I.push({g:'League',t:L.name,h:'#matchday-'+L.key});(L.teams||[]).forEach(t=>I.push({g:'Club',t:t.name,s:L.name,h:'#matchday-'+L.key,k:t.full+' '+t.abbr}))});
  F.forEach(f=>I.push({g:'System',t:f.n,s:'Tactics',h:'#coach-'+f.k+'-442'}));
  SITS.forEach((s,i)=>I.push({g:'Situation',t:s.n,s:'Movement',run:()=>{go('#lab');setTimeout(()=>{const b=document.querySelector(`#app-lab #sits [data-id="s${i}"]`);if(b)b.click()},90)}}));
+ INNOV.list.forEach(m=>I.push({g:'Innovation',t:m.n,s:'Tactics',k:m.tag+' '+INNOV.cat[m.cat],run:()=>{go('#coach');setTimeout(()=>ARDOISE.innov&&ARDOISE.innov(m.k),120)}}));
+ ACAD.modules.forEach((m,mi)=>m.lessons.forEach(l=>I.push({g:'Lesson',t:l.t,s:`Academy · ${m.n}`,k:l.key.join(' '),h:'#academy-'+l.id})));
+ I.push({g:'Academy',t:'Final check',h:'#academy-exam',k:'exam quiz test certificate'});
  document.querySelectorAll('#app-studio #tp [data-t]').forEach(b=>I.push({g:'Template',t:b.textContent.trim().split('\n')[0],s:'Studio',run:()=>click('#studio',`#app-studio #tp [data-t="${b.dataset.t}"]`)}));
  return I;
 }

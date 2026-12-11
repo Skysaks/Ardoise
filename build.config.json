@@ -12,7 +12,7 @@
         "ready": "#app-home h1",
         "flows": [
           {
-            "name": "les quatre outils s'ouvrent depuis la barre",
+            "name": "les cinq outils s'ouvrent depuis la barre",
             "steps": [
               {
                 "click": ".topnav [data-app=matchday]",
@@ -29,6 +29,10 @@
               {
                 "click": ".topnav [data-app=studio]",
                 "see": "#app-studio #cv"
+              },
+              {
+                "click": ".topnav [data-app=academy]",
+                "see": "#app-academy .amod"
               }
             ]
           },
@@ -109,6 +113,46 @@
                 ]
               }
             ]
+          },
+          {
+            "name": "académie : ouvrir une leçon et répondre au quiz",
+            "steps": [
+              {
+                "click": ".topnav [data-app=academy]",
+                "see": "#app-academy .amod"
+              },
+              {
+                "click": "#app-academy .amod li a",
+                "see": "#app-academy #aq"
+              },
+              {
+                "click": "#app-academy #aq .aqq button",
+                "see": "#app-academy #aq .ex"
+              }
+            ]
+          },
+          {
+            "name": "labo d'innovation : mesurer puis appliquer un rôle",
+            "steps": [
+              {
+                "click": ".topnav [data-app=coach]",
+                "see": "#app-coach #lines li"
+              },
+              {
+                "click": "#app-coach [data-iv=ifb]",
+                "text": [
+                  "#app-coach #ivc",
+                  "Inverted full-back"
+                ]
+              },
+              {
+                "click": "#app-coach #iv-apply",
+                "text": [
+                  "#app-coach #iv-msg",
+                  "Applied"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -154,6 +198,24 @@
               {
                 "click": "#app-coach [data-terrain=on]",
                 "wait": 3000
+              }
+            ]
+          },
+          {
+            "file": "tactique-innovations.png",
+            "height": 1100,
+            "steps": [
+              {
+                "eval": "location.hash='coach-433-442'",
+                "wait": 1500
+              },
+              {
+                "click": "#app-coach [data-iv=hybrid]",
+                "wait": 500
+              },
+              {
+                "eval": "document.getElementById('innov').scrollIntoView()",
+                "wait": 600
               }
             ]
           },
@@ -205,6 +267,25 @@
               {
                 "eval": "const i=document.getElementById('pal-q');i.value='352 v 4231';i.dispatchEvent(new Event('input'))",
                 "wait": 400
+              }
+            ]
+          },
+          {
+            "file": "academie.png",
+            "steps": [
+              {
+                "eval": "location.hash='academy'",
+                "wait": 1500
+              }
+            ]
+          },
+          {
+            "file": "academie-lecon.png",
+            "height": 1100,
+            "steps": [
+              {
+                "eval": "location.hash='academy-fullbacks'",
+                "wait": 1500
               }
             ]
           }

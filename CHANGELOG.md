@@ -2,6 +2,20 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [2.1.0] — 2026-12-11
+
+### Ajouté
+
+- **Académie** : trois parcours (analyste, entraîneur, manager) avec livrables et chemin d’accès, 8 modules, 24 leçons avec figure, conséquences par métier, lien vers l’outil et quiz ; frise de 14 innovations tactiques ; contrôle final de 15 questions et relevé de fin de parcours.
+- **Labo d’innovation** en tactique : 18 innovations de rôle et d’équipe, combinables par trois, mesurées avant / après par le modèle structurel, avec fiches de conséquences et application au tableau.
+- **Sept systèmes** : 4-3-2-1, 4-4-1-1, 4-2-2-2, 3-4-1-2, 3-1-4-2, et les historiques 2-3-5 et 4-2-4 (1958), avec leurs conseils pour les contrer.
+- Palette : leçons, innovations et contrôle final.
+
+### Modifié
+
+- Un gardien qui sort de son but compte désormais dans les zones du modèle structurel.
+- Accueil et navigation à cinq outils.
+
 ## [2.0.0] — 2026-12-11
 
 Première version publiée du dépôt. Elle réunit et refond quatre outils construits séparément (Matchday Intelligence, Coach’s Room, Movement Lab, Content Studio).

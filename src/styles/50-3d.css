@@ -44,7 +44,7 @@ canvas.a3d:active{cursor:grabbing}
 #app-home .nowc .big{font:700 40px/1 var(--f-display);color:var(--g)}
 #app-home .nowc .mut{color:var(--mut);font-size:13px}
 #app-home .nowc .cl{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:13px}
-#app-home .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#app-home .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 #app-home .tool{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--deep);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
 #app-home .tool:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
 #app-home .tool.hi{background:#3ccf80;color:#05170c}
@@ -52,7 +52,7 @@ canvas.a3d:active{cursor:grabbing}
 #app-home .hs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:clamp(28px,4vw,56px) 0 0}
 #app-home .hs h2{font:700 24px var(--f-display);text-transform:uppercase;margin:0 0 6px}#app-home .hs p{margin:0;color:var(--mut)}
 #app-home .foot{color:var(--mut);font-size:14px;padding:28px 0 48px}
-@media(max-width:1000px){#app-home .now{grid-template-columns:repeat(2,minmax(0,1fr))}#app-home .flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){#app-home .now{grid-template-columns:repeat(2,minmax(0,1fr))}#app-home .flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#app-home .now,#app-home .flow,#app-home .hs{grid-template-columns:1fr}#app-home .hero{min-height:88svh}}
 
 /* Prévisions : import, auto-évaluation, forme */
