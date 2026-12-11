@@ -48,7 +48,7 @@ var ACAD = {
           'Beware the score. A team that wins is described as well organised, a team that loses as disorganised, often from the same footage. Judge the process (chances created, structure held), then the result.'],
         key: ['Watch off the ball, unit by unit', 'Separate observation from interpretation', 'Judge process before outcome'],
         job: { analyst: 'Live, note one unit per half; after the match, verify every claim with at least two clips.', coach: 'Ask for evidence before changing a session because of one bad half.', manager: 'Do not let the score write the debrief; ask what you would say had the late goal not gone in.' },
-        try: { l: 'Watch the runs in the 3D stadium', h: '#lab-433-442' },
+        try: { l: 'Tag a match in the notebook', h: '#notes' },
         quiz: [
           { q: 'Which part of a match usually shows the planned structure most clearly?', o: ['The last ten minutes', 'The first fifteen minutes', 'Stoppage time', 'The goals'], a: 1, e: 'Before goals and fatigue change things, teams play their plan.' },
           { q: 'Your team lost 1–0 to a deflected late goal after creating more chances. What does outcome bias push you to do?', o: ['Review the chances created', 'Call the plan a failure', 'Check the shot quality', 'Separate process and result'], a: 1, e: 'Outcome bias judges the decision by the result. The process may have been sound.' }] }

@@ -490,7 +490,7 @@ canvas.a3d:active{cursor:grabbing}
 #app-home .nowc .big{font:700 40px/1 var(--f-display);color:var(--g)}
 #app-home .nowc .mut{color:var(--mut);font-size:13px}
 #app-home .nowc .cl{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:13px}
-#app-home .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#app-home .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #app-home .tool{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:18px;background:var(--deep);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s}
 #app-home .tool:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
 #app-home .tool.hi{background:#3ccf80;color:#05170c}
@@ -675,13 +675,84 @@ canvas.a3d:active{cursor:grabbing}
 #app-academy .gl dt{font-weight:700}#app-academy .gl dd{margin:2px 0 0;color:var(--mut);font-size:14px}
 @media(max-width:900px){#app-academy .ado{grid-template-columns:1fr}#app-academy .acase .cg{grid-template-columns:1fr}#app-academy .gl dl{grid-template-columns:1fr}}
 #app-academy .opts button.mid{border-color:#e0a400;background:color-mix(in oklab,#e0a400 14%,var(--bg))}
+/* Carnet de match */
+#app-notes .in{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+#app-notes .band{padding:clamp(24px,4vw,48px) 0}
+#app-notes .nbh{background:linear-gradient(160deg,#07110c,#0d4a2e 130%);color:#fff;padding:clamp(40px,6vw,84px) 0 clamp(28px,4vw,48px)}
+#app-notes .kick{font:600 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#3ccf80;margin:0 0 14px}
+#app-notes h1{font:700 clamp(38px,5.6vw,76px)/.95 var(--f-display);text-transform:uppercase;margin:0;max-width:18ch}
+#app-notes .sub{font-size:clamp(17px,1.7vw,20px);opacity:.85;max-width:62ch;margin:18px 0 0}
+#app-notes h2{font:700 clamp(24px,2.6vw,32px) var(--f-display);text-transform:uppercase;margin:0 0 12px}
+#app-notes h3{font:700 18px var(--f-display);text-transform:uppercase;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#app-notes .btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:650 14px var(--f-text);text-decoration:none;cursor:pointer}
+#app-notes .btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}
+#app-notes kbd{font:600 10px var(--f-mono);padding:1px 5px;border-radius:5px;background:rgba(127,127,127,.18);margin-left:4px}
+#app-notes .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#app-notes .mut{color:var(--mut);font-size:13px}
+#app-notes .nbset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+#app-notes .nbform{background:var(--card);border-radius:20px;padding:22px;display:grid;gap:12px}
+#app-notes .nbform label{display:grid;gap:4px;font-weight:600;font-size:14px}
+#app-notes .nbform input,#app-notes .nbform select,#app-notes .nbnote input{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:500 16px var(--f-text)}
+#app-notes .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#app-notes .nblist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+#app-notes .nblist li{display:flex;gap:6px}
+#app-notes .nblist button[data-open]{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;font:inherit}
+#app-notes .nblist button[data-open]:hover{border-color:var(--g)}
+#app-notes .nblist span{font-size:13px;color:var(--mut)}
+#app-notes .nblist .del{width:40px;border-radius:12px;border:1px solid var(--rule);background:var(--bg);color:var(--mut);cursor:pointer;font-size:20px}
+#app-notes .imp{margin-bottom:18px}
+#app-notes .nbhow ol{padding-left:18px;margin:0 0 8px}#app-notes .nbhow a{color:var(--g);font-weight:650}
+#app-notes .nbwarn{background:#fde2df;color:#7a1d12;padding:10px 14px;border-radius:10px;grid-column:1/-1}
+#app-notes .nbtop{position:sticky;top:60px;z-index:5;background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule)}
+#app-notes .nbtop .in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+#app-notes .nbscore{display:flex;align-items:center;gap:12px;font:700 22px var(--f-display);text-transform:uppercase}
+#app-notes .nbscore span{font-size:30px;font-variant-numeric:tabular-nums;padding:0 6px;border-radius:8px;background:var(--deep);color:#fff}
+#app-notes .nbclock{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+#app-notes .nbclock span{font:600 26px var(--f-mono);font-variant-numeric:tabular-nums}
+#app-notes .nbclock em{font-style:normal;color:var(--mut);font-size:13px}
+#app-notes .nbtabs{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:var(--card)}
+#app-notes .nbtabs button{min-height:36px;padding:0 14px;border-radius:9px;border:0;background:transparent;color:var(--mut);font:650 14px var(--f-text);cursor:pointer}
+#app-notes .nbtabs button[aria-pressed=true]{background:var(--deep);color:#fff}
+#app-notes .nbflash{min-height:24px;margin:0 0 10px;font:600 14px var(--f-mono);color:var(--g);opacity:0}
+#app-notes .nbflash.on{animation:nbf 2.2s ease}
+@keyframes nbf{0%{opacity:0;transform:translateY(4px)}10%,70%{opacity:1;transform:none}100%{opacity:0}}
+#app-notes .nbpads{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#app-notes .nbpad{border-radius:20px;padding:16px;background:var(--card);border-top:5px solid var(--g)}
+#app-notes .nbpad.th{border-top-color:#4f78ff}
+#app-notes .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+#app-notes .grp>span{width:100%;font:600 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+#app-notes .grp button{min-height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 14px var(--f-text);cursor:pointer;transition:transform .08s,border-color .15s}
+#app-notes .grp button:hover{border-color:var(--g)}#app-notes .nbpad.th .grp button:hover{border-color:#4f78ff}
+#app-notes .grp button:active{transform:scale(.96)}
+#app-notes .nbnote{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0}
+#app-notes .nbnote input{flex:1;min-width:240px}
+#app-notes .nbside{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;margin-top:10px}
+#app-notes .nbmom{display:block;width:100%;height:auto;background:var(--card);border-radius:12px}
+#app-notes .nbt{width:100%;border-collapse:collapse;font-size:14px}
+#app-notes .nbt th,#app-notes .nbt td{padding:6px 4px;border-bottom:1px solid var(--rule);text-align:center;font-variant-numeric:tabular-nums}
+#app-notes .nbt tbody th{font-weight:500;color:var(--mut)}
+#app-notes .nbev{list-style:none;margin:0;padding:0;font-size:14px}#app-notes .nbev li{padding:5px 0;border-bottom:1px solid var(--rule)}
+#app-notes .lnk{border:0;background:none;color:var(--g);font:650 13px var(--f-text);cursor:pointer;text-transform:none}
+#app-notes .nbrep{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:start}
+#app-notes .nbmain ul{padding-left:18px;margin:0 0 22px}#app-notes .nbmain li{margin:5px 0;font-size:16px}
+#app-notes .nbht{background:var(--deep);color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:24px}
+#app-notes .nbht ol{margin:10px 0;padding-left:20px}#app-notes .nbht .mut{color:rgba(255,255,255,.7)}#app-notes .nbht a{color:#3ccf80}
+#app-notes .nbnotes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#app-notes .nbaside{display:grid;gap:12px;position:sticky;top:130px}
+#app-notes .nbadv{margin:0;padding-left:18px}#app-notes .nbadv li{margin-bottom:12px}#app-notes .nbadv p{margin:0}
+#app-notes .nbadv .acts{margin-top:6px}
+@media(max-width:1000px){#app-notes .nbset,#app-notes .nbrep{grid-template-columns:1fr}#app-notes .nbside{grid-template-columns:1fr}#app-notes .nbaside{position:static}}
+@media(max-width:700px){#app-notes .nbpads,#app-notes .nbnotes,#app-notes .row2{grid-template-columns:1fr}#app-notes .nbclock{margin-left:0}#app-notes .nbtop{top:100px}}
+#app-notes .seg{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:var(--card)}
+#app-notes .seg button{min-height:38px;padding:0 12px;border-radius:9px;border:0;background:transparent;color:var(--mut);font:600 14px var(--f-text);cursor:pointer}
+#app-notes .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 </style>
 </head>
 <body>
 
 <nav class="topnav" aria-label="Ardoise">
  <a class="mark" href="#home" data-app="home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#0d4a2e"/><path d="M6 17c3-7 9-9 14-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="8" r="2.2" fill="#3ccf80"/></svg>Ardoise</a>
- <div class="tabs"><a href="#matchday" data-app="matchday">Forecasts</a><a href="#coach" data-app="coach">Tactics</a><a href="#lab" data-app="lab">Movement</a><a href="#studio" data-app="studio">Studio</a><a href="#academy" data-app="academy">Academy</a></div>
+ <div class="tabs"><a href="#matchday" data-app="matchday">Forecasts</a><a href="#coach" data-app="coach">Tactics</a><a href="#lab" data-app="lab">Movement</a><a href="#studio" data-app="studio">Studio</a><a href="#notes" data-app="notes">Notebook</a><a href="#academy" data-app="academy">Academy</a></div>
  <button class="kbtn" id="pal-btn" type="button" aria-label="Search everything"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd class="mk">Ctrl K</kbd></button>
 </nav>
 <main>
@@ -691,7 +762,7 @@ canvas.a3d:active{cursor:grabbing}
   <div class="hero-in">
    <p class="kick">Football intelligence, in 3D</p>
    <h1>Read the game, plan it, show it.</h1>
-   <p class="hl">Five tools on one slate. Forecasts from 10,000 simulated seasons, a tactics room with an innovation lab, a 3D movement lab, a content studio, and an academy to learn the trade.</p>
+   <p class="hl">Six tools on one slate. Forecasts from 10,000 simulated seasons, a tactics room with an innovation lab, a 3D movement lab, a content studio, a match notebook for live analysis, and an academy to learn the trade.</p>
    <div class="hero-act"><a class="cta" href="#lab">Open the 3D lab</a><button class="cta ghost" type="button" id="hero-k">Search everything <kbd class="mk">Ctrl K</kbd></button></div>
    <p class="hero-cap" id="hero-cap">Live: build-up under pressure, 4-3-3 against 4-4-2</p>
   </div>
@@ -703,6 +774,7 @@ canvas.a3d:active{cursor:grabbing}
    <a class="tool" href="#coach"><b>Tactics</b><span>Nineteen systems, an innovation lab for roles and pressing, overloads in a 3D terrain, game plans and the training week.</span><i>Open →</i></a>
    <a class="tool" href="#lab"><b>Movement</b><span>Twenty-four roles across eight situations, in 2D or in a floodlit 3D stadium, down to a player's eye view.</span><i>Open →</i></a>
    <a class="tool" href="#studio"><b>Studio</b><span>Eighteen templates, 3D scenes included: slides, carousels and videos with the words to post.</span><i>Open →</i></a>
+   <a class="tool" href="#notes"><b>Notebook</b><span>Tag a match live in one click per event, watch the momentum, get the report by moment, half-time points and a share card.</span><i>Open →</i></a>
    <a class="tool hi" href="#academy"><b>Academy</b><span>Twelve modules, 36 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.</span><i>Learn →</i></a>
   </div>
   <div class="hs">
@@ -1011,6 +1083,7 @@ canvas.a3d:active{cursor:grabbing}
  <p>Settings and imported situations are kept in this browser only.</p>
 </div></footer>
 </section>
+<section id="app-notes" class="app" hidden></section>
 <section id="app-academy" class="app" hidden></section>
 </main>
 <dialog id="palette" aria-label="Search everything"><div class="pal">
@@ -1020,7 +1093,7 @@ canvas.a3d:active{cursor:grabbing}
 </div></dialog>
 <script>/* Ardoise shell: shared helpers available to every app before it starts. */
 window.ARDOISE={
- apps:['home','matchday','coach','lab','studio','academy'],
+ apps:['home','matchday','coach','lab','studio','notes','academy'],
  route(){const m=(location.hash||'').match(/^#([a-z]+)(?:-(.+))?$/);return m&&this.apps.includes(m[1])?{app:m[1],param:m[2]||''}:{app:'home',param:''}},
  param(app){const r=this.route();return r.app===app?r.param:''},
  /* Capacités offertes par la page hôte quand l'outil est publié chez un hébergeur d'applications (téléchargements) ; rien hors ligne. */
@@ -6073,7 +6146,7 @@ var ACAD = {
           'Beware the score. A team that wins is described as well organised, a team that loses as disorganised, often from the same footage. Judge the process (chances created, structure held), then the result.'],
         key: ['Watch off the ball, unit by unit', 'Separate observation from interpretation', 'Judge process before outcome'],
         job: { analyst: 'Live, note one unit per half; after the match, verify every claim with at least two clips.', coach: 'Ask for evidence before changing a session because of one bad half.', manager: 'Do not let the score write the debrief; ask what you would say had the late goal not gone in.' },
-        try: { l: 'Watch the runs in the 3D stadium', h: '#lab-433-442' },
+        try: { l: 'Tag a match in the notebook', h: '#notes' },
         quiz: [
           { q: 'Which part of a match usually shows the planned structure most clearly?', o: ['The last ten minutes', 'The first fifteen minutes', 'Stoppage time', 'The goals'], a: 1, e: 'Before goals and fatigue change things, teams play their plan.' },
           { q: 'Your team lost 1–0 to a deflected late goal after creating more chances. What does outcome bias push you to do?', o: ['Review the chances created', 'Call the plan a failure', 'Check the shot quality', 'Separate process and result'], a: 1, e: 'Outcome bias judges the decision by the result. The process may have been sound.' }] }
@@ -8176,6 +8249,207 @@ if(!ROOT.hidden)show();else home();
 ARDOISE.academy={lessons:LESSONS.map(l=>({id:l.id,t:l.t,m:l.m.n}))};
 }
 </script>
+<script>/* Match notebook: tag a match live (or on video), see the picture build up, get a structured report,
+   suggestions tied to the Innovation lab and the Academy, and a shareable card. */
+{
+const ROOT=document.getElementById('app-notes');const $=s=>ROOT.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ardoise.carnet';
+const DB=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')||{matches:[],cur:null}}catch(e){return{matches:[],cur:null}}})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){/* stockage indisponible */}};
+const FK={};F.forEach(f=>FK[f.k]=f);
+const MECH={cutback:'Cut-back',cross:'Cross',through:'Through ball',combo:'Combination',counter:'Counter-attack',setpiece:'Set piece',solo:'Individual action'};
+const THIRD=['own third','middle third','final third'];
+const cur=()=>DB.matches.find(m=>m.id===DB.cur)||null;
+const name=(m,s)=>s==='us'?m.us:m.th;
+let tick=0,view='live';
+
+/* ---------- clock ---------- */
+const now=()=>Date.now();
+function elapsed(m){return m.clock.run?m.clock.acc+(now()-m.clock.since):m.clock.acc}
+function minute(m){return Math.floor(elapsed(m)/60000)+(m.clock.half===2?45:0)+1}
+function fmt(m){const e=elapsed(m)/1000,base=m.clock.half===2?45*60:0,t=base+e;return `${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`}
+function toggle(m){if(m.clock.run){m.clock.acc+=now()-m.clock.since;m.clock.run=false}else{m.clock.since=now();m.clock.run=true}save();live()}
+
+/* ---------- tags ---------- */
+function tag(s,k,d,z){const m=cur();if(!m)return;m.tags.push({h:m.clock.half,min:minute(m),s,k,d:d||'',z:z==null?null:z});save();live();flash(s,k,d,z)}
+function flash(s,k,d,z){const m=cur(),el=$('#nb-flash');if(!el)return;el.textContent=`${minute(m)}′ ${name(m,s)}: ${label({k,d,z})}`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
+function label(t){return t.k==='goal'?'Goal':t.k==='shot'?(t.d==='box'?'Shot in the box':'Shot from distance'):t.k==='chance'?`Chance (${MECH[t.d]||t.d})`:t.k==='regain'?`Regain in ${THIRD[t.z]}`:t.k==='corner'?'Corner':t.k==='fk'?'Free kick in range':t.k==='press'?(t.d==='won'?'Press won the ball':'Press played through'):t.k==='note'?(t.o==='int'?'Interpretation: ':'Observation: ')+t.d:t.k}
+
+/* ---------- figures ---------- */
+function stats(m,h){const T=m.tags.filter(t=>!h||t.h===h),c=(s,f)=>T.filter(t=>t.s===s&&f(t)).length,o={};
+ ['us','th'].forEach(s=>{o[s]={goals:c(s,t=>t.k==='goal'),shots:c(s,t=>t.k==='shot'||t.k==='goal'),box:c(s,t=>(t.k==='shot'&&t.d==='box')||t.k==='goal'),chances:c(s,t=>t.k==='chance'),mech:Object.fromEntries(Object.keys(MECH).map(k=>[k,c(s,t=>t.k==='chance'&&t.d===k)])),reg:[0,1,2].map(z=>c(s,t=>t.k==='regain'&&t.z===z)),corners:c(s,t=>t.k==='corner'),fk:c(s,t=>t.k==='fk'),pwon:c(s,t=>t.k==='press'&&t.d==='won'),pbroken:c(s,t=>t.k==='press'&&t.d==='broken')}});
+ return o}
+// Rules of thumb that turn counts into questions for the staff, each tied to a tool or a lesson.
+function advice(m){const S=stats(m),u=S.us,t=S.th,A=[],reg=x=>x.reg[0]+x.reg[1]+x.reg[2];
+ if(t.reg[2]>=4&&t.reg[2]>=reg(t)*.4)A.push({w:3,txt:`${m.th} won the ball ${t.reg[2]} times in your build-up third. Add a free man in build-up (pivot between the centre-backs, goalkeeper as an extra player) or go longer to break their press.`,iv:'salida',l:'buildup'});
+ if(t.mech.counter>=2)A.push({w:3,txt:`${t.mech.counter} of their chances came on the counter. Check your rest defence: how many players stay behind the ball when you attack?`,iv:'rest',l:'restdef'});
+ if(t.mech.cross>=3)A.push({w:2,txt:`${t.mech.cross} of their chances came from crosses. Review box defending and who blocks the crosser.`,l:'box'});
+ if(u.shots>=6&&u.box<u.shots/2)A.push({w:2,txt:`Only ${u.box} of your ${u.shots} shots came from inside the box. Look for higher-quality chances: runners into the half-spaces for cut-backs.`,iv:'cutback',l:'chances'});
+ if(u.reg[2]>=4)A.push({w:2,txt:`You regained the ball ${u.reg[2]} times in their third. The press works: keep its trigger and make sure the next pass goes forward.`,l:'triggers'});
+ if(u.pbroken>=3&&u.pbroken>u.pwon)A.push({w:3,txt:`Your press was played through ${u.pbroken} times for ${u.pwon} regains. Either fix the trigger and the cover behind the first presser, or drop into a compact mid-block.`,iv:'midblock',l:'blocks'});
+ if(t.mech.setpiece+t.corners>=6||t.mech.setpiece>=2)A.push({w:2,txt:`They created ${t.mech.setpiece} chance${t.mech.setpiece===1?'':'s'} from set pieces and won ${t.corners} corners. Review marking roles and the second ball.`,l:'box'});
+ if(u.corners>=5&&!u.mech.setpiece)A.push({w:1,txt:`${u.corners} corners, no chance from them. A set-piece routine is worth rehearsing this week.`,l:'corners'});
+ if(u.chances&&u.mech.cross>=u.chances*.6&&u.chances>=4)A.push({w:1,txt:`Most of your chances (${u.mech.cross} of ${u.chances}) came from crosses: predictable against a deep block. Try overloading one side to isolate a winger.`,iv:'oi',l:'chances'});
+ if(!A.length)A.push({w:0,txt:'No strong pattern yet. Keep tagging: rules of thumb need a few events per category before they say anything.'});
+ return A.sort((a,b)=>b.w-a.w)}
+
+/* ---------- views ---------- */
+function setup(){
+ const opt=k=>F.map(f=>`<option value="${f.k}"${f.k===k?' selected':''}>${esc(f.n)}</option>`).join('');
+ ROOT.innerHTML=`<header class="nbh"><div class="in"><p class="kick">Match notebook</p><h1>Tag the match. Read the pattern. Brief the staff.</h1>
+  <p class="sub">One click per event, live or on video. The notebook counts, draws the momentum, drafts the report by moment and suggests where to look in the Innovation lab and the Academy.</p></div></header>
+ <section class="band"><div class="in nbset">
+  <form id="nb-new" class="nbform"><h2>New match</h2>
+   <div class="row2"><label>Your team<input name="us" maxlength="30" placeholder="Us"></label><label>Opponent<input name="th" maxlength="30" placeholder="Opponent"></label></div>
+   <div class="row2"><label>Your system<select name="su">${opt('433')}</select></label><label>Their system<select name="st">${opt('442')}</select></label></div>
+   <label>Competition or note<input name="note" maxlength="60" placeholder="League, matchday, video or live"></label>
+   <div class="acts"><button class="btn pri" type="submit">Start tagging</button><button class="btn" type="button" id="nb-demo">Open a demo match</button></div>
+   <p class="mut">The demo is invented data, there to explore the report.</p></form>
+  <div><h2>Your matches</h2>${DB.matches.length?`<ul class="nblist">${DB.matches.slice().reverse().map(m=>{const S=stats(m);return `<li><button type="button" data-open="${m.id}"><b>${esc(m.us)} ${S.us.goals}–${S.th.goals} ${esc(m.th)}</b><span>${esc(m.date)}${m.note?' · '+esc(m.note):''} · ${m.tags.length} events${m.demo?' · demo':''}</span></button><button type="button" class="del" data-del="${m.id}" aria-label="Delete this match">×</button></li>`}).join('')}</ul>`:'<p class="mut">None yet. Your matches stay in this browser; export them as JSON to keep a copy.</p>'}
+   <label class="btn imp">Import a match (JSON)<input type="file" accept="application/json" id="nb-imp" hidden></label>
+   <div class="nbhow"><h3>How to use it</h3><ol><li>Start the clock at kick-off (space bar).</li><li>One click per event: the team, the action, the zone.</li><li>Add short notes: mark each as observation or interpretation.</li><li>At half-time, open the report: three points for the dressing room.</li></ol><p><a href="#academy-watching">Lesson: watching like an analyst →</a></p></div></div>
+ </div></section>`;
+ $('#nb-new').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const m={id:'m'+now(),us:f.get('us').trim()||'Us',th:f.get('th').trim()||'Opponent',su:f.get('su'),st:f.get('st'),note:f.get('note').trim(),date:new Date().toISOString().slice(0,10),clock:{half:1,acc:0,run:false,since:0},tags:[]};DB.matches.push(m);DB.cur=m.id;save();view='live';live()});
+ $('#nb-demo').addEventListener('click',openDemo);
+ $('#nb-imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const m=JSON.parse(await f.text());if(!m||!Array.isArray(m.tags)||!m.us||!m.th)throw 0;m.id='m'+now();m.tags=m.tags.filter(t=>t&&['us','th'].includes(t.s)&&typeof t.k==='string').map(t=>({h:t.h===2?2:1,min:Math.max(1,Math.min(130,+t.min||1)),s:t.s,k:String(t.k).slice(0,12),d:String(t.d||'').slice(0,280),z:t.z==null?null:Math.max(0,Math.min(2,+t.z)),o:t.o==='int'?'int':t.o==='obs'?'obs':undefined}));m.clock={half:1,acc:0,run:false,since:0};m.su=FK[m.su]?m.su:'433';m.st=FK[m.st]?m.st:'442';m.us=String(m.us).slice(0,30);m.th=String(m.th).slice(0,30);m.note=String(m.note||'').slice(0,60);m.date=String(m.date||'').slice(0,10);DB.matches.push(m);DB.cur=m.id;save();view='report';report()}catch(_){alertBox('This file is not a notebook export.')}});
+}
+function alertBox(t){const p=document.createElement('p');p.className='nbwarn';p.textContent=t;ROOT.querySelector('.nbset').prepend(p);setTimeout(()=>p.remove(),4000)}
+function pad(s){const m=cur(),k={us:['1','2','3','q','w'],th:['7','8','9','p','o']}[s];
+ return `<div class="nbpad ${s}"><h3>${esc(name(m,s))}</h3>
+  <div class="grp"><span>Finishing</span><button data-t="${s}|goal">Goal</button><button data-t="${s}|shot|box">Shot in box <kbd>${k[3]}</kbd></button><button data-t="${s}|shot|out">Shot from distance <kbd>${k[4]}</kbd></button></div>
+  <div class="grp"><span>Chance from</span>${Object.entries(MECH).map(([x,l])=>`<button data-t="${s}|chance|${x}">${l}</button>`).join('')}</div>
+  <div class="grp"><span>Regain in</span>${THIRD.map((l,z)=>`<button data-t="${s}|regain||${z}">${l.replace(' third','')} <kbd>${k[z]}</kbd></button>`).join('')}</div>
+  <div class="grp"><span>Set pieces</span><button data-t="${s}|corner">Corner</button><button data-t="${s}|fk">Free kick in range</button></div>
+  <div class="grp"><span>Their press…</span><button data-t="${s}|press|won">won the ball</button><button data-t="${s}|press|broken">was played through</button></div>
+ </div>`.replace('Their press…','Pressing by '+esc(name(m,s)))}
+function live(){
+ const m=cur();if(!m)return setup();if(view==='report')return report();
+ const S=stats(m);
+ ROOT.innerHTML=`<div class="nbtop"><div class="in">
+  <button class="btn" type="button" id="nb-back">← Matches</button>
+  <div class="nbscore"><b>${esc(m.us)}</b><span>${S.us.goals} – ${S.th.goals}</span><b>${esc(m.th)}</b></div>
+  <div class="nbclock"><span id="nb-time">${fmt(m)}</span><em>${m.clock.half===1?'1st half':'2nd half'}</em><button class="btn pri" type="button" id="nb-run">${m.clock.run?'Pause':'Start'} <kbd>space</kbd></button><button class="btn" type="button" id="nb-minus" aria-label="Minus one minute">−1′</button><button class="btn" type="button" id="nb-plus" aria-label="Plus one minute">+1′</button>${m.clock.half===1?'<button class="btn" type="button" id="nb-half">Half-time</button>':''}</div>
+  <div class="nbtabs"><button type="button" aria-pressed="true">Tag</button><button type="button" id="nb-rep" aria-pressed="false">Report</button></div>
+ </div></div>
+ <section class="band nblive"><div class="in">
+  <p class="nbflash" id="nb-flash" aria-live="polite"></p>
+  <div class="nbpads">${pad('us')}${pad('th')}</div>
+  <form class="nbnote" id="nb-note"><input name="t" maxlength="280" placeholder="Note (N): what you see, or what you think it means" autocomplete="off"><div class="seg" role="group" aria-label="Kind of note"><button type="button" data-o="obs" aria-pressed="true">Observation</button><button type="button" data-o="int" aria-pressed="false">Interpretation</button></div><button class="btn pri" type="submit">Add</button></form>
+  <div class="nbside">
+   <div><h3>Momentum</h3>${momentum(m)}<p class="mut">Each bar is five minutes: shots, chances, goals and regains in the final third, ${esc(m.us)} up, ${esc(m.th)} down.</p></div>
+   <div><h3>So far</h3>${table(S,m)}</div>
+   <div><h3>Last events <button class="lnk" type="button" id="nb-undo">Undo last <kbd>z</kbd></button></h3><ol class="nbev">${m.tags.slice(-8).reverse().map(t=>`<li><b>${t.min}′</b> ${esc(name(m,t.s))}: ${esc(label(t))}</li>`).join('')||'<li class="mut">Nothing tagged yet.</li>'}</ol></div>
+  </div>
+ </div></section>`;
+ let o='obs';
+ $('#nb-back').addEventListener('click',()=>{DB.cur=null;save();setup()});
+ $('#nb-run').addEventListener('click',()=>toggle(m));
+ $('#nb-minus').addEventListener('click',()=>{m.clock.acc=Math.max(0,m.clock.acc-60000);save();live()});
+ $('#nb-plus').addEventListener('click',()=>{m.clock.acc+=60000;save();live()});
+ const hb=$('#nb-half');if(hb)hb.addEventListener('click',()=>{m.clock={half:2,acc:0,run:false,since:0};save();view='report';report(1)});
+ $('#nb-rep').addEventListener('click',()=>{view='report';report()});
+ $('#nb-undo').addEventListener('click',()=>{m.tags.pop();save();live()});
+ ROOT.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{const [s,k,d,z]=b.dataset.t.split('|');tag(s,k,d,z===undefined||z===''?null:+z)}));
+ ROOT.querySelectorAll('#nb-note [data-o]').forEach(b=>b.addEventListener('click',()=>{o=b.dataset.o;ROOT.querySelectorAll('#nb-note [data-o]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+ $('#nb-note').addEventListener('submit',e=>{e.preventDefault();const v=e.target.t.value.trim();if(!v)return;m.tags.push({h:m.clock.half,min:minute(m),s:'us',k:'note',d:v,o});save();live()});
+}
+function momentum(m){const end=Math.max(90,...m.tags.map(t=>t.min)),bins=Math.ceil(end/5),v=Array.from({length:bins},()=>[0,0]);
+ m.tags.forEach(t=>{const w=t.k==='goal'?3:t.k==='chance'?2:t.k==='shot'?1:t.k==='regain'&&t.z===2?1:0;if(!w)return;const i=Math.min(bins-1,Math.floor((t.min-1)/5));v[i][t.s==='us'?0:1]+=w});
+ const mx=Math.max(3,...v.flat()),W=bins*10,H=64;let s=`<svg viewBox="0 0 ${W} ${H}" class="nbmom" role="img" aria-label="Momentum by five-minute block"><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="var(--rule)"/><line x1="${45/5*10}" x2="${45/5*10}" y1="0" y2="${H}" stroke="var(--mut)" stroke-dasharray="2 2"/>`;
+ v.forEach((p,i)=>{const a=p[0]/mx*(H/2-2),b=p[1]/mx*(H/2-2);if(a)s+=`<rect x="${i*10+1.5}" y="${H/2-a}" width="7" height="${a}" rx="1.5" fill="var(--g)"><title>${(i*5)+1}–${(i+1)*5}′: ${m.us} ${p[0]}</title></rect>`;if(b)s+=`<rect x="${i*10+1.5}" y="${H/2}" width="7" height="${b}" rx="1.5" fill="#4f78ff"><title>${(i*5)+1}–${(i+1)*5}′: ${m.th} ${p[1]}</title></rect>`});
+ return s+'</svg>'}
+function table(S,m){const r=(l,a,b)=>`<tr><td>${a}</td><th scope="row">${l}</th><td>${b}</td></tr>`;
+ return `<table class="nbt"><thead><tr><th>${esc(m.us)}</th><th></th><th>${esc(m.th)}</th></tr></thead><tbody>${r('Shots (in box)',`${S.us.shots} (${S.us.box})`,`${S.th.shots} (${S.th.box})`)}${r('Chances',S.us.chances,S.th.chances)}${r('Regains: own / mid / final',S.us.reg.join(' / '),S.th.reg.join(' / '))}${r('Corners',S.us.corners,S.th.corners)}${r('Press won / played through',`${S.us.pwon} / ${S.us.pbroken}`,`${S.th.pwon} / ${S.th.pbroken}`)}</tbody></table>`}
+
+function report(half){
+ const m=cur();if(!m)return setup();const S=stats(m,half),A=advice(m),U=S.us,T=S.th;
+ const mechs=x=>Object.entries(x.mech).filter(e=>e[1]).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`${MECH[k].toLowerCase()} ${n}`).join(', ')||'none tagged';
+ const notes=o=>m.tags.filter(t=>t.k==='note'&&(t.o||'obs')===o);
+ const sentences={
+  'How they play':[`System on paper: ${FK[m.st]?FK[m.st].n:m.st}.`,`Their chances came from: ${mechs(T)}.`,`They regained the ball ${T.reg[2]} times in your build-up third, ${T.reg[1]} in midfield and ${T.reg[0]} in their own third.`,T.pwon+T.pbroken?`Their press won the ball ${T.pwon} times and was played through ${T.pbroken} times.`:''],
+  'Where you hurt them':[`${U.shots} shots, ${U.box} from inside the box; ${U.chances} chances (${mechs(U)}).`,`You regained the ball ${U.reg[2]} times in their third.`,U.corners?`${U.corners} corners.`:''],
+  'Where they hurt you':[`${T.shots} shots against, ${T.box} from inside the box.`,T.mech.counter?`${T.mech.counter} chance${T.mech.counter===1?'':'s'} against on the counter.`:'',T.corners+T.fk?`${T.corners} corners and ${T.fk} free kicks in range against.`:'']};
+ ROOT.innerHTML=`<div class="nbtop"><div class="in">
+  <button class="btn" type="button" id="nb-back">← Matches</button>
+  <div class="nbscore"><b>${esc(m.us)}</b><span>${S.us.goals} – ${S.th.goals}</span><b>${esc(m.th)}</b></div>
+  <div class="nbclock"><em>${half?'First-half report':'Report'}${m.demo?' · demo data':''}</em></div>
+  <div class="nbtabs"><button type="button" id="nb-tag" aria-pressed="false">Tag</button><button type="button" aria-pressed="true">Report</button></div>
+ </div></div>
+ <section class="band"><div class="in nbrep">
+  <div class="nbmain">
+   ${half?`<div class="nbht"><b>Half-time: three points for the dressing room</b><ol>${A.slice(0,3).map(a=>`<li>${esc(a.txt)}</li>`).join('')}</ol><p class="mut">Rule: two or three points, one change. <a href="#academy-halftime">Lesson: half-time →</a></p></div>`:''}
+   ${Object.entries(sentences).map(([h,l])=>`<h2>${h}</h2><ul>${l.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
+   <h2>Notes</h2><div class="nbnotes"><div><h3>Observations</h3><ul>${notes('obs').map(t=>`<li><b>${t.min}′</b> ${esc(t.d)}</li>`).join('')||'<li class="mut">None.</li>'}</ul></div><div><h3>Interpretations</h3><ul>${notes('int').map(t=>`<li><b>${t.min}′</b> ${esc(t.d)}</li>`).join('')||'<li class="mut">None.</li>'}</ul><p class="mut">Check each interpretation against at least two clips before it goes in the report.</p></div></div>
+  </div>
+  <aside class="nbaside">
+   <h3>Momentum</h3>${momentum(m)}
+   <h3>Figures${half?' (first half)':''}</h3>${table(S,m)}
+   <h3>Where to look next</h3><ol class="nbadv">${A.map(a=>`<li><p>${esc(a.txt)}</p>${a.iv||a.l?`<div class="acts">${a.iv?`<button class="btn" type="button" data-iv="${a.iv}">${esc(INNOV.by[a.iv].n)} in the lab</button>`:''}${a.l?`<a class="btn" href="#academy-${a.l}">Lesson</a>`:''}</div>`:''}</li>`).join('')}</ol>
+   <p class="mut">Rules of thumb from counts you tagged: they point at questions to check on video, not at conclusions.</p>
+   <div class="acts"><button class="btn pri" type="button" id="nb-png">Share card (PNG)</button><button class="btn" type="button" id="nb-md">Report (.md)</button><button class="btn" type="button" id="nb-csv">Events (.csv)</button><button class="btn" type="button" id="nb-json">Backup (.json)</button></div>
+  </aside>
+ </div></section>`;
+ $('#nb-back').addEventListener('click',()=>{DB.cur=null;save();setup()});
+ $('#nb-tag').addEventListener('click',()=>{view='live';live()});
+ ROOT.querySelectorAll('[data-iv]').forEach(b=>b.addEventListener('click',()=>{location.hash=`#coach-${m.su}-${m.st}`;setTimeout(()=>ARDOISE.innov&&ARDOISE.innov(b.dataset.iv),160)}));
+ const file=(ext)=>`${(m.us+'-'+m.th).replace(/[^\w]+/g,'-').toLowerCase()}-${m.date}.${ext}`;
+ $('#nb-md').addEventListener('click',()=>download(new Blob([markdown(m,S,A,sentences,notes)],{type:'text/markdown'}),file('md')));
+ $('#nb-csv').addEventListener('click',()=>download(new Blob(['half,minute,team,event,detail,third\n'+m.tags.map(t=>[t.h,t.min,name(m,t.s),t.k,`"${String(t.d).replace(/"/g,'""')}"`,t.z==null?'':THIRD[t.z]].join(',')).join('\n')],{type:'text/csv'}),file('csv')));
+ $('#nb-json').addEventListener('click',()=>download(new Blob([JSON.stringify({us:m.us,th:m.th,su:m.su,st:m.st,note:m.note,date:m.date,tags:m.tags},null,1)],{type:'application/json'}),file('json')));
+ $('#nb-png').addEventListener('click',()=>card(m,S,A).toBlob(b=>download(b,file('png')),'image/png'));
+ scrollTo(0,0);
+}
+function markdown(m,S,A,sentences,notes){
+ let s=`# ${m.us} ${S.us.goals}–${S.th.goals} ${m.th}\n\n${m.date}${m.note?' · '+m.note:''}${m.demo?' · demo data':''}\n\n`;
+ Object.entries(sentences).forEach(([h,l])=>{s+=`## ${h}\n\n${l.filter(Boolean).map(x=>'- '+x).join('\n')}\n\n`});
+ s+=`## Where to look next\n\n${A.map(a=>'- '+a.txt).join('\n')}\n\n## Observations\n\n${notes('obs').map(t=>`- ${t.min}′ ${t.d}`).join('\n')||'- None'}\n\n## Interpretations (to verify on video)\n\n${notes('int').map(t=>`- ${t.min}′ ${t.d}`).join('\n')||'- None'}\n\n---\nArdoise · match notebook\n`;
+ return s}
+let dl=null;ARDOISE.host('downloads').then(n=>{dl=n});
+async function download(blob,fname){if(dl){try{await dl.save({filename:fname,data:blob});return}catch(e){/* repli */}}const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function card(m,S,A){
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),cs=getComputedStyle(document.documentElement),FD=cs.getPropertyValue('--f-display').trim(),FT=cs.getPropertyValue('--f-text').trim();
+ x.fillStyle='#07110c';x.fillRect(0,0,W,H);x.fillStyle='#3ccf80';x.font=`600 28px ${FT}`;x.fillText(`MATCH NOTEBOOK${m.demo?' · DEMO DATA':''}`,80,110);
+ const fit=(t,max,sz)=>{do{x.font=`700 ${sz}px ${FD}`;sz-=4}while(x.measureText(t).width>max&&sz>30)};
+ x.fillStyle='#fff';fit(m.us.toUpperCase(),620,96);x.fillText(m.us.toUpperCase(),80,230);fit(m.th.toUpperCase(),620,96);x.fillText(m.th.toUpperCase(),80,340);
+ x.font=`700 150px ${FD}`;x.textAlign='right';x.fillText(String(S.us.goals),W-80,240);x.fillText(String(S.th.goals),W-80,350);x.textAlign='left';
+ const rows=[['Shots',S.us.shots,S.th.shots],['In the box',S.us.box,S.th.box],['Chances',S.us.chances,S.th.chances],['Regains in final third',S.us.reg[2],S.th.reg[2]],['Corners',S.us.corners,S.th.corners]];
+ let y=470;rows.forEach(r=>{const tot=Math.max(1,r[1]+r[2]);x.fillStyle='rgba(255,255,255,.7)';x.font=`500 30px ${FT}`;x.textAlign='center';x.fillText(r[0],W/2,y);x.font=`700 44px ${FD}`;x.fillStyle='#fff';x.textAlign='left';x.fillText(String(r[1]),80,y+6);x.textAlign='right';x.fillText(String(r[2]),W-80,y+6);x.textAlign='left';
+  const bw=W-160,a=bw*r[1]/tot;x.fillStyle='#3ccf80';x.fillRect(80,y+24,a,10);x.fillStyle='#4f78ff';x.fillRect(80+a,y+24,bw-a,10);y+=100});
+ x.fillStyle='#3ccf80';x.font=`600 26px ${FT}`;x.fillText('KEY POINTS',80,y+20);x.fillStyle='#fff';x.font=`400 30px ${FT}`;let yy=y+70;
+ A.slice(0,3).forEach((a,i)=>{const words=a.txt.split(' ');let line=(i+1)+'. ';words.forEach(w=>{if(x.measureText(line+w).width>W-160){x.fillText(line,80,yy);yy+=40;line='   '}line+=w+' '});x.fillText(line,80,yy);yy+=56});
+ x.fillStyle='rgba(255,255,255,.5)';x.font=`400 24px ${FT}`;x.fillText(`${m.date}${m.note?' · '+m.note:''} · tagged with Ardoise`,80,H-70);
+ return c}
+
+/* ---------- demo match (invented) ---------- */
+function demo(){let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647,tags=[];
+ const add=(h,min,s,k,d,z,o)=>tags.push({h,min,s,k,d:d||'',z:z==null?null:z,o});
+ for(let i=0;i<70;i++){const h=i<35?1:2,min=(h===1?0:45)+1+Math.floor(r()*45),s=r()<.55?'us':'th',p=r();
+  if(p<.3)add(h,min,s,'regain','',s==='th'?(r()<.5?2:1):Math.floor(r()*3));
+  else if(p<.48)add(h,min,s,'shot',s==='us'&&r()<.55?'out':'box');
+  else if(p<.66)add(h,min,s,'chance',s==='th'?(r()<.45?'counter':'cross'):['cutback','cross','combo','through','setpiece'][Math.floor(r()*5)]);
+  else if(p<.78)add(h,min,s,'corner');
+  else if(p<.9)add(h,min,s,'press',s==='us'&&r()<.6?'broken':'won');
+  else add(h,min,s,'fk')}
+ add(1,23,'th','goal');add(2,61,'us','goal');add(2,78,'us','goal');
+ add(1,12,'us','note','Their 6 drops between the centre-backs; our 9 is alone against three.',null,'obs');
+ add(1,30,'us','note','Our left-back is caught high when we lose the ball in midfield.',null,'obs');
+ add(1,38,'us','note','They are targeting our left side on purpose.',null,'int');
+ add(2,55,'us','note','After the switch to a mid-block, fewer regains for them in our third.',null,'obs');
+ tags.sort((a,b)=>a.min-b.min);
+ return{id:'m'+now(),demo:true,us:'Ardoise FC',th:'Demo United',su:'4231',st:'433',note:'Demo data, invented',date:new Date().toISOString().slice(0,10),clock:{half:2,acc:45*60000,run:false,since:0},tags}}
+
+/* ---------- keyboard, clock refresh, routing ---------- */
+addEventListener('keydown',e=>{if(ROOT.hidden||view!=='live'||!cur()||e.target.closest('input,textarea,select,dialog'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase(),m=cur();
+ const map={'1':['us','regain','',0],'2':['us','regain','',1],'3':['us','regain','',2],'7':['th','regain','',0],'8':['th','regain','',1],'9':['th','regain','',2],q:['us','shot','box'],w:['us','shot','out'],p:['th','shot','box'],o:['th','shot','out']};
+ if(k===' '){e.preventDefault();toggle(m)}else if(map[k]){e.preventDefault();tag(...map[k])}else if(k==='z'){m.tags.pop();save();live()}else if(k==='n'){e.preventDefault();const i=ROOT.querySelector('#nb-note input');if(i)i.focus()}});
+setInterval(()=>{const m=cur();if(ROOT.hidden||!m||!m.clock.run||view!=='live')return;const t=$('#nb-time');if(t)t.textContent=fmt(m)},500);
+function openDemo(){let m=DB.matches.find(x=>x.demo);if(!m){m=demo();DB.matches.push(m)}DB.cur=m.id;save();view='report';report()}
+function show(){const p=ARDOISE.param('notes');if(p==='demo')return openDemo();if(cur())return view==='report'?report():live();setup()}
+addEventListener('ardoise:route',e=>{if(e.detail.app==='notes')show()});
+if(!ROOT.hidden)show();else setup();
+}
+</script>
 <script>/* Palette de commandes (Ctrl K / ⌘ K) : aller partout en trois frappes, y compris « 352 v 4231 ». */
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8188,7 +8462,7 @@ const fk=s=>{const k=s.replace(/[^0-9a-z]/gi,'').toLowerCase();return F.find(f=>
 function items(){
  const I=[
   {g:'Go to',t:'Home',h:'#home'},{g:'Go to',t:'Forecasts',h:'#matchday',k:'predictions table probabilities'},{g:'Go to',t:'Tactics',h:'#coach',k:'formation counter plan'},
-  {g:'Go to',t:'Movement lab',h:'#lab',k:'animation roles runs'},{g:'Go to',t:'Studio',h:'#studio',k:'content slides video'},{g:'Go to',t:'Academy',h:'#academy',k:'learn course lessons analyst coach manager'},
+  {g:'Go to',t:'Movement lab',h:'#lab',k:'animation roles runs'},{g:'Go to',t:'Studio',h:'#studio',k:'content slides video'},{g:'Go to',t:'Match notebook',h:'#notes',k:'tag live analysis report half-time'},{g:'Tool',t:'Notebook demo match',h:'#notes-demo',k:'example report'},{g:'Go to',t:'Academy',h:'#academy',k:'learn course lessons analyst coach manager'},
   {g:'Tool',t:'Innovation lab',run:()=>{go('#coach');setTimeout(()=>{const t=document.getElementById('innov');if(t)t.scrollIntoView()},120)},k:'roles innovations inverted full-back false 9 press'},
   {g:'3D',t:'Movement in the 3D stadium',run:()=>click('#lab','#app-lab [data-view3d=on]'),k:'three stadium camera'},
   {g:'3D',t:'Player’s-eye camera',run:()=>{click('#lab','#app-lab [data-view3d=on]');setTimeout(()=>{const b=document.querySelector('#app-lab [data-cam=pov]');if(b)b.click()},200)},k:'pov first person'},
@@ -8250,7 +8524,7 @@ if(/Mac|iPhone|iPad/.test(navigator.platform||''))document.querySelectorAll('kbd
   document.querySelectorAll('.topnav a[data-app]').forEach(a=>{if(a.dataset.app===r.app)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   window.dispatchEvent(new CustomEvent('ardoise:route',{detail:r}));
   if(prev!==r.app){window.scrollTo(0,0);prev=r.app}
-  document.title=r.app==='home'?'Ardoise':`Ardoise · ${{matchday:'Forecasts',coach:'Tactics',lab:'Movement',studio:'Studio',academy:'Academy'}[r.app]}`};
+  document.title=r.app==='home'?'Ardoise':`Ardoise · ${{matchday:'Forecasts',coach:'Tactics',lab:'Movement',studio:'Studio',notes:'Notebook',academy:'Academy'}[r.app]}`};
  const rm=matchMedia('(prefers-reduced-motion: reduce)');
  addEventListener('hashchange',()=>{if(document.startViewTransition&&!rm.matches)document.startViewTransition(show);else show()});show();
 }

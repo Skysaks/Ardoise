@@ -2,6 +2,17 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [2.3.0] — 2026-12-11
+
+### Ajouté
+
+- **Carnet de match** : saisie d’un match en un clic par événement (et au clavier), chronomètre, notes observation / interprétation, élan du match, tableau comparatif, rapport par les trois questions d’un rapport d’opposition, points de mi-temps, pistes reliées au labo d’innovation et à l’académie, exports PNG, Markdown, CSV et JSON, import JSON, match de démonstration.
+- Palette : carnet et match de démonstration ; la leçon « Watching like an analyst » ouvre le carnet.
+
+### Modifié
+
+- Accueil et navigation à six outils.
+
 ## [2.2.0] — 2026-12-11
 
 ### Ajouté

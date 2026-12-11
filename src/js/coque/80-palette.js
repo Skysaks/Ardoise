@@ -10,7 +10,7 @@ const fk=s=>{const k=s.replace(/[^0-9a-z]/gi,'').toLowerCase();return F.find(f=>
 function items(){
  const I=[
   {g:'Go to',t:'Home',h:'#home'},{g:'Go to',t:'Forecasts',h:'#matchday',k:'predictions table probabilities'},{g:'Go to',t:'Tactics',h:'#coach',k:'formation counter plan'},
-  {g:'Go to',t:'Movement lab',h:'#lab',k:'animation roles runs'},{g:'Go to',t:'Studio',h:'#studio',k:'content slides video'},{g:'Go to',t:'Academy',h:'#academy',k:'learn course lessons analyst coach manager'},
+  {g:'Go to',t:'Movement lab',h:'#lab',k:'animation roles runs'},{g:'Go to',t:'Studio',h:'#studio',k:'content slides video'},{g:'Go to',t:'Match notebook',h:'#notes',k:'tag live analysis report half-time'},{g:'Tool',t:'Notebook demo match',h:'#notes-demo',k:'example report'},{g:'Go to',t:'Academy',h:'#academy',k:'learn course lessons analyst coach manager'},
   {g:'Tool',t:'Innovation lab',run:()=>{go('#coach');setTimeout(()=>{const t=document.getElementById('innov');if(t)t.scrollIntoView()},120)},k:'roles innovations inverted full-back false 9 press'},
   {g:'3D',t:'Movement in the 3D stadium',run:()=>click('#lab','#app-lab [data-view3d=on]'),k:'three stadium camera'},
   {g:'3D',t:'Player’s-eye camera',run:()=>{click('#lab','#app-lab [data-view3d=on]');setTimeout(()=>{const b=document.querySelector('#app-lab [data-cam=pov]');if(b)b.click()},200)},k:'pov first person'},

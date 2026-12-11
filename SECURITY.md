@@ -26,7 +26,7 @@ failles de dépendances déjà suivies en amont (three.js, Playwright).
 - **Données sous licence hors dépôt** : l'instantané et le build privé vivent dans des dossiers ignorés par git
   (`donnees/prive/`, `prive/`).
 - Toutes les valeurs affichées passent par `esc()`, y compris les noms saisis et les résultats importés ;
-  les situations importées sont validées avant usage. Textures et étiquettes 3D sont dessinées sur canvas,
+  les situations et les matchs du carnet importés sont validés avant usage (champs reconstruits un à un, types et longueurs bornés). Textures et étiquettes 3D sont dessinées sur canvas,
   jamais interprétées comme HTML.
 - Seuls des réglages et des contenus créés par l'utilisateur sont conservés dans `localStorage` ; rien ne quitte
   le navigateur.

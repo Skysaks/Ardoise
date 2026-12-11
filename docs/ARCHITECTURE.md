@@ -33,7 +33,7 @@ src/js/**/*.js ─────┘     • commentaire <!--instantane--> laissé 
 | | `08-academie.js` | `ACAD` : parcours, modules, leçons, quiz, frise des innovations |
 | | `09-academie-plus.js` | quatre modules de plus, glossaire, cas de décision |
 | Moteur 3D | `js/3d/stade.js` | `A3D.Stadium`, `A3D.Skyline` |
-| Outils | `js/apps/accueil.js` … `studio.js`, `academie.js` | un bloc `{ … }` par outil, limité à sa section (`#app-…`) |
+| Outils | `js/apps/accueil.js` … `studio.js`, `academie.js`, `carnet.js` | un bloc `{ … }` par outil, limité à sa section (`#app-…`) |
 | Coquille | `js/coque/80-palette.js`, `90-routeur.js` | palette de commandes, routeur à transitions de vue |
 
 Chaque outil interroge son propre sous-arbre (`ROOT.querySelector`), si bien que les identifiants peuvent se répéter d’un outil à l’autre sans conflit. Les outils communiquent par la route (`#coach-352-4231`, `#lab-433-442`, `#matchday-laliga`) et l’événement `ardoise:route`.
@@ -59,6 +59,10 @@ Un gardien dans son but (x < 10) n’entre pas dans les comptes de zones ; s’i
 ## Académie (`08-academie.js`, `apps/academie.js`)
 
 Le contenu est une donnée : parcours (rôle, livrables, chemin d’accès, ordre des modules), modules, leçons (texte, points clés, conséquences par métier, figure `{a, b, ph, mech}`, lien `{h, iv, scroll}`, quiz), frise. L’application affiche l’accueil (`#academy`), une leçon (`#academy-<id>`), le contrôle final (`#academy-exam`), les exercices (`#academy-practice`), la révision des questions manquées (`#academy-review`), les situations de match (`#academy-cases`) et les cartes de vocabulaire (`#academy-words`). Les exercices sont générés à partir du modèle structurel (zones, avantage de duel, innovations), donc sans fin et toujours cohérents avec les outils ; les cartes suivent des boîtes de Leitner (une carte sue monte d’une boîte, une carte manquée revient en boîte 1). Les options des quiz sont mélangées de façon déterministe par question ; le contrôle final tire 15 questions au hasard. La progression est gardée dans `localStorage` (`ardoise.academie`). Les tests vérifient que chaque figure, chaque innovation citée et chaque lien de leçon existent.
+
+## Carnet de match (`apps/carnet.js`)
+
+Un match est une liste d’événements `{h, min, s, k, d, z, o}` : mi-temps, minute, équipe (`us` ou `th`), type, détail (origine d’une occasion, zone du tir, texte d’une note), tiers pour une récupération (vu de l’équipe qui récupère), nature d’une note (observation ou interprétation). Tout le reste se calcule : comptages, élan par tranches de cinq minutes, phrases du rapport, pistes. Les pistes sont des règles explicites et lisibles dans `advice()` (seuils de comptage) qui renvoient vers une innovation et une leçon. Les matchs vivent dans `localStorage` (`ardoise.carnet`) ; l’import JSON reconstruit chaque événement champ par champ, avec des types et des longueurs bornés, avant de l’enregistrer.
 
 ## Moteur de mouvement (`06-mouvement.js`)
 

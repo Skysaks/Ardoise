@@ -12,7 +12,7 @@
         "ready": "#app-home h1",
         "flows": [
           {
-            "name": "les cinq outils s'ouvrent depuis la barre",
+            "name": "les six outils s'ouvrent depuis la barre",
             "steps": [
               {
                 "click": ".topnav [data-app=matchday]",
@@ -33,6 +33,10 @@
               {
                 "click": ".topnav [data-app=academy]",
                 "see": "#app-academy .amod"
+              },
+              {
+                "click": ".topnav [data-app=notes]",
+                "see": "#app-notes #nb-new"
               }
             ]
           },
@@ -186,6 +190,44 @@
                 "see": "#app-academy #fc-yes"
               }
             ]
+          },
+          {
+            "name": "carnet de match : taguer puis lire le rapport",
+            "steps": [
+              {
+                "click": ".topnav [data-app=notes]",
+                "see": "#app-notes #nb-new"
+              },
+              {
+                "click": "#app-notes #nb-new button[type=submit]",
+                "see": "#app-notes .nbpads"
+              },
+              {
+                "click": "#app-notes [data-t='us|shot|box']",
+                "text": [
+                  "#app-notes .nbev",
+                  "Shot in the box"
+                ]
+              },
+              {
+                "click": "#app-notes #nb-rep",
+                "text": [
+                  "#app-notes .nbmain",
+                  "Where you hurt them"
+                ]
+              },
+              {
+                "click": "#app-notes #nb-back",
+                "see": "#app-notes #nb-demo"
+              },
+              {
+                "click": "#app-notes #nb-demo",
+                "text": [
+                  "#app-notes .nbadv",
+                  "build-up third"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -333,6 +375,38 @@
               {
                 "click": "#app-academy .acase .opts button",
                 "wait": 400
+              }
+            ]
+          },
+          {
+            "file": "carnet-rapport.png",
+            "height": 1000,
+            "steps": [
+              {
+                "eval": "location.hash='notes-demo'",
+                "wait": 1500
+              }
+            ]
+          },
+          {
+            "file": "carnet-saisie.png",
+            "height": 900,
+            "steps": [
+              {
+                "eval": "location.hash='notes'",
+                "wait": 1200
+              },
+              {
+                "eval": "const f=document.querySelector('#nb-new');f.us.value='Toulouse FC';f.th.value='Opponent';f.querySelector('button[type=submit]').click()",
+                "wait": 400
+              },
+              {
+                "eval": "['us|regain||2','us|shot|box','th|chance|counter','us|chance|cutback','th|regain||2','us|corner','us|press|won','th|shot|out','us|shot|out','th|regain||1'].forEach(t=>document.querySelector(`#app-notes [data-t='${t}']`).click())",
+                "wait": 400
+              },
+              {
+                "eval": "scrollTo(0,0)",
+                "wait": 300
               }
             ]
           }

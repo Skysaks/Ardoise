@@ -139,7 +139,7 @@ test('un gardien qui sort de son but compte dans les zones, pas celui qui reste 
 
 test('académie : leçons complètes, quiz valides, liens et figures qui existent', () => {
   const ids = new Set(), FK = Object.fromEntries(ctx.Fs.map((f) => [f.k, f]));
-  const routes = ['matchday', 'coach', 'lab', 'studio', 'academy'];
+  const routes = ['matchday', 'coach', 'lab', 'studio', 'notes', 'academy'];
   const okHref = (h) => { const m = h.match(/^#([a-z]+)(?:-(.+))?$/); if (!m || !routes.includes(m[1])) return false; if (m[1] === 'coach' && m[2]) { const [a, b] = m[2].split('-'); return !!(FK[a] && FK[b]); } return true; };
   let q = 0;
   for (const m of ctx.AC.modules) for (const l of m.lessons) {

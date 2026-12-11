@@ -16,12 +16,13 @@
 <link rel="stylesheet" href="styles/50-3d.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/60-palette.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/70-academie.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/80-carnet.css" data-bundle="styles">
 </head>
 <body>
 
 <nav class="topnav" aria-label="Ardoise">
  <a class="mark" href="#home" data-app="home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#0d4a2e"/><path d="M6 17c3-7 9-9 14-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="8" r="2.2" fill="#3ccf80"/></svg>Ardoise</a>
- <div class="tabs"><a href="#matchday" data-app="matchday">Forecasts</a><a href="#coach" data-app="coach">Tactics</a><a href="#lab" data-app="lab">Movement</a><a href="#studio" data-app="studio">Studio</a><a href="#academy" data-app="academy">Academy</a></div>
+ <div class="tabs"><a href="#matchday" data-app="matchday">Forecasts</a><a href="#coach" data-app="coach">Tactics</a><a href="#lab" data-app="lab">Movement</a><a href="#studio" data-app="studio">Studio</a><a href="#notes" data-app="notes">Notebook</a><a href="#academy" data-app="academy">Academy</a></div>
  <button class="kbtn" id="pal-btn" type="button" aria-label="Search everything"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd class="mk">Ctrl K</kbd></button>
 </nav>
 <main>
@@ -31,7 +32,7 @@
   <div class="hero-in">
    <p class="kick">Football intelligence, in 3D</p>
    <h1>Read the game, plan it, show it.</h1>
-   <p class="hl">Five tools on one slate. Forecasts from 10,000 simulated seasons, a tactics room with an innovation lab, a 3D movement lab, a content studio, and an academy to learn the trade.</p>
+   <p class="hl">Six tools on one slate. Forecasts from 10,000 simulated seasons, a tactics room with an innovation lab, a 3D movement lab, a content studio, a match notebook for live analysis, and an academy to learn the trade.</p>
    <div class="hero-act"><a class="cta" href="#lab">Open the 3D lab</a><button class="cta ghost" type="button" id="hero-k">Search everything <kbd class="mk">Ctrl K</kbd></button></div>
    <p class="hero-cap" id="hero-cap">Live: build-up under pressure, 4-3-3 against 4-4-2</p>
   </div>
@@ -43,6 +44,7 @@
    <a class="tool" href="#coach"><b>Tactics</b><span>Nineteen systems, an innovation lab for roles and pressing, overloads in a 3D terrain, game plans and the training week.</span><i>Open →</i></a>
    <a class="tool" href="#lab"><b>Movement</b><span>Twenty-four roles across eight situations, in 2D or in a floodlit 3D stadium, down to a player's eye view.</span><i>Open →</i></a>
    <a class="tool" href="#studio"><b>Studio</b><span>Eighteen templates, 3D scenes included: slides, carousels and videos with the words to post.</span><i>Open →</i></a>
+   <a class="tool" href="#notes"><b>Notebook</b><span>Tag a match live in one click per event, watch the momentum, get the report by moment, half-time points and a share card.</span><i>Open →</i></a>
    <a class="tool hi" href="#academy"><b>Academy</b><span>Twelve modules, 36 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.</span><i>Learn →</i></a>
   </div>
   <div class="hs">
@@ -351,6 +353,7 @@
  <p>Settings and imported situations are kept in this browser only.</p>
 </div></footer>
 </section>
+<section id="app-notes" class="app" hidden></section>
 <section id="app-academy" class="app" hidden></section>
 </main>
 <dialog id="palette" aria-label="Search everything"><div class="pal">
@@ -376,6 +379,7 @@
 <script src="js/apps/mouvement.js"></script>
 <script src="js/apps/studio.js"></script>
 <script src="js/apps/academie.js"></script>
+<script src="js/apps/carnet.js"></script>
 <script src="js/coque/80-palette.js"></script>
 <script src="js/coque/90-routeur.js"></script>
 
