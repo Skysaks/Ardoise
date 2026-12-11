@@ -49,6 +49,10 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 - Rapport structuré par les trois questions d’un rapport d’opposition, points de mi-temps (trois au plus), et pistes générées par des règles simples qui renvoient vers le labo d’innovation et les leçons.
 - Exports : carte PNG à partager, rapport Markdown, événements CSV, sauvegarde JSON réimportable. Un match de démonstration (données inventées, signalées comme telles) permet d’explorer le rapport.
 
+**Causerie** — présenter le plan au groupe.
+- Mode présentation plein écran, lancé depuis le plan de match, le rapport du carnet ou la palette : couverture du match, surnombres avec et sans ballon sur le terrain, plan de match diapo par diapo, enseignements du dernier match tagué, et une seule consigne à retenir.
+- Flèches, espace, glisser ou clic pour avancer ; plein écran pour le vidéoprojecteur du vestiaire.
+
 **Académie** — apprendre l’analyse et ce qu’elle change dans le métier.
 - Trois parcours : **analyste**, **entraîneur**, **manager**, avec pour chacun le rôle, les livrables attendus, le chemin d’accès (filière FFF : BMF / UEFA B, BEF / UEFA A, BEFF, BEPF / UEFA Pro) et l’ordre des modules.
 - 12 modules, 36 leçons courtes : lire le jeu, espaces et surnombres, systèmes, rôles et leurs innovations, défendre et presser, attaquer, données et modèles, de l’analyse au métier, coups de pied arrêtés, recrutement, diriger des joueurs (retours, réunions, mi-temps), concevoir l’entraînement (contraintes, séance, formation des jeunes).
@@ -83,6 +87,14 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 |---|---|
 | <img src="docs/captures/index-mobile.png" alt="Accueil sur téléphone" width="300"> | ![Palette de commandes : 352 v 4231](docs/captures/palette.png) |
 
+| Causerie (mode présentation) | Interface en français |
+|---|---|
+| ![Causerie : les surnombres avec le ballon](docs/captures/causerie.png) | ![Académie en français](docs/captures/interface-fr.png) |
+
+## Langues
+
+Interface en **français** et en **anglais**, choisie selon la langue du navigateur et modifiable à tout moment (bouton FR / EN de la barre, ou la palette). Sont traduits : la navigation et tous les écrans, les 36 leçons, les quiz, les 8 situations de match, les 48 termes, la frise, les 18 innovations et leurs fiches, les parades des 19 systèmes, les cas historiques, le plan de match et la semaine d’entraînement, les rôles et les 8 situations du labo de mouvement, les textes du carnet et ses exports, le relevé de l’académie. Les bonnes réponses et les notes des options sont les mêmes dans les deux langues (vérifié par les tests).
+
 ## Les données
 
 | | Ce dépôt (public) | Build privé |
@@ -115,15 +127,15 @@ La CI rejoue tout à chaque push : `dist/` doit correspondre exactement aux sour
 src/
   index.html          gabarit : barre, accueil, quatre outils, palette ; ordre des feuilles et des scripts
   styles/             polices, coquille, une feuille par outil, 3D, palette
-  js/coque/           état partagé, palette de commandes, routeur (#outil-paramètre)
+  js/coque/           état partagé, langue (05), palette de commandes, causerie (82), traduction de l’interface (85), routeur
   js/coeur/           données, modèle de prévision, modèle structurel, coaching, moteur de mouvement,
-                      innovations (07), contenu de l’académie (08, 09)
+                      innovations (07), contenu de l’académie (08, 09), versions françaises des contenus (10 à 14)
   js/3d/stade.js      moteur 3D partagé : stade, joueurs, ballon, flèches, colonnes, skyline, caméras
   js/apps/            accueil, prévisions, tactique (avec le labo d’innovation), mouvement, studio, carnet, académie
   vendor/three.min.js sous-ensemble de three.js r187 (licence MIT)
   fonts/              Barlow Condensed, Source Sans 3, IBM Plex Mono (woff2, sous-ensemble latin)
 donnees/              référentiel des clubs, saison openfootball brute
-dist/ardoise.html     fichier construit, autonome (≈ 1,1 Mo)
+dist/ardoise.html     fichier construit, autonome (≈ 1,5 Mo)
 scripts/              build, vérification, données, build privé, serveur, captures, site, three.js
 tests/                build et cœur de calcul (node:test), parcours de bout en bout (Playwright)
 docs/                 architecture, données, captures, licences
@@ -144,7 +156,7 @@ docs/                 architecture, données, captures, licences
 - Le moteur de mouvement est un modèle d’enseignement fondé sur des règles, pas des données de suivi.
 - Les pistes du carnet sont des règles empiriques fondées sur des comptages : elles indiquent quoi vérifier en vidéo, pas des conclusions.
 - Le labo d’innovation mesure des surnombres théoriques : il ignore l’intensité, la qualité des joueurs et la réaction de l’adversaire. Un score en baisse peut rester le bon choix ; les fiches de conséquences le disent.
-- Le contenu de l’académie est en anglais, comme le reste de l’interface ; les règles de diplômes citées sont celles de la FFF et peuvent évoluer.
+- Les textes générés par le Studio (visuels, légendes, posts, scripts de voix off) restent en anglais, même en interface française. Les règles de diplômes citées par l’académie sont celles de la FFF et peuvent évoluer.
 - Les vidéos du Studio dépendent de `MediaRecorder` (MP4 ou WebM selon le navigateur).
 
 ## Licence

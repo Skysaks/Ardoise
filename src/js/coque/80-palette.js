@@ -29,6 +29,10 @@ function items(){
  I.push({g:'Academy',t:'Pitch drills',h:'#academy-practice',k:'practice exercise free man overload'},{g:'Academy',t:'Match situations',h:'#academy-cases',k:'cases decisions scenario half-time'},{g:'Academy',t:'Key terms',h:'#academy-words',k:'glossary flashcards vocabulary'},{g:'Academy',t:'Review my mistakes',h:'#academy-review',k:'missed questions'});
  ACAD.glossary.forEach(g=>I.push({g:'Term',t:g.t,s:'Academy',k:g.d,h:'#academy-words'}));
  document.querySelectorAll('#app-studio #tp [data-t]').forEach(b=>I.push({g:'Template',t:b.textContent.trim().split('\n')[0],s:'Studio',run:()=>click('#studio',`#app-studio #tp [data-t="${b.dataset.t}"]`)}));
+ I.push({g:'Tool',t:'Team talk: present to the squad',run:()=>{close();ARDOISE.present&&ARDOISE.present()},k:'presenter mode slides meeting briefing causerie présentation réunion'});
+ I.push({g:'Tool',t:ARDOISE.lang==='fr'?'Switch to English':'Passer en français',run:()=>ARDOISE.setLang(ARDOISE.lang==='fr'?'en':'fr'),k:'language langue english français anglais'});
+ /* En français, titres et groupes passent par le traducteur ; l’anglais reste dans les mots-clés pour la recherche. */
+ if(ARDOISE.lang==='fr'&&ARDOISE.tx){const T=x=>{if(!x)return x;const v=ARDOISE.tx(x);return v==null?x:v};I.forEach(i=>{const t0=i.t;i.t=T(i.t);i.g=T(i.g);if(i.s)i.s=T(i.s.replace(/^Academy · /,'Académie · '));i.k=(i.k||'')+' '+t0})}
  return I;
 }
 let ALL=null,cur=[],sel=0;
@@ -37,7 +41,7 @@ const alias=q=>{let n=norm(q).trim();Object.keys(ALIAS).forEach(k=>{if(n===norm(
 function match(q){
  const m=q.match(/^\s*([0-9a-z-]+)\s*(?:v|vs|versus|against|contre|x)\s*([0-9a-z-]+)\s*$/i);
  const out=[];
- if(m){const a=fk(m[1]),b=fk(m[2]);if(a&&b){out.push({g:'Match-up',t:`${a.n} against ${b.n}`,s:'Tactics',h:`#coach-${a.k}-${b.k}`});if(FORM[a.k]&&FORM[b.k])out.push({g:'Match-up',t:`${a.n} against ${b.n}, animated`,s:'Movement',h:`#lab-${a.k}-${b.k}`})}}
+ if(m){const a=fk(m[1]),b=fk(m[2]);if(a&&b){out.push({g:ARDOISE.tr('Match-up','Duel'),t:ARDOISE.tr(`${a.n} against ${b.n}`,`${a.n} contre ${b.n}`),s:ARDOISE.tr('Tactics','Tactique'),h:`#coach-${a.k}-${b.k}`});if(FORM[a.k]&&FORM[b.k])out.push({g:ARDOISE.tr('Match-up','Duel'),t:ARDOISE.tr(`${a.n} against ${b.n}, animated`,`${a.n} contre ${b.n}, animé`),s:ARDOISE.tr('Movement','Mouvement'),h:`#lab-${a.k}-${b.k}`})}}
  const w=alias(q).split(/\s+/).filter(Boolean);
  if(!w.length)return out.concat(ALL.filter(i=>i.g!=='Club'&&i.g!=='System').slice(0,14));
  const sc=ALL.map(i=>{const hay=norm(i.t+' '+(i.s||'')+' '+(i.k||'')+' '+i.g),t=norm(i.t);let s=0;for(const x of w){const p=hay.indexOf(x);if(p<0)return null;s+=(t.startsWith(x)?3:t.includes(x)?2:1)}return{i,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,30).map(o=>o.i);

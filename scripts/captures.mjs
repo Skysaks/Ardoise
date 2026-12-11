@@ -11,12 +11,14 @@ mkdirSync(out, { recursive: true });
 // WebGL logiciel : les vues 3D se capturent aussi sans GPU.
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
-async function shoot(entry, { width, height, scale, mobile, file, steps = [] }) {
+async function shoot(entry, { width, height, scale, mobile, file, steps = [], lang = 'en' }) {
   const ctx = await browser.newContext({
     viewport: { width, height }, deviceScaleFactor: scale, isMobile: mobile, hasTouch: mobile,
     colorScheme: config.captures?.colorScheme ?? 'light', locale: 'fr-FR', timezoneId: 'Europe/Paris',
   });
   const page = await ctx.newPage();
+  // Langue de l'interface pour la capture (anglais par défaut, quel que soit le navigateur).
+  await page.addInitScript((l) => { try { localStorage.setItem('ardoise.langue', l); } catch (e) { /* stockage indisponible */ } }, lang);
   await page.route(/^https?:\/\//, (r) => r.abort());
   await page.goto(pathToFileURL(join(ROOT, entry.out)).href + (entry.captures?.query ?? ''));
   await page.waitForTimeout(entry.captures?.wait ?? 1500);
@@ -50,7 +52,7 @@ for (const entry of config.pages.filter((p) => p.captures !== false)) {
     mobile: await shoot(entry, { width: 390, height: 844, scale: 2, mobile: true, file: `${id}-mobile.png`, steps: c.mobile }),
   });
   // Vues supplémentaires pour la documentation (une par outil).
-  for (const x of c.extra ?? []) await shoot(entry, { width: x.width ?? 1440, height: x.height ?? 900, scale: 1, mobile: false, file: x.file, steps: x.steps });
+  for (const x of c.extra ?? []) await shoot(entry, { width: x.width ?? 1440, height: x.height ?? 900, scale: 1, mobile: false, file: x.file, steps: x.steps, lang: x.lang });
 }
 
 // Image de partage 1280 × 640 (Settings → Social preview, et aperçu des liens sur X).

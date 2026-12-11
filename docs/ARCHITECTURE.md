@@ -22,19 +22,21 @@ src/js/**/*.js ─────┘     • commentaire <!--instantane--> laissé 
 | Bloc | Fichiers | Rôle |
 |---|---|---|
 | Coquille | `js/coque/00-prealable.js` | `window.ARDOISE` : liste des outils, lecture de la route `#outil-paramètre` |
+| | `js/coque/05-langue.js` | `ARDOISE.lang` (`fr` ou `en`), `ARDOISE.tr(en, fr)`, `ARDOISE.setLang()` |
 | 3D | `vendor/three.min.js` | global `THREE` |
 | (privé) | `<!--instantane-->` | `INSTANTANE` dans le build privé uniquement |
 | Cœur | `js/coeur/01-donnees.js` | `LIGUES` : saison openfootball générée par `npm run donnees` |
 | | `03-prevision.js` | `MODEL`, `DATA` : notes, simulations, auto-évaluation, import |
 | | `04-structure.js` | `F` (19 systèmes), `OLD_SYS` (systèmes historiques), `E` : modèle structurel par zones |
 | | `05-coaching.js` | contres, styles, ambitions, exercices, semaine type |
-| | `06-mouvement.js` | `AR` (24 rôles), `FORM`, `SITS` (8 situations), `ENG` : moteur de mouvement |
+| | `06-mouvement.js` | `AR` (26 profils de rôle, gardiens compris), `FORM`, `SITS` (8 situations), `ENG` : moteur de mouvement |
 | | `07-innovations.js` | `INNOV` : 18 innovations (déplacements de joueurs), mesures avant / après, mini-terrain SVG |
 | | `08-academie.js` | `ACAD` : parcours, modules, leçons, quiz, frise des innovations |
 | | `09-academie-plus.js` | quatre modules de plus, glossaire, cas de décision |
+| | `10` à `14-fr-*.js` | versions françaises des contenus, appliquées seulement si `ARDOISE.lang === 'fr'` |
 | Moteur 3D | `js/3d/stade.js` | `A3D.Stadium`, `A3D.Skyline` |
 | Outils | `js/apps/accueil.js` … `studio.js`, `academie.js`, `carnet.js` | un bloc `{ … }` par outil, limité à sa section (`#app-…`) |
-| Coquille | `js/coque/80-palette.js`, `90-routeur.js` | palette de commandes, routeur à transitions de vue |
+| Coquille | `js/coque/80-palette.js`, `82-presentation.js`, `85-traduction.js`, `90-routeur.js` | palette de commandes, causerie, traduction de l’interface, routeur à transitions de vue |
 
 Chaque outil interroge son propre sous-arbre (`ROOT.querySelector`), si bien que les identifiants peuvent se répéter d’un outil à l’autre sans conflit. Les outils communiquent par la route (`#coach-352-4231`, `#lab-433-442`, `#matchday-laliga`) et l’événement `ardoise:route`.
 
@@ -60,6 +62,20 @@ Un gardien dans son but (x < 10) n’entre pas dans les comptes de zones ; s’i
 ## Académie (`08-academie.js`, `apps/academie.js`)
 
 Le contenu est une donnée : parcours (rôle, livrables, chemin d’accès, ordre des modules), modules, leçons (texte, points clés, conséquences par métier, figure `{a, b, ph, mech}`, lien `{h, iv, scroll}`, quiz), frise. L’application affiche l’accueil (`#academy`), une leçon (`#academy-<id>`), le contrôle final (`#academy-exam`), les exercices (`#academy-practice`), la révision des questions manquées (`#academy-review`), les situations de match (`#academy-cases`) et les cartes de vocabulaire (`#academy-words`). Les exercices sont générés à partir du modèle structurel (zones, avantage de duel, innovations), donc sans fin et toujours cohérents avec les outils ; les cartes suivent des boîtes de Leitner (une carte sue monte d’une boîte, une carte manquée revient en boîte 1). Les options des quiz sont mélangées de façon déterministe par question ; le contrôle final tire 15 questions au hasard. La progression est gardée dans `localStorage` (`ardoise.academie`). Les tests vérifient que chaque figure, chaque innovation citée et chaque lien de leçon existent.
+
+## Langues
+
+Trois couches, chacune là où elle coûte le moins :
+
+1. **Contenus** (`coeur/10` à `14`) : la version française remplace les textes des objets du cœur (`ACAD`, `INNOV`, `COUNTER`, `CS`, `STY`, `AMB`, `DR`, `DAYS`, `AR`, `SITS`) avant le démarrage des outils. Identifiants, positions, bonnes réponses et notes ne bougent pas ; un test le vérifie pour chaque leçon, situation, innovation et rôle.
+2. **Phrases générées** : les outils écrivent `tr(anglais, français)` là où une phrase dépend des chiffres (titres des prévisions, plan de match, rapport du carnet, quiz du labo de mouvement, exports PNG et Markdown). Les étiquettes internes (`lab` des zones, par exemple) restent en anglais : seule leur présentation change.
+3. **Interface fixe** (`coque/85-traduction.js`) : dictionnaire de libellés exacts et quelques règles par expression régulière, appliqués au chargement puis à chaque ajout dans le DOM (observateur de mutations regroupé par image). Texte, `placeholder`, `aria-label` et `title`.
+
+Le choix vient de `localStorage` (`ardoise.langue`), sinon de la langue du navigateur ; changer de langue recharge la page. Les tests de bout en bout fixent l’anglais par défaut (le navigateur de test est en `fr-FR`) et ont leurs propres parcours en français. Limite : les textes générés par le Studio restent en anglais.
+
+## Causerie (`coque/82-presentation.js`)
+
+Mode présentation dans un `<dialog>` plein écran. Il ne recalcule rien : il lit l’état exposé par la tactique (`ARDOISE.coach()` : systèmes, objectif, comptages par zone, plan de match déjà rendu) et par le carnet (`ARDOISE.notebook()` : dernier match tagué, pistes non vides), puis les découpe en diapositives. Navigation au clavier (flèches, espace, Début, Fin), au doigt (glisser) et au clic ; plein écran via l’API Fullscreen.
 
 ## Carnet de match (`apps/carnet.js`)
 

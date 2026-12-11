@@ -38,7 +38,7 @@ function start(){
 /* ---------- l'essentiel de la saison ---------- */
 function now(){
  if(!DATA.length||!DATA[0].T)return;
- const day=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+ const day=d=>new Date(d+'T12:00:00').toLocaleDateString(ARDOISE.lang==='fr'?'fr-FR':'en-GB',{day:'numeric',month:'short'});
  const cards=DATA.map(L=>{
   const T=[...L.T].sort((a,b)=>b.title-a.title),f=T[0];
   let close=null;L.f.forEach(x=>{const m=L.P[L.idx[x[0]]][L.idx[x[1]]],g=Math.abs(m.h-m.a);if(!close||g<close.g)close={x,m,g}});

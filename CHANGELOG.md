@@ -2,6 +2,23 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [2.5.0] — 2026-12-11
+
+### Ajouté
+
+- **Interface en français** (et anglais) : langue du navigateur par défaut, bouton FR / EN et entrée de palette. Leçons, quiz, situations, glossaire, frise, innovations, parades, cas historiques, plan de match, semaine d’entraînement, rôles et situations du labo de mouvement, carnet et ses exports, relevé de l’académie, dates.
+- **Causerie** : mode présentation plein écran construit à partir du tableau, du plan de match et du dernier match tagué ; accessible depuis le plan, le rapport du carnet et la palette.
+- Tests : couverture de la traduction (sans changement des bonnes réponses), parcours en français, largeur d’écran en français, causerie.
+
+### Modifié
+
+- Le plan de match indique le nombre réel de systèmes modernes comparés (15).
+- Captures : causerie et interface française.
+
+### Limites
+
+- Les textes générés par le Studio restent en anglais.
+
 ## [2.4.0] — 2026-12-11
 
 ### Ajouté

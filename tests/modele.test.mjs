@@ -191,3 +191,28 @@ test('labo : la mesure de proximité compte des zones entre 0 et 15', () => {
   const A = ctx.Fs.find((f) => f.k === '433'), B = ctx.Fs.find((f) => f.k === '442');
   for (const ph of ['att', 'def']) { const m = ctx.IV.metrics(A, B, ph).find((x) => x.k === 'first'); assert.ok(m && m.v[0] >= 0 && m.v[0] <= 15); }
 });
+
+test('version française : chaque contenu a sa traduction, sans changer les bonnes réponses ni la structure', () => {
+  const en = load();
+  const frx = vm.createContext({ console, Math, Date, JSON, Float64Array, Int32Array, Uint16Array, Uint32Array, Float32Array, Array, Object, Set, Map, localStorage: { getItem: () => null, setItem() {}, removeItem() {} } });
+  vm.runInContext('var window={ARDOISE:{lang:"fr"}};', frx);
+  for (const f of [...files, '10-fr-academie', '11-fr-academie', '12-fr-outils', '13-fr-coaching', '14-fr-mouvement']) vm.runInContext(readFileSync(new URL(`../src/js/coeur/${f}.js`, import.meta.url), 'utf8'), frx, { filename: f });
+  const g = (c, s) => vm.runInContext(s, c);
+  const L1 = g(en, 'ACAD.modules.flatMap(m=>m.lessons)'), L2 = g(frx, 'ACAD.modules.flatMap(m=>m.lessons)');
+  assert.equal(L1.length, L2.length);
+  L1.forEach((l, i) => {
+    const f = L2[i];
+    assert.equal(f.id, l.id);
+    assert.notEqual(f.t, l.t, `leçon ${l.id} non traduite`);
+    assert.equal(f.quiz.length, l.quiz.length, `quiz de ${l.id}`);
+    f.quiz.forEach((q, j) => { assert.equal(q.a, l.quiz[j].a, `${l.id} q${j} : bonne réponse`); assert.equal(q.o.length, l.quiz[j].o.length); });
+  });
+  for (const [k, n] of [['ACAD.glossary', 'd'], ['ACAD.cases', 't'], ['INNOV.list', 'tag'], ['SITS', 'n'], ['CS', 't'], ['DR', 'n']]) {
+    const a = g(en, k), b = g(frx, k);
+    assert.equal(a.length, b.length, k);
+    a.forEach((x, i) => assert.notEqual(b[i][n], x[n], `${k}[${i}] non traduit`));
+  }
+  g(en, 'ACAD.cases').forEach((c, i) => assert.equal(JSON.stringify(g(frx, 'ACAD.cases')[i].o.map((o) => o.v)), JSON.stringify(c.o.map((o) => o.v)), `situation ${i} : notes des options`));
+  for (const k of Object.keys(g(en, 'AR'))) assert.notEqual(g(frx, `AR[${JSON.stringify(k)}].sum`), g(en, `AR[${JSON.stringify(k)}].sum`), `rôle ${k} non traduit`);
+  for (const k of Object.keys(g(en, 'COUNTER'))) assert.notEqual(g(frx, `COUNTER[${JSON.stringify(k)}][0]`), g(en, `COUNTER[${JSON.stringify(k)}][0]`), `parade ${k} non traduite`);
+});

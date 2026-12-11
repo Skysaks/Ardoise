@@ -8,7 +8,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const config = JSON.parse(readFileSync(join(ROOT, 'build.config.json'), 'utf8'));
 const IGNORE = (config.e2e?.ignoreConsole ?? []).map((s) => new RegExp(s));
 
-async function open(page, entry) {
+async function open(page, entry, lang = 'en') {
+  // Langue fixée au premier chargement (le navigateur de test est en fr-FR) ; un changement de langue dans le parcours est conservé.
+  await page.addInitScript((l) => { try { if (!localStorage.getItem('ardoise.langue')) localStorage.setItem('ardoise.langue', l); } catch (e) { /* stockage indisponible */ } }, lang);
   const errors = [];
   const requests = [];
   page.on('pageerror', (e) => errors.push(`exception : ${e.message}`));
@@ -57,10 +59,20 @@ for (const entry of config.pages) {
       expect(overflow).toBeLessThanOrEqual(1);
     });
 
+    test('tient dans la largeur de l’écran, en français', async ({ page }) => {
+      await open(page, entry, 'fr');
+      for (const app of ['#home', '#matchday', '#coach', '#lab', '#studio', '#notes', '#academy']) {
+        await page.evaluate((h) => { location.hash = h; }, app);
+        await page.waitForTimeout(400);
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        expect(overflow, `débordement sur ${app}`).toBeLessThanOrEqual(1);
+      }
+    });
+
     for (const flow of entry.e2e?.flows ?? []) {
       test(`parcours : ${flow.name}`, async ({ page }, info) => {
         test.skip(flow.only && flow.only !== info.project.name, `réservé à ${flow.only}`);
-        const { errors, requests } = await open(page, entry);
+        const { errors, requests } = await open(page, entry, flow.lang ?? 'en');
         await run(page, flow.steps);
         expect(errors).toEqual([]);
         expect(requests).toEqual([]);

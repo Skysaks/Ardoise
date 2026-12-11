@@ -1,4 +1,5 @@
 /* Role archetypes, systems, situations and the rule-based movement engine. */
+var PHX=["presses the ball","closes the nearest passing lane"];
 var AR={
 skp:{t:"GK",n:"Sweeper-keeper",a:[8,50],m:{buildup:[9,50,"joins the build-up as an extra passer"],hpress:[16,50,"sweeps behind the high line"]},sum:"A goalkeeper who acts as an eleventh outfield player.",wb:["Offers a passing option behind the centre-backs","Breaks a press with driven or long passes"],wo:["Starts high to cover the space behind the back line","Leaves the box early to clear through balls"],tr:"After a save, the first look is forward.",x:["Passing range","Reading the game","Speed off the line"]},
 gk:{t:"GK",n:"Shot-stopper",a:[5,50],m:{buildup:[4,50,"stays on his line and keeps it simple"],box:[3,50,"commands the six-yard box"]},sum:"A keeper who protects the goal first and keeps distribution safe.",wb:["Plays the simple pass or goes long to a target","Rarely leaves the box with the ball"],wo:["Holds a deep starting position","Dominates crosses and the six-yard box"],tr:"Quick throw or kick to start counters.",x:["Reflexes","Handling","Command of the area"]},
@@ -97,7 +98,7 @@ var ENG=(function(){
    return{x:cl(x,5,95),y:cl(y,3,97),ph:ph};
   });
   if(M.press){var o=P.map(function(p,i){return[i,(p.x-tb[0])*(p.x-tb[0])*1.1+(p.y-tb[1])*(p.y-tb[1])*.46]}).filter(function(a){return T.s[a[0]].type!=="GK"}).sort(function(a,b){return a[1]-b[1]});
-   o.slice(0,M.press).forEach(function(a,n){var p=P[a[0]];if(n===0){p.x=cl(tb[0]-2.5,3,95);p.y=tb[1];p.ph="presses the ball"}else{p.x+=(tb[0]-p.x)*.55;p.y+=(tb[1]-p.y)*.55;p.ph="closes the nearest passing lane"}})}
+   o.slice(0,M.press).forEach(function(a,n){var p=P[a[0]];if(n===0){p.x=cl(tb[0]-2.5,3,95);p.y=tb[1];p.ph=PHX[0]}else{p.x+=(tb[0]-p.x)*.55;p.y+=(tb[1]-p.y)*.55;p.ph=PHX[1]}})}
   return P;
  }
  function resolve(spec,T,P,tb){

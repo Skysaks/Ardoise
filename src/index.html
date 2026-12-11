@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="styles/60-palette.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/70-academie.css" data-bundle="styles">
 <link rel="stylesheet" href="styles/80-carnet.css" data-bundle="styles">
+<link rel="stylesheet" href="styles/90-presentation.css" data-bundle="styles">
 </head>
 <body>
 
@@ -24,6 +25,7 @@
  <a class="mark" href="#home" data-app="home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#0d4a2e"/><path d="M6 17c3-7 9-9 14-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="8" r="2.2" fill="#3ccf80"/></svg>Ardoise</a>
  <div class="tabs"><a href="#matchday" data-app="matchday">Forecasts</a><a href="#coach" data-app="coach">Tactics</a><a href="#lab" data-app="lab">Movement</a><a href="#studio" data-app="studio">Studio</a><a href="#notes" data-app="notes">Notebook</a><a href="#academy" data-app="academy">Academy</a></div>
  <button class="kbtn" id="pal-btn" type="button" aria-label="Search everything"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd class="mk">Ctrl K</kbd></button>
+ <button class="kbtn lbtn" id="lang-btn" type="button" aria-label="Passer en français">FR</button>
 </nav>
 <main>
 <section id="app-home" class="app">
@@ -234,7 +236,7 @@
   <div class="ctl">
    <div><label>How do they play?</label><div class="seg" id="sty"><button type="button" data-v="pos">Patient build-up</button><button type="button" data-v="dir">Direct, long balls</button><button type="button" data-v="low">Low block, counter</button><button type="button" data-v="hp">High press</button></div></div>
    <div><label>Your ambition</label><div class="seg" id="amb"><button type="button" data-v="dom">Dominate</button><button type="button" data-v="bal">Balanced</button><button type="button" data-v="und">Underdog</button></div></div>
-   <div><button class="btn pri" id="cpp" type="button">Copy plan</button></div>
+   <div class="acts"><button class="btn pri" id="cpp" type="button">Copy plan</button><button class="btn" type="button" data-present>Present to the squad</button></div>
    <textarea id="ct" rows="4" readonly hidden style="width:100%;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:inherit;padding:10px;font:14px/1.4 inherit"></textarea>
   </div>
   <article class="doc" id="doc"></article>
@@ -272,7 +274,7 @@
 </div></section>
 
 <footer class="band"><div class="in">
- <p>How the numbers work: each system has a hand-drawn in-possession and out-of-possession shape. The pitch is split into three thirds and five lanes; the board counts outfield players per zone and weights each player’s presence by distance (about 10 metres of reach). Each zone’s balance is capped, so a one-player edge matters and a fourth spare player adds little; the decisive thirds weigh more. Each system’s average across all opponents is then removed, leaving the matchup edge: how the two shapes fit together. Goalkeepers count only in build-up. Counters and the matrix use the ten modern systems; WM and MM are on the board for the history cases.</p>
+ <p>How the numbers work: each system has a hand-drawn in-possession and out-of-possession shape. The pitch is split into three thirds and five lanes; the board counts outfield players per zone and weights each player’s presence by distance (about 10 metres of reach). Each zone’s balance is capped, so a one-player edge matters and a fourth spare player adds little; the decisive thirds weigh more. Each system’s average across all opponents is then removed, leaving the matchup edge: how the two shapes fit together. A goalkeeper counts only when he steps out of his goal. Counters and the matrix use the fifteen modern systems; the four historical ones (2-3-5, WM, MM, 4-2-4) are on the board for the history cases.</p>
  <p>What it is not: a record of real matches. No open dataset that may be republished links formations to results for every match ever played. Use the board to ask better questions; trust players, intensity and the opponent’s coach to answer them.</p>
 </div></footer>
 </section>
@@ -375,6 +377,7 @@
  <p class="palf"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>/</kbd> anywhere to search</span></p>
 </div></dialog>
 <script src="js/coque/00-prealable.js"></script>
+<script src="js/coque/05-langue.js"></script>
 <script src="vendor/three.min.js"></script>
 <!--instantane-->
 <script src="js/coeur/01-donnees.js" data-bundle="coeur"></script>
@@ -385,6 +388,11 @@
 <script src="js/coeur/07-innovations.js" data-bundle="coeur"></script>
 <script src="js/coeur/08-academie.js" data-bundle="coeur"></script>
 <script src="js/coeur/09-academie-plus.js" data-bundle="coeur"></script>
+<script src="js/coeur/10-fr-academie.js" data-bundle="coeur"></script>
+<script src="js/coeur/11-fr-academie.js" data-bundle="coeur"></script>
+<script src="js/coeur/12-fr-outils.js" data-bundle="coeur"></script>
+<script src="js/coeur/13-fr-coaching.js" data-bundle="coeur"></script>
+<script src="js/coeur/14-fr-mouvement.js" data-bundle="coeur"></script>
 <script src="js/3d/stade.js"></script>
 <script src="js/apps/accueil.js"></script>
 <script src="js/apps/previsions.js"></script>
@@ -394,6 +402,8 @@
 <script src="js/apps/academie.js"></script>
 <script src="js/apps/carnet.js"></script>
 <script src="js/coque/80-palette.js"></script>
+<script src="js/coque/82-presentation.js"></script>
+<script src="js/coque/85-traduction.js"></script>
 <script src="js/coque/90-routeur.js"></script>
 
 </body>

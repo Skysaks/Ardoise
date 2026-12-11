@@ -255,6 +255,109 @@
                 ]
               }
             ]
+          },
+          {
+            "name": "causerie : présenter le plan au groupe",
+            "steps": [
+              {
+                "click": ".topnav [data-app=coach]",
+                "see": "#app-coach #doc h4"
+              },
+              {
+                "click": "#app-coach [data-present]",
+                "text": [
+                  "#pr-n",
+                  "1 /"
+                ]
+              },
+              {
+                "press": "ArrowRight",
+                "text": [
+                  "#pr-n",
+                  "2 /"
+                ]
+              },
+              {
+                "press": "End",
+                "text": [
+                  ".pr-slide",
+                  "One thing to remember"
+                ]
+              },
+              {
+                "click": "#pr-x",
+                "wait": 300
+              }
+            ]
+          },
+          {
+            "name": "langue : bascule de l’anglais au français",
+            "steps": [
+              {
+                "click": "#lang-btn",
+                "wait": 800
+              },
+              {
+                "text": [
+                  ".topnav [data-app=matchday]",
+                  "Prévisions"
+                ]
+              },
+              {
+                "text": [
+                  "#lang-btn",
+                  "EN"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "français : académie, carnet et causerie",
+            "lang": "fr",
+            "steps": [
+              {
+                "text": [
+                  ".topnav [data-app=matchday]",
+                  "Prévisions"
+                ]
+              },
+              {
+                "click": ".topnav [data-app=academy]",
+                "text": [
+                  "#app-academy",
+                  "leçons"
+                ]
+              },
+              {
+                "click": ".topnav [data-app=notes]",
+                "see": "#app-notes #nb-demo"
+              },
+              {
+                "click": "#app-notes #nb-demo",
+                "text": [
+                  "#app-notes .nbadv",
+                  "tiers de relance"
+                ]
+              },
+              {
+                "click": ".topnav [data-app=coach]",
+                "text": [
+                  "#app-coach #doc",
+                  "Avec le ballon"
+                ]
+              },
+              {
+                "click": "#app-coach [data-present]",
+                "text": [
+                  ".pr-slide",
+                  "Causerie"
+                ]
+              },
+              {
+                "press": "Escape",
+                "wait": 300
+              }
+            ]
           }
         ]
       },
@@ -456,6 +559,35 @@
               {
                 "eval": "document.getElementById('whatif').scrollIntoView()",
                 "wait": 500
+              }
+            ]
+          },
+          {
+            "file": "causerie.png",
+            "height": 900,
+            "steps": [
+              {
+                "eval": "location.hash='coach'",
+                "wait": 1500
+              },
+              {
+                "click": "#app-coach [data-present]",
+                "wait": 600
+              },
+              {
+                "eval": "document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}))",
+                "wait": 700
+              }
+            ]
+          },
+          {
+            "file": "interface-fr.png",
+            "height": 900,
+            "lang": "fr",
+            "steps": [
+              {
+                "eval": "location.hash='academy'",
+                "wait": 1500
               }
             ]
           }
