@@ -45,9 +45,9 @@
    <a class="tool" href="#matchday"><b>Forecasts</b><span>Attack and defence ratings from goals, every remaining fixture simulated 10,000 times, a 3D skyline of the table.</span><i>Open →</i></a>
    <a class="tool" href="#coach"><b>Tactics</b><span>Nineteen systems, an innovation lab for roles and pressing, overloads in a 3D terrain, game plans and the training week.</span><i>Open →</i></a>
    <a class="tool" href="#lab"><b>Movement</b><span>Twenty-four roles across eight situations, in 2D or in a floodlit 3D stadium, down to a player's eye view.</span><i>Open →</i></a>
-   <a class="tool" href="#studio"><b>Studio</b><span>Twenty-two templates for Instagram, TikTok, YouTube, X, LinkedIn and more: each format, its safe zones, your brand kit, and the text cut to each platform.</span><i>Open →</i></a>
+   <a class="tool" href="#studio"><b>Studio</b><span>Twenty-three templates for Instagram, TikTok, YouTube, X, LinkedIn and more: each format, its safe zones, your brand kit, and the text cut to each platform.</span><i>Open →</i></a>
    <a class="tool" href="#notes"><b>Notebook</b><span>Tag a match live in one click per event, watch the momentum, get the report by moment, half-time points and a share card.</span><i>Open →</i></a>
-   <a class="tool hi" href="#academy"><b>Academy</b><span>Thirteen modules, 39 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.</span><i>Learn →</i></a>
+   <a class="tool hi" href="#academy"><b>Academy</b><span>Fourteen modules, 42 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.</span><i>Learn →</i></a>
   </div>
   <div class="hs">
    <div><h2>For coaches</h2><p>The opponent’s structure, your plan, the runs you want, the training week and a one-page card for the staff, in one sitting.</p></div>
@@ -92,6 +92,19 @@
  <p class="lede">Choose an outcome for any of the next fixtures and the model replays the rest of the season 10,000 times with those results locked in. Nothing is saved: it is a sandbox for “what does this match really change?”.</p>
  <div class="wiw"><div id="wi-fx" class="wifx"></div>
   <div><div class="acts"><button class="btn pri" type="button" id="wi-go" disabled>Replay the season</button><button class="btn" type="button" id="wi-clr">Clear</button></div><p class="mut" id="wi-msg">Pick at least one result.</p><div id="wi-res"></div></div></div>
+</div></section>
+
+<section class="band" id="stakes" style="background:var(--card)"><div class="in">
+ <h2 id="stkh">What's at stake this round</h2>
+ <p class="lede">Every fixture of the next round splits the 10,000 simulated seasons in three: home win, draw, away win. The gap between a club's best and worst case, for the title, qualification and relegation, is what the match is worth. Tap a fixture to open it in the match lab.</p>
+ <div class="stk" id="stk"></div>
+</div></section>
+
+<section class="band" id="lines"><div class="in">
+ <h2 id="lnh">The points lines</h2>
+ <p class="lede">How many points the champion, the last qualifier and the first club to stay up finish with across the simulated seasons, and the chance of each outcome for any final total.</p>
+ <div class="lnk" id="lnk"></div>
+ <div class="lnw"><div id="lnc"></div><div id="lnt"></div></div>
 </div></section>
 
 <section class="band" id="lab" style="background:var(--card)"><div class="in">
@@ -174,6 +187,18 @@
  <div id="mdb"></div>
 </div></section>
 
+<section class="band" id="luck" style="background:var(--card)"><div class="in">
+ <h2 id="lkh">Who has been lucky?</h2>
+ <p class="lede">Before every match the model gives each side its expected points (three times its win chance plus its draw chance), using only the results known the day before. Points taken minus points expected: above zero, a club has collected more than its games promised.</p>
+ <div id="lkb"></div>
+</div></section>
+
+<section class="band" id="duel"><div class="in">
+ <h2>You against the model</h2>
+ <p class="lede">A real match from this season, result hidden. Drag the two handles to share 100% between home win, draw and away win, then reveal. Both forecasts get a Brier score (0 is perfect, lower is better) and your record stays in this browser.</p>
+ <div class="dl" id="dlw"></div>
+</div></section>
+
 <section class="band" id="how"><div class="in">
  <h2>How the model works, and what it cannot see</h2>
  <p class="lede">Built to be understood. Every number above traces back to these six steps.</p>
@@ -225,8 +250,9 @@
   <div><div class="ivfig" id="ivf"></div><p class="mut ivleg">Yellow: moved players, arrow from their usual spot. White and blue tints: who has the numbers in each zone after the change. Attacking to the right.</p></div>
   <div><div class="ivhd"><b>Before → after</b><div class="seg" id="ivp" role="group" aria-label="Phase"><button type="button" data-v="att">With the ball</button><button type="button" data-v="def">Without it</button></div></div>
    <table class="ivm" id="ivm"></table><p class="ive" id="ive"></p>
-   <div class="acts"><button class="btn pri" id="iv-apply" type="button">Apply to the board</button><button class="btn" id="iv-clear" type="button">Clear</button></div><p class="mut" id="iv-msg" aria-live="polite"></p></div>
+   <div class="acts"><button class="btn pri" id="iv-apply" type="button">Apply to the board</button><button class="btn" id="iv-clear" type="button">Clear</button><button class="btn" id="iv-opt" type="button">Find the best mix</button></div><p class="mut" id="iv-msg" aria-live="polite"></p></div>
  </div>
+ <div class="ivo" id="ivo" aria-live="polite"></div>
  <div class="ivc" id="ivc"></div>
 </div></section>
 
@@ -418,6 +444,7 @@
 <script src="js/coeur/15-diffusion.js" data-bundle="coeur"></script>
 <script src="js/coeur/16-modeles.js" data-bundle="coeur"></script>
 <script src="js/coeur/17-academie-modeles.js" data-bundle="coeur"></script>
+<script src="js/coeur/18-academie-saison.js" data-bundle="coeur"></script>
 <script src="js/3d/stade.js"></script>
 <script src="js/apps/accueil.js"></script>
 <script src="js/apps/previsions.js"></script>

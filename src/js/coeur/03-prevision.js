@@ -22,17 +22,40 @@ var MODEL = (function () {
   function keep(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* stockage indisponible */ } }
 
   /* ---------- ajustement des notes ---------- */
-  function fit(N, played, asOf) {
+  /* Point de départ de chaque club : ses notes de la saison précédente, rapprochées de la moyenne (l'effectif change
+     l'été). Un promu part du niveau moyen des clubs qui sont descendus. Réglages : PRIOR_W matchs fictifs, SHRINK. */
+  var PRIOR_W = 10, SHRINK = 0.9, PRIORS = {};
+  function priorOf(LG) {
+    if (!LG || !LG.precedente || !LG.precedente.matchs.length) return null;
+    if (PRIORS[LG.cle]) return PRIORS[LG.cle];
+    var P = LG.precedente, Np = P.equipes.length, base = Date.parse(P.debut), iso = function (d) { return new Date(base + d * 864e5).toISOString().slice(0, 10); };
+    var ms = P.matchs.map(function (m) { return { d: iso(m[0]), h: m[1], a: m[2], hs: m[3], as: m[4] }; }), end = ms[ms.length - 1].d;
+    var R = fit(Np, ms, end), cur = LG.equipes.map(function (e) { return e[0]; }), gone = [], at = {}, i;
+    P.equipes.forEach(function (n, k) { if (cur.indexOf(n) >= 0) at[n] = k; else gone.push(k); });
+    var mA = 0, mD = 0; gone.forEach(function (k) { mA += R.att[k]; mD += R.def[k]; }); if (gone.length) { mA /= gone.length; mD /= gone.length; }
+    var att = new Float64Array(cur.length), def = new Float64Array(cur.length), promoted = [];
+    cur.forEach(function (a, k) { if (a in at) { att[k] = SHRINK * R.att[at[a]]; def[k] = SHRINK * R.def[at[a]]; } else { att[k] = SHRINK * mA; def[k] = SHRINK * mD; promoted.push(a); } });
+    center(att); center(def);
+    var elo = MODELS_ELO ? MODELS_ELO(Np, ms) : null, er = null;
+    if (elo) { var mean = 0; for (i = 0; i < Np; i++) mean += elo[i]; mean /= Np; var gm = 0; gone.forEach(function (k) { gm += elo[k]; }); gm = gone.length ? gm / gone.length : mean;
+      er = cur.map(function (a) { var v = a in at ? elo[at[a]] : gm; return 1500 + (v - mean) * 2 / 3; }); }
+    return (PRIORS[LG.cle] = { att: att, def: def, w: PRIOR_W, muH: R.muH, muA: R.muA, promoted: promoted, elo: er, saison: P.saison });
+  }
+  var MODELS_ELO = null;
+  function fit(N, played, asOf, prior) {
     var w = played.map(function (m) { return Math.pow(0.5, Math.max(0, days(m.d, asOf)) / HALF); });
     var sw = 0, sh = 0, sa = 0;
     played.forEach(function (m, k) { sw += w[k]; sh += w[k] * m.hs; sa += w[k] * m.as; });
-    var muH = (sh + 20 * 1.55) / (sw + 20), muA = (sa + 20 * 1.22) / (sw + 20), P = PRIOR * 1.35;
+    var muH = (sh + 20 * (prior ? prior.muH : 1.55)) / (sw + 20), muA = (sa + 20 * (prior ? prior.muA : 1.22)) / (sw + 20), P = prior ? prior.w : PRIOR * 1.35;
+    var A0 = function (i) { return prior ? Math.exp(prior.att[i]) : 1; }, D0 = function (i) { return prior ? Math.exp(prior.def[i]) : 1; };
     var att = new Float64Array(N), def = new Float64Array(N), i, it;
     for (it = 0; it < 60; it++) {
-      var n1 = new Float64Array(N).fill(P), d1 = new Float64Array(N).fill(P);
+      var n1 = new Float64Array(N), d1 = new Float64Array(N).fill(P);
+      for (i = 0; i < N; i++) n1[i] = P * A0(i);
       played.forEach(function (m, k) { n1[m.h] += w[k] * m.hs; d1[m.h] += w[k] * muH * Math.exp(-def[m.a]); n1[m.a] += w[k] * m.as; d1[m.a] += w[k] * muA * Math.exp(-def[m.h]); });
       for (i = 0; i < N; i++) att[i] = Math.log(n1[i] / d1[i]);
-      var n2 = new Float64Array(N).fill(P), d2 = new Float64Array(N).fill(P);
+      var n2 = new Float64Array(N), d2 = new Float64Array(N).fill(P);
+      for (i = 0; i < N; i++) n2[i] = P * D0(i);
       played.forEach(function (m, k) { n2[m.h] += w[k] * muA * Math.exp(att[m.a]); d2[m.h] += w[k] * m.as; n2[m.a] += w[k] * muH * Math.exp(att[m.h]); d2[m.a] += w[k] * m.hs; });
       for (i = 0; i < N; i++) def[i] = Math.log(n2[i] / d2[i]);
       center(att); center(def);
@@ -96,7 +119,8 @@ var MODEL = (function () {
   }
 
   function compute(L) {
-    var N = L.N, R = fit(N, L.played.filter(function (m) { return !m.snap || true; }), L.asOf), i, j;
+    var N = L.N, R = fit(N, L.played.filter(function (m) { return !m.snap || true; }), L.asOf, priorOf(L.LG)), i, j;
+    L.prior = priorOf(L.LG);
     if (L.source === 'snapshot') calibrate(R, L.tab, N);
     L.R = R;
     var P = [];
@@ -107,6 +131,11 @@ var MODEL = (function () {
     var base = L.tab.map(function (t) { return t.pts; }), bgd = L.tab.map(function (t) { return L.gdKnown ? t.GF - t.GA : 0; }), bgf = L.tab.map(function (t) { return L.gdKnown ? t.GF : 0; });
     var fx = L.cal.map(function (c) { return [c.h, c.a, P[c.h][c.a].cum]; });
     var pos = [], all = [], gdAcc = new Float64Array(N);
+    /* Enjeux : on garde l'issue des matchs de la prochaine journée dans chaque saison simulée, et où chaque club finit.
+       Lignes : les points du champion, du dernier qualifié et du premier sauvé, saison par saison. */
+    var K = Math.min(Math.floor(N / 2), fx.length), Z = 3, cnt = new Float64Array(K * 3 * N * Z), nO = new Float64Array(K * 3), out = new Uint8Array(K);
+    var safeAt = N - L.drop - 1, lines = [new Float32Array(SIMS), new Float32Array(SIMS), new Float32Array(SIMS)], HX = 3 * L.total + 1;
+    var hN = new Float64Array(HX), hSafe = new Float64Array(HX), hTop = new Float64Array(HX), hWin = new Float64Array(HX);
     for (i = 0; i < N; i++) { pos.push(new Float64Array(N)); all.push(new Float32Array(SIMS)); }
     var rand = rng(L.seed), pts = new Float64Array(N), gd = new Float64Array(N), gf = new Float64Array(N), key = new Float64Array(N), ord = [];
     for (i = 0; i < N; i++) ord.push(i);
@@ -119,10 +148,17 @@ var MODEL = (function () {
         var hs = (lo / G) | 0, as = lo % G, h = f[0], a = f[1];
         gd[h] += hs - as; gd[a] += as - hs; gf[h] += hs; gf[a] += as;
         if (hs > as) pts[h] += 3; else if (hs === as) { pts[h]++; pts[a]++; } else pts[a] += 3;
+        if (g < K) out[g] = hs > as ? 0 : hs === as ? 1 : 2;
       }
       for (i = 0; i < N; i++) { key[i] = pts[i] * 1e6 + (gd[i] + 1000) * 1e3 + gf[i] + rand(); all[i][s] = pts[i]; gdAcc[i] += gd[i]; }
       ord.sort(cmp);
-      for (var p = 0; p < N; p++) pos[ord[p]][p]++;
+      for (var p = 0; p < N; p++) {
+        var tm = ord[p], x = Math.min(HX - 1, pts[tm]); pos[tm][p]++;
+        hN[x]++; if (p <= safeAt) hSafe[x]++; if (p < L.top) hTop[x]++; if (p === 0) hWin[x]++;
+        for (var k2 = 0; k2 < K; k2++) { var b0 = ((k2 * 3 + out[k2]) * N + tm) * Z; if (p === 0) cnt[b0]++; if (p < L.top) cnt[b0 + 1]++; if (p >= N - L.drop) cnt[b0 + 2]++; }
+      }
+      for (k2 = 0; k2 < K; k2++) nO[k2 * 3 + out[k2]]++;
+      lines[0][s] = pts[ord[0]]; lines[1][s] = pts[ord[L.top - 1]]; lines[2][s] = pts[ord[safeAt]];
     }
     var T = L.t.map(function (row) {
       var k = L.idx[row[0]], t = L.teams[k], tb = L.tab[k], a = Array.prototype.slice.call(all[k]).sort(function (x, y) { return x - y; }), sum = 0;
@@ -144,9 +180,37 @@ var MODEL = (function () {
     L.idx = {}; T.forEach(function (o, n) { L.idx[o.abbr] = n; });
     L.mu = mu;
     // Notes dans l'ordre des vues, pour les expliquer à l'écran.
+    L.stakes = stakes(L, fx, K, cnt, nO, N, Z);
+    L.lines = linesOf(lines, hN, hSafe, hTop, hWin);
     L.Rv = { att: remap.map(function (i2) { return R.att[i2]; }), def: remap.map(function (i2) { return R.def[i2]; }), muH: R.muH, muA: R.muA };
   }
 
+  /* Pour chaque match de la prochaine journée et chaque club : probabilité de titre, de qualification, de relégation
+     selon que le match finit en 1, N ou 2. L'écart entre le meilleur et le pire cas mesure l'enjeu. */
+  function stakes(L, fx, K, cnt, nO, N, Z) {
+    var list = [], ZN = ['title', 'top', 'drop'];
+    for (var k = 0; k < K; k++) {
+      var h = fx[k][0], a = fx[k][1], f = { h: L.teams[h].abbr, a: L.teams[a].abbr, n: [nO[k * 3] / SIMS, nO[k * 3 + 1] / SIMS, nO[k * 3 + 2] / SIMS], items: [], sum: 0 };
+      for (var t = 0; t < N; t++) for (var z = 0; z < Z; z++) {
+        var pr = [0, 1, 2].map(function (o) { var n = nO[k * 3 + o]; return n ? cnt[((k * 3 + o) * N + t) * Z + z] / n : NaN; });
+        if (pr.some(isNaN)) continue;
+        var sw = Math.max(pr[0], pr[1], pr[2]) - Math.min(pr[0], pr[1], pr[2]);
+        if (sw >= 0.01) f.items.push({ team: L.teams[t].abbr, zone: ZN[z], p: pr, swing: sw, own: t === h || t === a });
+        f.sum += sw;
+      }
+      f.items.sort(function (x, y) { return y.swing - x.swing; });
+      f.max = f.items.length ? f.items[0].swing : 0;
+      list.push(f);
+    }
+    return list.sort(function (x, y) { return y.sum - x.sum; });
+  }
+  function q(a, p) { var b = Array.prototype.slice.call(a).sort(function (x, y) { return x - y; }); return b[Math.min(b.length - 1, Math.floor(p * b.length))]; }
+  function linesOf(lines, hN, hSafe, hTop, hWin) {
+    var curve = function (h) { var o = []; for (var x = 0; x < hN.length; x++) if (hN[x] >= 30) o.push([x, h[x] / hN[x]]); return o; };
+    var at = function (h, p) { var c = curve(h); for (var i = 0; i < c.length; i++) if (c[i][1] >= p) return c[i][0]; return null; };
+    return { win: [q(lines[0], 0.1), q(lines[0], 0.5), q(lines[0], 0.9)], top: [q(lines[1], 0.1), q(lines[1], 0.5), q(lines[1], 0.9)], safe: [q(lines[2], 0.1), q(lines[2], 0.5), q(lines[2], 0.9)],
+      cSafe: curve(hSafe), cTop: curve(hTop), cWin: curve(hWin), safe90: at(hSafe, 0.9), top90: at(hTop, 0.9), win90: at(hWin, 0.9) };
+  }
   function prepare() {
     if (DATA.length) return;
     LIGUES.ligues.forEach(function (LG) { var L = shell(LG); assemble(L); DATA.push(L); });
@@ -169,8 +233,8 @@ var MODEL = (function () {
     var dates = Array.from(new Set(ms.map(function (m) { return m.d; }))).sort(), out = { n: 0, ll: 0, llBase: 0, rps: 0, rpsBase: 0, bins: [0, 1, 2, 3, 4].map(function () { return { p: 0, o: 0, n: 0 }; }) };
     dates.forEach(function (d) {
       var before = ms.filter(function (m) { return m.d < d; }), today = ms.filter(function (m) { return m.d === d; });
-      if (before.length < base.N) return;
-      var R = fit(base.N, before, d), fh = 1, fd = 1, fa = 1;
+      if (!priorOf(L.LG) && before.length < base.N) return;
+      var R = fit(base.N, before, d, priorOf(L.LG)), fh = 1, fd = 1, fa = 1;
       before.forEach(function (m) { if (m.hs > m.as) fh++; else if (m.hs === m.as) fd++; else fa++; });
       var s0 = fh + fd + fa, b = [fh / s0, fd / s0, fa / s0];
       today.forEach(function (m) {
@@ -222,5 +286,5 @@ var MODEL = (function () {
   function clearImports(key) { var all = stored(); delete all[key]; keep(all); rerun(key); }
 
   prepare();
-  return { run: run, rerun: rerun, whatIf: whatIf, evaluate: evaluate, importResults: importResults, clearImports: clearImports, fit: fit, match: match, pois: pois, SIMS: SIMS, MAXG: MAXG, PRIOR: PRIOR, HALF: HALF, snapshot: !!SNAP };
+  return { run: run, rerun: rerun, whatIf: whatIf, evaluate: evaluate, importResults: importResults, clearImports: clearImports, fit: fit, match: match, pois: pois, priorOf: priorOf, setElo: function (f) { MODELS_ELO = f; PRIORS = {}; }, SIMS: SIMS, MAXG: MAXG, PRIOR: PRIOR, HALF: HALF, snapshot: !!SNAP };
 })();

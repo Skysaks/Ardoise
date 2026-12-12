@@ -2,7 +2,7 @@
    Chaque leçon renvoie vers l'outil qui montre la même idée avec de vrais chiffres. */
 ACAD.modules.push({ k: 'm13', n: 'Reading and judging a model', d: 'From goals to probabilities, how to compare two models honestly, and how to explain a forecast to people who will act on it.', lessons: [
   { id: 'poissonwhy', t: 'From goals to probabilities', min: 6,
-    body: ['A forecast starts with two numbers per club: how many goals it scores and concedes compared with an average side. Recent matches count more, and every club starts from a few “average” matches so that one lucky week cannot make a contender.',
+    body: ['A forecast starts with two numbers per club: how many goals it scores and concedes compared with an average side. Recent matches count more, and every club starts from last season’s ratings, pulled towards the average because squads change in summer; promoted clubs start at the level of the sides that went down. One lucky week cannot make a contender.',
       'Multiply the league’s average by one side’s attack and the other side’s defence and you get the goals expected from each team in this match. Home advantage sits in that average: home sides score more, everywhere.',
       'Goals are rare and fairly independent, so their count follows a Poisson law. Cross the two laws and every scoreline gets a probability; adding up the cells gives win, draw and loss. The most likely single score is rarely above 12%: football is a low-scoring, high-variance game.'],
     key: ['Two ratings per club, measured against an average side', 'Expected goals = league average × attack × opposing defence', 'No exact score is likely: think in ranges, not predictions'],
@@ -43,7 +43,7 @@ if (typeof window !== 'undefined' && window.ARDOISE && window.ARDOISE.lang === '
   M.d = 'Des buts aux probabilités, comparer deux modèles honnêtement, et expliquer un pronostic à ceux qui vont agir.';
   var F = {
     poissonwhy: { t: 'Des buts aux probabilités',
-      body: ['Un pronostic commence par deux nombres par club : combien il marque et encaisse par rapport à une équipe moyenne. Les matchs récents pèsent plus, et chaque club part de quelques matchs « moyens » pour qu’une semaine heureuse ne fasse pas un candidat au titre.',
+      body: ['Un pronostic commence par deux nombres par club : combien il marque et encaisse par rapport à une équipe moyenne. Les matchs récents pèsent plus, et chaque club part de ses notes de la saison passée, rapprochées de la moyenne car l’effectif change l’été ; les promus partent du niveau des clubs descendus. Une semaine heureuse ne fait pas un candidat au titre.',
         'On multiplie la moyenne du championnat par l’attaque de l’un et la défense de l’autre : on obtient les buts attendus de chaque équipe dans ce match. L’avantage du terrain se loge dans cette moyenne : partout, on marque plus à domicile.',
         'Les buts sont rares et assez indépendants : leur nombre suit une loi de Poisson. En croisant les deux lois, chaque score reçoit une probabilité ; en additionnant les cases, on obtient victoire, nul et défaite. Le score exact le plus probable dépasse rarement 12 % : le foot marque peu et varie beaucoup.'],
       key: ['Deux notes par club, mesurées face à une équipe moyenne', 'Buts attendus = moyenne du championnat × attaque × défense adverse', 'Aucun score exact n’est probable : pensez en fourchettes'],

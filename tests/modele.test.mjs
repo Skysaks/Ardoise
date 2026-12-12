@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const files = ['01-donnees', '03-prevision', '04-structure', '05-coaching', '06-mouvement', '07-innovations', '08-academie', '09-academie-plus', '16-modeles', '17-academie-modeles'];
+const files = ['01-donnees', '03-prevision', '04-structure', '05-coaching', '06-mouvement', '07-innovations', '08-academie', '09-academie-plus', '16-modeles', '17-academie-modeles', '18-academie-saison'];
 function load(extra = {}) {
   const store = {};
   const ctx = vm.createContext({
@@ -155,10 +155,10 @@ test('académie : leçons complètes, quiz valides, liens et figures qui existen
   for (const e of ctx.AC.timeline) assert.ok(e.iv ? ctx.IV.by[e.iv] : okHref(e.h), `frise : ${e.t}`);
 });
 
-test('académie, suite : 13 modules, glossaire, cas de décision cohérents', () => {
-  assert.equal(ctx.AC.modules.length, 13);
+test('académie, suite : 14 modules, glossaire, cas de décision cohérents', () => {
+  assert.equal(ctx.AC.modules.length, 14);
   const lessons = new Set(ctx.AC.modules.flatMap((m) => m.lessons.map((l) => l.id)));
-  assert.equal(lessons.size, 39);
+  assert.equal(lessons.size, 42);
   const terms = ctx.AC.glossary.map((g) => g.t);
   assert.equal(new Set(terms).size, terms.length, 'terme en double');
   for (const g of ctx.AC.glossary) assert.ok(g.d.length > 20, g.t);

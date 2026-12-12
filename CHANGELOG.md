@@ -2,6 +2,27 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [2.8.0] — 2026-12-12
+
+### Ajouté
+
+- Prévisions : **point de départ 2025-26**. Les notes de chaque club partent de la saison précédente (rapprochée de la moyenne), les promus du niveau des clubs descendus, l’Elo de la note de fin de saison ramenée d’un tiers vers 1500. Données openfootball 2025-26 (domaine public) ajoutées au jeu de données.
+- Prévisions : **Les enjeux de la journée**, chaque match de la prochaine journée trié par ce qu’il change aux chances de titre, de qualification et de relégation de chaque club, y compris des clubs qui ne jouent pas.
+- Prévisions : **Les lignes de points**, totaux du champion, du dernier qualifié et du premier maintenu, courbes de chance par total final avec lecture au survol, et points manquants par club face au rythme prévu.
+- Prévisions : **Qui a eu de la chance ?**, points pris moins points attendus avec bande de bruit par club.
+- Prévisions : **Vous contre le modèle**, jeu de calibrage sur de vrais matchs au résultat caché, score de Brier, bilan et calibrage personnel.
+- Tactique : **recherche automatique** des meilleures innovations seules ou par paires contre l’adversaire choisi, avec robustesse face à tous les systèmes et essai en un clic.
+- Studio : gabarit **Les enjeux** (23 gabarits), avec sondage et textes par plateforme.
+- Académie : module 14 « Lire une saison » (ce que vaut un match, la part de chance, entraîner son jugement) ; 42 leçons, 84 questions.
+- Palette : accès direct aux enjeux, aux lignes de points, à la chance et au duel.
+- Tests : point de départ (centrage, promus, absence de saison précédente), cohérence exacte des enjeux avec les probabilités globales, ordre des lignes de points, comptes de la chance, gain hors échantillon ; parcours associés en anglais et en français.
+
+### Modifié
+
+- Sur les 131 matchs que l’ancienne version savait déjà prévoir, la log loss hors échantillon passe de 1,015 à 0,984 (z apparié = −1,7) ; les 102 matchs des premières journées sont désormais prévus aussi. Elo reste le moins bon des quatre modèles (écart avec Poisson z = 1,9).
+- Correction : le sélecteur de périmètre du labo des modèles ajoutait un écouteur à chaque bascule de la vue 3D.
+- Budget de taille porté à 2 000 Ko.
+
 ## [2.7.0] — 2026-12-12
 
 ### Ajouté

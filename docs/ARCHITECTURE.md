@@ -37,6 +37,7 @@ src/js/**/*.js ─────┘     • commentaire <!--instantane--> laissé 
 | | `15-diffusion.js` | `DIFF` : formats et limites de chaque plateforme, zones masquées, rédaction par plateforme, PDF |
 | | `16-modeles.js` | `MODELS` : Poisson, Dixon-Coles, Elo, moyenne ; notation hors échantillon et comparaison appariée |
 | | `17-academie-modeles.js` | module 13 de l’académie, anglais et français dans le même fichier |
+| | `18-academie-saison.js` | module 14 de l’académie (enjeux, chance, calibrage), anglais et français |
 | Moteur 3D | `js/3d/stade.js` | `A3D.Stadium`, `A3D.Skyline` |
 | Outils | `js/apps/accueil.js` … `studio.js`, `academie.js`, `carnet.js` | un bloc `{ … }` par outil, limité à sa section (`#app-…`) |
 | Coquille | `js/coque/80-palette.js`, `82-presentation.js`, `85-traduction.js`, `90-routeur.js` | palette de commandes, causerie, traduction de l’interface, routeur à transitions de vue |
@@ -45,12 +46,15 @@ Chaque outil interroge son propre sous-arbre (`ROOT.querySelector`), si bien que
 
 ## Modèle de prévision (`03-prevision.js`)
 
-1. **Notes** : pour chaque club, une attaque `a` et une défense `d` ; buts attendus à domicile `μ_dom · exp(a_i − d_j)`, à l’extérieur `μ_ext · exp(a_j − d_i)`, où `μ_dom` et `μ_ext` sont estimés sur le championnat. Ajustement par maximum de vraisemblance de Poisson, matchs pondérés par une demi-vie de 150 jours, et six matchs fictifs « moyens » par club pour amortir le début de saison.
+1. **Notes** : pour chaque club, une attaque `a` et une défense `d` ; buts attendus à domicile `μ_dom · exp(a_i − d_j)`, à l’extérieur `μ_ext · exp(a_j − d_i)`, où `μ_dom` et `μ_ext` sont estimés sur le championnat. Ajustement par maximum de vraisemblance de Poisson, matchs pondérés par une demi-vie de 150 jours.
+   **Point de départ** (`MODEL.priorOf`) : la saison précédente (`LG.precedente`, résultats 2025-26 réduits à `[jour depuis le 1er juillet, i, j, buts, buts]`) est ajustée avec le même modèle ; ses notes, multipliées par 0,9 puis recentrées, initialisent les pseudo-comptes de chaque club (dix matchs fictifs joués « à son niveau de l’an passé », plutôt que des matchs moyens). Un promu reçoit la moyenne des clubs descendus. Les moyennes de buts à domicile et à l’extérieur partent aussi de la saison précédente. Sans saison précédente, on retombe sur six matchs moyens par club. Les deux réglages (dix matchs, 0,9) ont été choisis sur les 233 matchs notés de 2026-27 : c’est un choix fait sur l’échantillon, à revalider en fin de saison.
 2. **Instantané** (build privé) : sans les buts, la force globale est recalée pour reproduire les points par match du classement.
 3. **Simulation** : 10 000 saisons, chaque match restant du calendrier officiel tiré score par score dans une grille 9 × 9 cumulée ; classement aux points, puis différence de buts, puis buts marqués.
 4. **Sorties** par club : distribution des places, titre, Europe, relégation, barrage, fourchette de points (10e–90e centile), différence de buts finale attendue, forme sur cinq matchs.
 5. **Scénarios** : `MODEL.whatIf(ligue, résultats)` ajoute des résultats hypothétiques à une copie de la ligue, la recalcule et la renvoie ; `DATA` et `localStorage` ne sont pas touchés.
-6. **Auto-évaluation** : journée par journée, le modèle est réajusté sur les seuls résultats antérieurs et ses probabilités 1-N-2 sont notées (log loss, RPS) face à la fréquence des issues du championnat ; calibration sur cinq tranches de probabilité.
+6. **Enjeux** : pendant la simulation, l’issue (1, N, 2) des matchs de la prochaine journée est gardée pour chaque saison, ainsi que la place finale de chaque club. Pour chaque match, chaque club et chaque zone (titre, top, relégation), on compte les saisons par issue : `P(zone | issue)`. La somme pondérée par la fréquence des issues redonne exactement la probabilité globale (testé). L’enjeu d’un match est la somme, sur tous les clubs et toutes les zones, de l’écart entre meilleur et pire cas.
+7. **Lignes de points** : points du champion, du dernier qualifié et du premier maintenu, saison par saison (médiane et 10e–90e centile) ; histogramme `(points finaux, place)` sur toutes les saisons et tous les clubs, d’où les courbes `P(maintien | points)` (et top, titre), lues seulement où au moins 30 saisons tombent sur ce total.
+8. **Auto-évaluation** : journée par journée, le modèle est réajusté sur les seuls résultats antérieurs et ses probabilités 1-N-2 sont notées (log loss, RPS) face à la fréquence des issues du championnat ; calibration sur cinq tranches de probabilité.
 
 ## Modèle structurel (`04-structure.js`)
 
@@ -59,6 +63,8 @@ Chaque système a deux formes (avec et sans ballon). Le terrain est découpé en
 ## Innovations (`07-innovations.js`)
 
 Une innovation est une fonction qui déplace des joueurs d’un système (positions avec ou sans ballon) et renvoie une raison quand elle ne s’applique pas (« needs a back four »). `INNOV.build(système, [clés])` les enchaîne sur une copie, signale les joueurs déplacés deux fois, et ne modifie jamais `F`. `INNOV.metrics` relit le résultat avec le modèle structurel : surnombres par tiers, couloirs tenus dans le dernier tiers, joueurs dans la surface et derrière le ballon, hauteur et largeur du bloc, zones atteintes en premier (le joueur de champ le plus proche du centre de la zone est à au moins 2 m de moins que l’adversaire le plus proche : une mesure de proximité qui complète les comptages), score d’équilibre des zones. Le tableau calcule en plus l’avantage du duel, comme pour une forme modifiée à la main, et peut écrire le résultat dans les positions personnalisées (`cr.cust`).
+
+**Recherche automatique** (`apps/tactique.js`, `optimise`) : toutes les innovations applicables seules et par paires (153 pour un 4-3-3), sans conflit de joueur ; gain = variation du score d’équilibre des zones avec et sans ballon face au système adverse. Une paire n’est retenue que si elle dépasse sa meilleure moitié de 0,05 ; aucune innovation n’apparaît plus de deux fois. La robustesse est le gain moyen de `E.T` face à tous les systèmes modernes. L’avantage du duel, normalisé et borné à ±100, n’est pas utilisé pour classer : il sature dès qu’une innovation ajoute du monde dans une zone.
 
 Un gardien dans son but (x < 10) n’entre pas dans les comptes de zones ; s’il avance, il compte comme joueur de champ. C’est ce qui rend mesurable le « gardien relanceur ».
 
@@ -81,6 +87,8 @@ Le choix vient de `localStorage` (`ardoise.langue`), sinon de la langue du navig
 Les trois modèles partent des mêmes matchs joués. Poisson et Dixon-Coles partagent les notes d’attaque et de défense de `MODEL.fit` ; Dixon-Coles multiplie les quatre cases 0-0, 1-0, 0-1 et 1-1 par τ(ρ) puis renormalise la grille, ρ étant choisi par vraisemblance sur tous les matchs avec un a priori gaussien centré sur −0,05 (écart type 0,05), borné entre −0,2 et 0,1. Elo met à jour une note par club dans l’ordre chronologique (K = 20, 65 points d’avantage du terrain, poids croissant avec l’écart de buts) ; le nul vient du modèle de Davidson, dont le paramètre ν est calé sur la part de nuls observée. La moyenne mélange les trois probabilités.
 
 La notation reprend la règle de `MODEL.evaluate` : avant chaque date, tout est réajusté sur les seuls matchs antérieurs. Pour chaque match on garde le log loss, le RPS, le Brier et le bon pronostic de chaque modèle, ce qui permet une comparaison appariée (même match, deux modèles) : moyenne des différences de log loss et erreur type ; l’écart n’est déclaré qu’au-delà de ±1,96 erreur type. Les résultats sont mis en cache par jeu de championnats.
+
+**Chance** (`MODELS.luck`) : pour chaque match noté hors échantillon, points attendus `3·p(victoire) + p(nul)` et variance `9·p(victoire) + p(nul) − attendu²` ; l’écart points − attendus est rapporté à la racine de la somme des variances. **Duel** : l’écran tire un match de ces mêmes lignes, cache le score, et note la répartition de l’utilisateur et celle de Poisson au score de Brier ; le bilan (`ardoise.duel`) garde les sommes et cinq tranches de calibrage.
 
 L’écran « Pourquoi ce pronostic ? » lit `L.Rv` (les notes remises dans l’ordre des vues) et `MODEL.pois` : il refait à l’écran le calcul exact du modèle, sans approximation.
 

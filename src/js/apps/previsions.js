@@ -100,7 +100,7 @@ function skyline(){
  sky=A3D.Skyline($('#sky'),{rows:T.map(t=>t.name),cols:L.N,value:(r,c)=>T[r].pos[c],height:14,
   onHover:(u,e)=>{if(!u){tip.hidden=true;return}tip.hidden=false;tip.textContent=`${T[u.r].name}: ${ord(u.c+1)} in ${(u.v*100).toFixed(1)}% of seasons`;const rc=$('#sky').getBoundingClientRect();tip.style.left=Math.min(rc.width-220,e.clientX-rc.left+14)+'px';tip.style.top=(e.clientY-rc.top+14)+'px'}});
 }
-function setSky(on){skyOn=on;$('#mdsc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mScope=b.dataset.v;models()}});
+function setSky(on){skyOn=on;
 ROOT.querySelectorAll('[data-sky]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.sky==='on')===on)));$('#sky').hidden=!on;$('#hmw').hidden=on;skyline()}
 
 /* Focus club : distribution des places et calendrier restant */
@@ -177,7 +177,7 @@ function why(){const el=$('#whyb');if(!el||!L.Rv)return;const i=lab.h,j=lab.a,H=
  $('#whyh').textContent=tr(`Why ${pc(m.h)} / ${pc(m.d)} / ${pc(m.a)}? ${H.name} v ${A.name}, step by step`,`Pourquoi ${pc(m.h)} / ${pc(m.d)} / ${pc(m.a)} ? ${H.name}–${A.name}, étape par étape`);
  el.innerHTML=`<p class="plain"><b>${tr('In plain words','En clair')}</b>${esc(plain(H.name,A.name,m))}</p>
  <ol class="steps">
- <li><h3>${tr('1. How strong each side is','1. La force de chaque équipe')}</h3><p>${tr('From every goal scored and conceded this season (recent matches count more), each club gets two multipliers against an average side.','À partir de chaque but marqué et encaissé cette saison (les matchs récents pèsent plus), chaque club reçoit deux multiplicateurs face à une équipe moyenne.')}</p>
+ <li><h3>${tr('1. How strong each side is','1. La force de chaque équipe')}</h3><p>${tr('From every goal scored and conceded this season (recent matches count more), each club gets two multipliers against an average side.','À partir de chaque but marqué et encaissé cette saison (les matchs récents pèsent plus), chaque club reçoit deux multiplicateurs face à une équipe moyenne.')}</p>${L.prior?`<p class="mut">${(()=>{const pr=[H,A].filter(t=>L.prior.promoted.includes(t.abbr)).map(t=>t.name);return tr(`Starting point: each club’s ${L.prior.saison} ratings, pulled towards the average (squads change in summer), worth ten matches; this season’s goals then take over.${pr.length?` ${pr.join(' and ')} ${pr.length>1?'were':'was'} promoted, so ${pr.length>1?'they start':'it starts'} at the level of the sides that went down.`:''}`,`Point de départ : les notes ${L.prior.saison} de chaque club, rapprochées de la moyenne (l’effectif change l’été), comptées comme dix matchs ; les buts de cette saison prennent ensuite le relais.${pr.length?` ${pr.join(' et ')} ${pr.length>1?'sont promus et partent':'est promu et part'} du niveau des clubs descendus.`:''}`)})()}</p>`:''}
   <div class="mtr"><b>${esc(H.name)}</b>${meter(aH,tr('goals scored vs average','buts marqués vs la moyenne'))}${meter(dH,tr('goals conceded vs average (lower is better)','buts encaissés vs la moyenne (plus bas = mieux)'))}<b>${esc(A.name)}</b>${meter(aA,tr('goals scored vs average','buts marqués vs la moyenne'))}${meter(dA,tr('goals conceded vs average (lower is better)','buts encaissés vs la moyenne (plus bas = mieux)'))}</div></li>
  <li><h3>${tr('2. Expected goals for this match','2. Les buts attendus de ce match')}</h3><p>${tr('Multiply the league’s average by the attack of one side and the defence of the other.','On multiplie la moyenne du championnat par l’attaque de l’un et la défense de l’autre.')}</p>
   <p class="eq">${esc(H.name)} : ${nf2(R.muH,2)} × ${nf2(aH,2)} × ${nf2(dA,2)} = <b>${nf2(m.lh,2)}</b><br>${esc(A.name)} : ${nf2(R.muA,2)} × ${nf2(aA,2)} × ${nf2(dH,2)} = <b>${nf2(m.la,2)}</b></p>
@@ -207,6 +207,85 @@ function models(){clearTimeout(MS);$('#mdb').innerHTML=`<p class="mut">${tr('Sco
   h+=`<p class="mut">${tr(`Fitted on this league: Dixon-Coles correction ρ = ${f0.rho.toFixed(2)} (negative: more 0-0 and 1-1 than two independent Poissons); Elo home advantage ${MODELS.ELO_H} points, K = ${MODELS.ELO_K}, Davidson draw parameter ν = ${f0.nu.toFixed(2)}.`,`Calé sur ce championnat : correction de Dixon-Coles ρ = ${nf2(f0.rho,2)} (négatif : plus de 0-0 et de 1-1 que deux Poisson indépendantes) ; Elo avec ${MODELS.ELO_H} points d’avantage du terrain, K = ${MODELS.ELO_K}, paramètre de nul de Davidson ν = ${nf2(f0.nu,2)}.`)}</p>`;
   $('#mdb').innerHTML=h},80)}
 
+
+/* ---------- Enjeux de la journée : ce que vaut chaque match pour le titre, la qualification et le maintien ---------- */
+const ZN=z=>z==='title'?tr('title','titre'):z==='top'?tr(`top ${L.top}`,`top ${L.top}`):tr('relegation','relégation');
+const nm=a=>L.T[L.idx[a]].name;
+function stakes(){
+ const S=(L.stakes||[]).filter(f=>f.items.length);
+ if(!S.length){$('#stk').innerHTML=`<p class="mut">${tr('No fixture left to play.','Plus aucun match à jouer.')}</p>`;return}
+ const mx=S[0].sum||1;
+ $('#stkh').textContent=tr(`What's at stake: ${nm(S[0].h)} v ${nm(S[0].a)} moves the most`,`Les enjeux : ${nm(S[0].h)} – ${nm(S[0].a)} pèse le plus`);
+ $('#stk').innerHTML=S.map((f,n)=>`<article class="sk${n===0?' top':''}"><header><button type="button" class="skm" data-h="${L.idx[f.h]}" data-a="${L.idx[f.a]}">${esc(nm(f.h))} <span>–</span> ${esc(nm(f.a))}</button><span class="skv" title="${tr('Sum of the swings in title, qualification and relegation chances, all clubs','Somme des écarts de chances de titre, de qualification et de relégation, tous clubs')}"><i style="width:${(f.sum/mx*100).toFixed(1)}%"></i></span><em>${Math.round(f.sum*100)} ${tr('pts at stake','pts en jeu')}</em></header>
+ <div class="skl"><span></span><span>${tr('Home win','Victoire dom.')}</span><span>${tr('Draw','Nul')}</span><span>${tr('Away win','Victoire ext.')}</span></div>
+ ${f.items.slice(0,n===0?5:3).map(it=>`<div class="skr${it.own?'':' oth'}"><span><b>${esc(nm(it.team))}</b> · ${ZN(it.zone)}</span>${it.p.map((v,o)=>{const hi=v===Math.max(...it.p),lo=v===Math.min(...it.p),good=it.zone==='drop'?lo:hi,bad=it.zone==='drop'?hi:lo;return`<span class="${hi?'hi ':''}${good?'gd':bad?'bd':''}"><i style="width:${Math.max(2,v*100).toFixed(1)}%"></i>${fp(v)}</span>`}).join('')}</div>`).join('')}
+ </article>`).join('')+`<p class="note">${tr('Clubs in grey are not playing in that match: the result still moves their season. Each row reads left to right: the club’s chance if the home side wins, if it is a draw, if the away side wins. Green marks the best case for that club, red the worst.','Les clubs en gris ne jouent pas ce match : le résultat change quand même leur saison. Chaque ligne se lit de gauche à droite : la chance du club si l’équipe à domicile gagne, en cas de nul, si l’équipe à l’extérieur gagne. En vert le meilleur cas pour ce club, en rouge le pire.')}</p>`;
+}
+
+/* ---------- Lignes de points ---------- */
+function lines(){
+ const Ln=L.lines;if(!Ln)return;const r=a=>`${a[1]} <small>(${a[0]}–${a[2]})</small>`;
+ $('#lnk').innerHTML=[[tr('Champion','Champion'),Ln.win,Ln.win90,'var(--g)'],[tr(`Last of the top ${L.top}`,`Dernier du top ${L.top}`),Ln.top,Ln.top90,'var(--dr)'],[tr('First club to stay up','Premier maintenu'),Ln.safe,Ln.safe90,'var(--aw)']].map(([t,a,n,c])=>`<div class="lnt"><span><i style="background:${c}"></i>${t}</span><b>${r(a)}</b><em>${tr('median points (80% range)','points médians (80 % des saisons)')}${n!=null?` · ${tr(`90% sure from ${n}`,`sûr à 90 % dès ${n}`)}`:''}</em></div>`).join('');
+ const C=[[Ln.cWin,'var(--g)',tr('title','titre')],[Ln.cTop,'var(--dr)',`top ${L.top}`],[Ln.cSafe,'var(--aw)',tr('stay up','maintien')]],xs=Ln.cSafe.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs);
+ const W=640,H=240,m={l:40,r:70,t:12,b:30},X=x=>m.l+(x-x0)/(x1-x0||1)*(W-m.l-m.r),Y=y=>m.t+(1-y)*(H-m.t-m.b);
+ let g='';[0,.25,.5,.75,1].forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" class="gr"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end" class="ax">${v*100}%</text>`});
+ for(let x=Math.ceil(x0/10)*10;x<=x1;x+=10)g+=`<text x="${X(x)}" y="${H-8}" text-anchor="middle" class="ax">${x}</text>`;
+ C.forEach(([c,col,lab])=>{const p=c.filter(q=>q[0]>=x0&&q[0]<=x1);if(!p.length)return;g+=`<path d="${p.map((q,i)=>(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="2"/>`;const e=p.find(q=>q[1]>=.5)||p[p.length-1];g+=`<text x="${X(e[0])-8}" y="${Y(.5)+4}" text-anchor="end" class="lb">${lab}</text>`});
+ [[Ln.safe90,'var(--aw)'],[Ln.top90,'var(--dr)'],[Ln.win90,'var(--g)']].forEach(([x,c])=>{if(x!=null&&x>=x0&&x<=x1)g+=`<circle cx="${X(x)}" cy="${Y(.9)}" r="4.5" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`});
+ $('#lnc').innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="lnsv" role="img" aria-label="${tr('Chance of each outcome by final points','Chance de chaque issue selon les points finaux')}">${g}<line class="cur" id="lncur" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" visibility="hidden"/></svg><p class="mut" id="lnr">${tr('Hover or drag across the chart to read any total.','Survolez ou glissez sur le graphique pour lire n’importe quel total.')}</p>`;
+ const sv=$('#lnc svg'),at=(c,x)=>{const q=c.find(p=>p[0]===x);return q?q[1]:x<c[0][0]?0:1};
+ sv.addEventListener('pointermove',e=>{const b=sv.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*W,x=Math.round(x0+(px-m.l)/(W-m.l-m.r)*(x1-x0));if(x<x0||x>x1)return;const cu=$('#lncur');cu.setAttribute('x1',X(x));cu.setAttribute('x2',X(x));cu.setAttribute('visibility','visible');
+  $('#lnr').textContent=tr(`With ${x} points: stays up ${fp(at(Ln.cSafe,x))}, top ${L.top} ${fp(at(Ln.cTop,x))}, title ${fp(at(Ln.cWin,x))}.`,`Avec ${x} points : maintien ${fp(at(Ln.cSafe,x))}, top ${L.top} ${fp(at(Ln.cTop,x))}, titre ${fp(at(Ln.cWin,x))}.`)});
+ const rows=L.T.map(t=>{const left=L.total-t.n,pace=left?(t.mean-t.pts)/left:0,tg=t.top4>.15&&Ln.top90!=null?['top',Ln.top90]:t.drop>.02&&Ln.safe90!=null?['safe',Ln.safe90]:null;if(!tg)return null;const need=Math.max(0,tg[1]-t.pts),ppg=left?need/left:0;return{t,left,pace,tg,need,ppg}}).filter(Boolean);
+ $('#lnt').innerHTML=`<h3>${tr('What each club still needs','Ce qu’il manque à chaque club')}</h3><div class="scroll"><table class="lntb"><thead><tr><th>Club</th><th>${tr('Target','Objectif')}</th><th class="num">${tr('Points needed','Points à prendre')}</th><th class="num">${tr('Per game','Par match')}</th><th class="num">${tr('Model pace','Rythme prévu')}</th></tr></thead><tbody>${rows.map(o=>`<tr><th scope="row">${esc(o.t.name)}</th><td>${o.tg[0]==='top'?`top ${L.top}`:tr('stay up','maintien')} (${o.tg[1]})</td><td class="num">${o.need}</td><td class="num">${o.ppg.toFixed(2)}</td><td class="num ${o.pace>=o.ppg?'pos':'neg'}">${o.pace.toFixed(2)}</td></tr>`).join('')}</tbody></table></div><p class="mut">${tr('Target: the total that was enough in 90% of simulated seasons. Model pace: points per game the model expects from the remaining fixtures. Green when the expected pace reaches the target.','Objectif : le total qui suffisait dans 90 % des saisons simulées. Rythme prévu : points par match attendus par le modèle sur les matchs restants. En vert quand ce rythme atteint l’objectif.')}</p>`;
+}
+
+/* ---------- Qui a eu de la chance ? ---------- */
+let LKT=0;
+function luck(){clearTimeout(LKT);$('#lkb').innerHTML=`<p class="mut">${tr('Replaying every matchday…','Rejeu de chaque journée…')}</p>`;
+ LKT=setTimeout(()=>{const k0=L.key,R=MODELS.luck(k0);if(L.key!==k0)return;if(!R.length){$('#lkb').innerHTML=`<p class="mut">${tr('Not enough results yet.','Pas encore assez de résultats.')}</p>`;return}
+  const mx=Math.max(...R.map(o=>Math.abs(o.diff)),1),top=R[0],bot=R[R.length-1];
+  $('#lkh').textContent=tr(`Who has been lucky? ${top.diff>0?nm(top.abbr)+' most, ':''}${bot.diff<0?nm(bot.abbr)+' least':''}`,`Qui a eu de la chance ? ${top.diff>0?nm(top.abbr)+' le plus':''}${top.diff>0&&bot.diff<0?', ':''}${bot.diff<0?nm(bot.abbr)+' le moins':''}`);
+  $('#lkb').innerHTML=`<div class="lk">${R.map(o=>`<div class="lkr${Math.abs(o.z)>=1.65?' far':''}"><span class="lkn">${esc(nm(o.abbr))}</span><span class="lkb"><i class="${o.diff>=0?'p':'n'}" style="${o.diff>=0?'left:50%':'right:50%'};width:${(Math.abs(o.diff)/mx*50).toFixed(1)}%"></i></span><span class="num">${o.diff>=0?'+':'−'}${Math.abs(o.diff).toFixed(1)}</span><span class="mut lkx">${o.pts} ${tr('pts','pts')} · ${o.xp.toFixed(1)} ${tr('expected','attendus')}</span></div>`).join('')}</div>
+  <p class="mut">${tr(`Bold rows sit outside what normal luck explains (more than 1.65 standard deviations, from the spread of possible results in each game). Everything else is ordinary noise: a club can be 3 points above or below its games over a month without anything changing in how it plays.`,`Les lignes en gras sortent de ce que la chance ordinaire explique (plus de 1,65 écart type, calculé sur la dispersion des résultats possibles de chaque match). Le reste est du bruit ordinaire : un club peut être 3 points au-dessus ou en dessous de ses matchs sur un mois sans que rien ne change dans son jeu.`)}</p>`},120)}
+
+/* ---------- Toi contre le modèle ---------- */
+const DK='ardoise.duel';let DU=null;
+const dget=()=>{try{return JSON.parse(localStorage.getItem(DK))||{n:0,u:0,m:0,b:[0,0,0,0,0].map(()=>[0,0,0])}}catch(e){return{n:0,u:0,m:0,b:[0,0,0,0,0].map(()=>[0,0,0])}}};
+const dset=v=>{try{localStorage.setItem(DK,JSON.stringify(v))}catch(e){}};
+const brier=(p,o)=>p.reduce((s,v,k)=>s+(v-(k===o?1:0))**2,0);
+function duel(next){
+ const rows=MODELS.backtest([L.key]).rows;if(!rows.length){$('#dlw').innerHTML=`<p class="mut">${tr('Not enough results yet.','Pas encore assez de résultats.')}</p>`;return}
+ if(next||!DU||DU.key!==L.key){const r=rows[Math.floor(Math.random()*rows.length)];DU={key:L.key,r,c:[45,72],done:false}}
+ drawDuel();
+}
+function drawDuel(){
+ const r=DU.r,c=DU.c,p=[c[0],c[1]-c[0],100-c[1]],rec=dget(),H=nm(r.h),A=nm(r.a);
+ let h=`<div class="dlm"><span class="mut">${day(r.d)}</span><b>${esc(H)} <span>–</span> ${esc(A)}</b>${DU.done?`<strong class="dls">${r.hs}–${r.as}</strong>`:''}</div>
+ <div class="dlbar" id="dlbar"><i style="flex:${p[0]} 1 0;background:var(--g)"></i><i style="flex:${p[1]} 1 0;background:var(--dr)"></i><i style="flex:${p[2]} 1 0;background:var(--aw)"></i>
+ ${DU.done?'':c.map((v,k)=>`<span class="dlh" role="slider" tabindex="0" data-k="${k}" aria-label="${k?tr('Draw / away boundary','Limite nul / extérieur'):tr('Home / draw boundary','Limite domicile / nul')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}" style="left:${v}%"></span>`).join('')}</div>
+ <div class="dlv"><span>${tr('Home win','Victoire dom.')} <b>${p[0]}%</b></span><span>${tr('Draw','Nul')} <b>${p[1]}%</b></span><span>${tr('Away win','Victoire ext.')} <b>${p[2]}%</b></span></div>`;
+ if(DU.done){const q=r.poisson.q,u=DU.bu,mb=DU.bm;
+  h+=`<div class="dlr"><div><span>${tr('Model','Modèle')}</span>${tri(q[0],q[1],q[2])}<em>${pc(q[0])} · ${pc(q[1])} · ${pc(q[2])}</em></div>
+  <p class="dlvd ${u<mb?'pos':u>mb?'neg':''}">${u<mb?tr('You beat the model on this one.','Vous battez le modèle sur ce match.'):u>mb?tr('The model wins this one.','Le modèle gagne ce match.'):tr('Dead heat.','Égalité parfaite.')} Brier : ${tr('you','vous')} ${nf2(u,3)} · ${tr('model','modèle')} ${nf2(mb,3)}</p></div>`}
+ h+=`<div class="acts">${DU.done?`<button class="btn pri" type="button" id="dl-nx">${tr('Next match','Match suivant')}</button>`:`<button class="btn pri" type="button" id="dl-go">${tr('Reveal the result','Révéler le résultat')}</button><button class="btn" type="button" id="dl-sk">${tr('Another match','Un autre match')}</button>`}${rec.n?`<button class="btn" type="button" id="dl-rs">${tr('Reset my record','Remettre à zéro')}</button>`:''}</div>`;
+ if(rec.n){const du=rec.u/rec.n,dm=rec.m/rec.n,cal=rec.b.map((b,i)=>b[2]>=4?{i,p:b[0]/b[2],o:b[1]/b[2],n:b[2]}:null).filter(Boolean),hi=cal.filter(x=>x.i>=3),gap=hi.length?hi.reduce((s,x)=>s+(x.p-x.o)*x.n,0)/hi.reduce((s,x)=>s+x.n,0):null;
+  h+=`<div class="dlrec"><div><b>${rec.n}</b><span>${tr('matches played','matchs joués')}</span></div><div><b>${nf2(du,3)}</b><span>${tr('your average Brier','votre Brier moyen')}</span></div><div><b>${nf2(dm,3)}</b><span>${tr('model average Brier','Brier moyen du modèle')}</span></div><div><b class="${du<=dm?'pos':'neg'}">${du<=dm?tr('ahead','devant'):tr('behind','derrière')}</b><span>${tr('over your record','sur l’ensemble')}</span></div></div>`;
+  if(cal.length)h+=`<p class="mut">${tr('Your calibration','Votre calibrage')} : ${cal.map(x=>tr(`when you say ${x.i*20}–${x.i*20+20}%, it happens ${pc(x.o)}% of the time`,`quand vous dites ${x.i*20}–${x.i*20+20} %, c’est arrivé ${pc(x.o)} % du temps`)).join(' · ')}.${gap!=null&&rec.n>=10?' '+(gap>.08?tr('You are overconfident on strong opinions: pull them towards the middle.','Vous êtes trop sûr de vous sur vos convictions fortes : rapprochez-les du centre.'):gap<-.08?tr('You are too timid on strong opinions: back them more.','Vous êtes trop prudent sur vos convictions fortes : assumez-les davantage.'):tr('Your strong opinions are well calibrated.','Vos convictions fortes sont bien calibrées.')):''}</p>`}
+ $('#dlw').innerHTML=h;
+}
+function duelReveal(){const r=DU.r,c=DU.c,p=[c[0]/100,(c[1]-c[0])/100,(100-c[1])/100],rec=dget();DU.bu=brier(p,r.o);DU.bm=brier(r.poisson.q,r.o);DU.done=true;
+ rec.n++;rec.u+=DU.bu;rec.m+=DU.bm;p.forEach((v,k)=>{const b=rec.b[Math.min(4,Math.floor(v*5))];b[0]+=v;b[1]+=k===r.o?1:0;b[2]++});dset(rec);drawDuel()}
+$('#dlw').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='dl-go')duelReveal();else if(t.id==='dl-nx'||t.id==='dl-sk')duel(true);else if(t.id==='dl-rs'){dset(null);try{localStorage.removeItem(DK)}catch(e){}drawDuel()}});
+(()=>{let drag=null;const setC=(k,v)=>{const c=DU.c;v=Math.round(Math.max(0,Math.min(100,v)));if(k===0)c[0]=Math.min(v,c[1]);else c[1]=Math.max(v,c[0]);drawDuel();const hd=$(`.dlh[data-k="${k}"]`);if(hd&&drag==null)hd.focus()};
+ const W=$('#dlw');
+ W.addEventListener('pointerdown',e=>{const bar=e.target.closest('#dlbar');if(!bar||DU.done)return;const b=bar.getBoundingClientRect(),v=(e.clientX-b.left)/b.width*100,c=DU.c;drag=Math.abs(v-c[0])<=Math.abs(v-c[1])?0:1;if(c[0]===c[1])drag=v<c[0]?0:1;setC(drag,v);e.preventDefault()});
+ addEventListener('pointermove',e=>{if(drag==null)return;const bar=$('#dlbar');if(!bar)return;const b=bar.getBoundingClientRect();setC(drag,(e.clientX-b.left)/b.width*100)});
+ addEventListener('pointerup',()=>{drag=null});
+ W.addEventListener('keydown',e=>{const hd=e.target.closest('.dlh');if(!hd)return;const k=+hd.dataset.k,st=e.shiftKey?10:1,d={ArrowRight:st,ArrowUp:st,ArrowLeft:-st,ArrowDown:-st}[e.key];if(d==null)return;e.preventDefault();setC(k,DU.c[k]+d)});
+})();
+$('#stk').addEventListener('click',e=>{const b=e.target.closest('.skm');if(b){setLab(+b.dataset.h,+b.dataset.a);$('#lab').scrollIntoView({behavior:'smooth'})}});
+
 /* Import de résultats */
 function importUI(){
  const n=L.imported;$('#imp-clr').hidden=!n;
@@ -221,6 +300,7 @@ $('#imp-go').addEventListener('click',()=>{
 });
 $('#imp-clr').addEventListener('click',()=>{const k=L.key;MODEL.clearImports(k);$('#imp-msg').textContent='Your results were removed.';L=null;set(k)});
 ROOT.querySelectorAll('[data-sky]').forEach(b=>b.addEventListener('click',()=>setSky(b.dataset.sky==='on')));
+$('#mdsc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mScope=b.dataset.v;models()}});
 
 function europe(){
  $('#eul').innerHTML=D.map(x=>{const t=[...x.T].sort((a,b)=>b.title-a.title).slice(0,3);return `<button class="eb" type="button" data-k="${x.key}" aria-current="${x===L}"><h3>${esc(x.name)}</h3>${t.map(y=>`<div class="er"><span class="nm">${esc(y.name)}</span><span class="num">${fp(y.title)}</span><span class="bar"><i style="width:${(y.title*100).toFixed(1)}%"></i></span></div>`).join('')}</button>`}).join('');
@@ -238,7 +318,7 @@ function set(k){
  if(!byKey[k]||(L&&L.key===k))return;L=byKey[k];
  head();heat();const rows=fixtures();sel();
  const pick=rows.slice().sort((a,b)=>Math.min(L.T[b.i].r,L.T[b.j].r)-Math.min(L.T[a.i].r,L.T[a.j].r))[0];
- setLab(pick?pick.i:0,pick?pick.j:1);table();europe();last();importUI();skyline();evaluation();whatif();club();models();
+ setLab(pick?pick.i:0,pick?pick.j:1);table();europe();last();importUI();skyline();evaluation();whatif();club();models();stakes();lines();luck();DU=null;setTimeout(()=>duel(),200);
 }
 function go(k){set(k);if(location.hash!=='#matchday-'+k){try{location.hash='matchday-'+k}catch(e){}}}
 

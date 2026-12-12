@@ -37,8 +37,10 @@ var MODELS = (function () {
 
   /* Elo : une note par club, mise à jour après chaque match selon l'écart entre résultat et attente ; les victoires
      larges comptent un peu plus. Le nul vient du modèle de Davidson, calé sur la part de nuls observée. */
-  function eloRatings(N, played) {
-    var r = new Float64Array(N).fill(1500), ms = played.slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+  function eloRatings(N, played, init) {
+    var r = new Float64Array(N).fill(1500);
+    if (init) for (var q = 0; q < N; q++) r[q] = init[q];
+    var ms = played.slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
     ms.forEach(function (m) {
       var e = 1 / (1 + Math.pow(10, -(r[m.h] + ELO_H - r[m.a]) / 400)), s = m.hs > m.as ? 1 : m.hs === m.as ? 0.5 : 0, gd = Math.abs(m.hs - m.as);
       var g = gd <= 1 ? 1 : gd === 2 ? 1.5 : (11 + gd) / 8, dl = ELO_K * g * (s - e);
@@ -63,8 +65,8 @@ var MODELS = (function () {
   }
 
   /* Construit les quatre modèles sur un ensemble de matchs joués ; renvoie une fonction (i, j) -> [1, N, 2]. */
-  function build(N, played, asOf) {
-    var R = MODEL.fit(N, played, asOf), rho = fitRho(R, played), er = eloRatings(N, played), nu = fitNu(er, played);
+  function build(N, played, asOf, prior) {
+    var R = MODEL.fit(N, played, asOf, prior), rho = fitRho(R, played), er = eloRatings(N, played, prior && prior.elo), nu = fitNu(er, played);
     var f = {
       poisson: function (i, j) { var L = lambdas(R, i, j), m = MODEL.match(L[0], L[1]); return [m.h, m.d, m.a]; },
       dc: function (i, j) { var L = lambdas(R, i, j), m = dcMatch(L[0], L[1], rho); return [m.h, m.d, m.a]; },
@@ -91,12 +93,13 @@ var MODELS = (function () {
     var dates = Array.from(new Set(ms.map(function (m) { return m.d; }))).sort(), rows = [];
     dates.forEach(function (d) {
       var before = ms.filter(function (m) { return m.d < d; }), today = ms.filter(function (m) { return m.d === d; });
-      if (before.length < N) return;
-      var f = build(N, before, d), c = [1, 1, 1];
+      var prior = MODEL.priorOf(LG);
+      if (!prior && before.length < N) return;
+      var f = build(N, before, d, prior), c = [1, 1, 1];
       before.forEach(function (m) { c[outcome(m)]++; });
       var s0 = c[0] + c[1] + c[2], base = [c[0] / s0, c[1] / s0, c[2] / s0];
       today.forEach(function (m) {
-        var o = outcome(m), row = { o: o, d: d, base: score(base, o) };
+        var o = outcome(m), row = { o: o, d: d, lg: LG.cle, h: LG.equipes[m.h][0], a: LG.equipes[m.a][0], hs: m.hs, as: m.as, base: score(base, o) };
         KINDS.forEach(function (k) { var q = f[k](m.h, m.a); row[k] = score(q, o); row[k].q = q; });
         rows.push(row);
       });
@@ -122,6 +125,16 @@ var MODELS = (function () {
     var v = d.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0) / (n - 1), se = Math.sqrt(v / n);
     return { n: n, mean: m, se: se, z: se > 0 ? m / se : 0 };
   }
+  /* Qui a eu de la chance ? Points attendus avant chaque match (prévision hors échantillon du modèle principal)
+     contre points réellement pris. Un écart positif = plus de points que ce que le jeu annonçait avant coup. */
+  function luck(key) {
+    var b = backtest([key]), acc = {};
+    b.rows.forEach(function (r) {
+      var q = r.poisson.q, xh = 3 * q[0] + q[1], xa = 3 * q[2] + q[1], ph = r.o === 0 ? 3 : r.o === 1 ? 1 : 0, pa = r.o === 2 ? 3 : r.o === 1 ? 1 : 0;
+      [[r.h, xh, ph, 9 * q[0] + q[1]], [r.a, xa, pa, 9 * q[2] + q[1]]].forEach(function (t) { var o = acc[t[0]] || (acc[t[0]] = { abbr: t[0], n: 0, xp: 0, pts: 0, v: 0 }); o.n++; o.xp += t[1]; o.pts += t[2]; o.v += t[3] - t[1] * t[1]; });
+    });
+    return Object.keys(acc).map(function (k) { var o = acc[k]; o.diff = o.pts - o.xp; o.z = o.v > 0 ? o.diff / Math.sqrt(o.v) : 0; return o; }).sort(function (x, y) { return y.diff - x.diff; });
+  }
   var CACHE = {};
   function backtest(keys) {
     var id = keys.join(',') + '|' + keys.map(function (k) { var L = DATA.find(function (x) { return x.key === k; }); return L ? L.LG.matchs.length : 0; }).join(',');
@@ -137,7 +150,7 @@ var MODELS = (function () {
   var FC = {};
   function fixture(L, hAbbr, aAbbr) {
     var id = L.key + '|' + L.asOf + '|' + L.played.length;
-    if (!FC[id]) FC[id] = build(L.N, L.played, L.asOf);
+    if (!FC[id]) FC[id] = build(L.N, L.played, L.asOf, MODEL.priorOf(L.LG));
     var f = FC[id], i = L.teams.findIndex(function (t) { return t.abbr === hAbbr; }), j = L.teams.findIndex(function (t) { return t.abbr === aAbbr; }), out = { rho: f.rho, nu: f.nu, eloR: [f.elo_r[i], f.elo_r[j]] };
     KINDS.forEach(function (k) { out[k] = f[k](i, j); });
     var hs = KINDS.slice(0, 3).map(function (k) { return out[k][0]; });
@@ -145,5 +158,6 @@ var MODELS = (function () {
     return out;
   }
 
-  return { KINDS: KINDS, build: build, dcMatch: dcMatch, davidson: davidson, eloRatings: eloRatings, backtest: backtest, backtestLG: backtestLG, summarise: summarise, paired: paired, fixture: fixture, score: score, ELO_H: ELO_H, ELO_K: ELO_K };
+  MODEL.setElo(function (N, played) { return eloRatings(N, played); });
+  return { luck: luck, KINDS: KINDS, build: build, dcMatch: dcMatch, davidson: davidson, eloRatings: eloRatings, backtest: backtest, backtestLG: backtestLG, summarise: summarise, paired: paired, fixture: fixture, score: score, ELO_H: ELO_H, ELO_K: ELO_K };
 })();

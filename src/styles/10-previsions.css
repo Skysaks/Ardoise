@@ -190,3 +190,77 @@
 #app-matchday .mc span{color:var(--mut);font-weight:650}
 #app-matchday .mc em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mut)}
 @media(max-width:760px){#app-matchday .mrow{grid-template-columns:1fr 1fr}#app-matchday .mm{grid-column:1/-1}}
+/* Enjeux de la journée */
+#app-matchday .stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+#app-matchday .sk{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+#app-matchday .sk.top{grid-column:1/-1;border-color:var(--g)}
+#app-matchday .sk header{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:12px;align-items:center;margin-bottom:10px}
+#app-matchday .skm{font:600 16px/1.25 var(--f-display);text-align:left;background:none;border:0;padding:0;color:var(--ink);cursor:pointer}
+#app-matchday .skm span{color:var(--mut)}
+#app-matchday .skm:hover{text-decoration:underline}
+#app-matchday .skv{height:6px;border-radius:4px;background:var(--rule);overflow:hidden}
+#app-matchday .skv i{display:block;height:100%;background:var(--ink);border-radius:4px}
+#app-matchday .sk header em{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}
+#app-matchday .skl,#app-matchday .skr{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:10px;align-items:center}
+#app-matchday .skl{font-size:12px;color:var(--mut);padding-bottom:4px;border-bottom:1px solid var(--rule)}
+#app-matchday .skr{padding:7px 0;font-size:14px;border-bottom:1px solid var(--rule)}
+#app-matchday .skr:last-child{border-bottom:0}
+#app-matchday .skr.oth>span:first-child{color:var(--mut)}
+#app-matchday .skr>span:not(:first-child){position:relative;font-variant-numeric:tabular-nums;padding-left:4px}
+#app-matchday .skr>span i{position:absolute;left:0;bottom:-3px;height:3px;border-radius:2px;background:var(--mut);opacity:.35}
+#app-matchday .skr>span.hi{font-weight:700}
+#app-matchday .skr>span.gd i{background:var(--g);opacity:1}
+#app-matchday .skr>span.bd i{background:var(--acc);opacity:1}
+/* Lignes de points */
+#app-matchday .lnk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 18px}
+#app-matchday .lnt{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+#app-matchday .lnt span{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
+#app-matchday .lnt span i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#app-matchday .lnt b{font:600 34px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+#app-matchday .lnt b small{font-size:15px;font-weight:500;color:var(--mut)}
+#app-matchday .lnt em{font-style:normal;font-size:12.5px;color:var(--mut)}
+#app-matchday .lnw{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+#app-matchday .lnsv{width:100%;height:auto;touch-action:none;cursor:crosshair}
+#app-matchday .lnsv .gr{stroke:var(--rule);stroke-width:1}
+#app-matchday .lnsv .ax{fill:var(--mut);font:12px var(--f-text)}
+#app-matchday .lnsv .lb{fill:var(--ink);font:600 12px var(--f-text);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#app-matchday .lnsv .cur{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3}
+#app-matchday .lntb{width:100%;border-collapse:collapse;font-size:14px}
+#app-matchday .lntb th,#app-matchday .lntb td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left}
+#app-matchday .lntb .num{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:760px){#app-matchday .lnk{grid-template-columns:1fr}#app-matchday .lnw{grid-template-columns:1fr}#app-matchday .sk header{grid-template-columns:1fr auto}#app-matchday .skv{display:none}}
+/* Chance */
+#app-matchday .lk{display:flex;flex-direction:column;gap:2px;margin-bottom:12px}
+#app-matchday .lkr{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 56px minmax(0,170px);gap:12px;align-items:center;padding:4px 0;font-size:14px}
+#app-matchday .lkr.far .lkn,#app-matchday .lkr.far .num{font-weight:700}
+#app-matchday .lkb{position:relative;height:14px}
+#app-matchday .lkb::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ink);opacity:.4}
+#app-matchday .lkb i{position:absolute;top:0;height:100%}
+#app-matchday .lkb i.p{background:var(--g);border-radius:0 4px 4px 0}
+#app-matchday .lkb i.n{background:var(--aw);border-radius:4px 0 0 4px}
+#app-matchday .lkr .num{text-align:right;font-variant-numeric:tabular-nums}
+#app-matchday .lkx{font-size:12.5px}
+@media(max-width:760px){#app-matchday .lkr{grid-template-columns:minmax(0,110px) minmax(0,1fr) 48px}#app-matchday .lkx{display:none}}
+/* Duel */
+#app-matchday .dl{max-width:720px}
+#app-matchday .dlm{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+#app-matchday .dlm b{font:600 24px/1.2 var(--f-display)}
+#app-matchday .dlm b span{color:var(--mut)}
+#app-matchday .dls{font:700 24px var(--f-display);background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 10px}
+#app-matchday .dlbar{position:relative;display:flex;gap:2px;height:44px;border-radius:12px;overflow:visible;touch-action:none;cursor:ew-resize;user-select:none}
+#app-matchday .dlbar>i{display:block;height:100%;min-width:0}
+#app-matchday .dlbar>i:first-child{border-radius:12px 0 0 12px}
+#app-matchday .dlbar>i:nth-child(3){border-radius:0 12px 12px 0}
+#app-matchday .dlh{position:absolute;top:-6px;bottom:-6px;width:22px;margin-left:-11px;border-radius:11px;background:var(--bg);border:2px solid var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:grab}
+#app-matchday .dlh:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+#app-matchday .dlv{display:flex;justify-content:space-between;gap:12px;margin:10px 0 14px;font-size:14px;color:var(--mut)}
+#app-matchday .dlv b{color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+#app-matchday .dlr{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+#app-matchday .dlr>div{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px}
+#app-matchday .dlr em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mut)}
+#app-matchday .dlvd{margin:10px 0 0;font-weight:600}
+#app-matchday .dlrec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 8px}
+#app-matchday .dlrec div{background:var(--card);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+#app-matchday .dlrec b{font:600 22px var(--f-display);font-variant-numeric:tabular-nums}
+#app-matchday .dlrec span{font-size:12.5px;color:var(--mut)}
+@media(max-width:760px){#app-matchday .dlrec{grid-template-columns:1fr 1fr}}

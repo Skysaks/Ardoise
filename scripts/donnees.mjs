@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { ROOT } from './lib.mjs';
 
 const SAISON = '2026-27';
+const PREC = '2025-26'; // saison précédente : point de départ des notes (résultats seulement)
 const SOURCE = 'https://raw.githubusercontent.com/openfootball/football.json/master';
 const local = process.argv.includes('--local');
 const ref = JSON.parse(readFileSync(join(ROOT, 'donnees', 'equipes.json'), 'utf8'));
@@ -38,13 +39,30 @@ for (const L of ref.ligues) {
       calendrier.push([`${m.date}${m.time ? 'T' + m.time : ''}`, h, a]);
     }
   }
+  // Saison précédente, en format compact : [jour depuis le 1er juillet, i domicile, i extérieur, buts, buts].
+  const fprec = join(dir, `${PREC}-${L.fichier}.json`);
+  if (!local) {
+    const r2 = await fetch(`${SOURCE}/${PREC}/${L.fichier}.json`);
+    if (!r2.ok) throw new Error(`${L.fichier} ${PREC} : HTTP ${r2.status}`);
+    writeFileSync(fprec, JSON.stringify(await r2.json(), null, 1) + '\n');
+  }
+  const rawp = JSON.parse(readFileSync(fprec, 'utf8'));
+  const noms = [], ni = {}, t0 = Date.parse(PREC.slice(0, 4) + '-07-01');
+  const idp = (n) => { if (!(n in ni)) { ni[n] = noms.length; noms.push(code[n] || n); } return ni[n]; };
+  const prec = [];
+  for (const m of rawp.matches ?? []) {
+    const ft = m.score?.ft;
+    if (Array.isArray(ft) && ft.length === 2) prec.push([Math.round((Date.parse(m.date) - t0) / 864e5), idp(m.team1), idp(m.team2), ft[0], ft[1]]);
+  }
+  prec.sort((x, y) => x[0] - y[0]);
   matchs.sort((x, y) => x[0].localeCompare(y[0]));
   calendrier.sort((x, y) => x[0].localeCompare(y[0]));
   ligues.push({
     cle: L.cle, nom: L.nom, saison: SAISON, top: L.top, relegation: L.relegation, barrage: L.barrage,
     equipes: L.equipes.map((e) => [e.abbr, e.court, e.openfootball]), matchs, calendrier,
+    precedente: { saison: PREC, debut: PREC.slice(0, 4) + '-07-01', equipes: noms, matchs: prec },
   });
-  console.log(`✓ ${L.nom} : ${matchs.length} résultats, ${calendrier.length} matchs à venir`);
+  console.log(`✓ ${L.nom} : ${matchs.length} résultats, ${calendrier.length} matchs à venir ; ${PREC} : ${prec.length} résultats`);
 }
 
 const js = `/* Généré par scripts/donnees.mjs : ne pas modifier à la main.

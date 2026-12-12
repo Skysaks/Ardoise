@@ -2,7 +2,7 @@
   "name": "Ardoise",
   "repo": "Skysaks/Ardoise",
   "lang": "fr",
-  "budgetKo": 1800,
+  "budgetKo": 2000,
   "pages": [
     {
       "src": "src/index.html",
@@ -498,6 +498,112 @@
                 ]
               }
             ]
+          },
+          {
+            "name": "prévisions : enjeux, lignes de points, chance et duel",
+            "steps": [
+              {
+                "click": ".topnav [data-app=matchday]",
+                "see": "#app-matchday #stk .sk"
+              },
+              {
+                "text": [
+                  "#app-matchday #stkh",
+                  "moves the most"
+                ]
+              },
+              {
+                "see": "#app-matchday #lnk .lnt"
+              },
+              {
+                "see": "#app-matchday #lnt tbody tr",
+                "wait": 2500
+              },
+              {
+                "see": "#app-matchday #lkb .lkr"
+              },
+              {
+                "see": "#app-matchday #dlw .dlh"
+              },
+              {
+                "click": "#app-matchday #dlw .dlh[data-k='0']"
+              },
+              {
+                "press": "ArrowRight"
+              },
+              {
+                "click": "#app-matchday #dl-go"
+              },
+              {
+                "text": [
+                  "#app-matchday #dlw",
+                  "Brier"
+                ]
+              },
+              {
+                "see": "#app-matchday #dlw .dlrec"
+              },
+              {
+                "click": "#app-matchday #dl-nx",
+                "see": "#app-matchday #dl-go"
+              }
+            ]
+          },
+          {
+            "name": "tactique : recherche automatique du meilleur mélange",
+            "steps": [
+              {
+                "eval": "location.hash='coach-433-442'",
+                "wait": 1500
+              },
+              {
+                "click": "#app-coach #iv-opt",
+                "wait": 1500
+              },
+              {
+                "see": "#app-coach #ivo .ivol li"
+              },
+              {
+                "click": "#app-coach #ivo [data-try]",
+                "wait": 500
+              },
+              {
+                "see": "#app-coach #ivg [aria-pressed=true]"
+              }
+            ]
+          },
+          {
+            "name": "français : enjeux et gabarit Studio",
+            "lang": "fr",
+            "steps": [
+              {
+                "click": ".topnav [data-app=matchday]",
+                "see": "#app-matchday #stk .sk"
+              },
+              {
+                "text": [
+                  "#app-matchday #stakes",
+                  "Les enjeux"
+                ]
+              },
+              {
+                "text": [
+                  "#app-matchday #lines",
+                  "Les lignes de points"
+                ]
+              },
+              {
+                "click": ".topnav [data-app=studio]",
+                "wait": 1500
+              },
+              {
+                "click": "#app-studio #tp [data-t=stakes]",
+                "wait": 1200
+              },
+              {
+                "see": "#app-studio #cv"
+              }
+            ]
           }
         ]
       },
@@ -798,6 +904,52 @@
               {
                 "eval": "document.getElementById('models').scrollIntoView({block:'start'});window.scrollBy(0,-60)",
                 "wait": 1500
+              }
+            ]
+          },
+          {
+            "file": "previsions-enjeux.png",
+            "lang": "fr",
+            "height": 1300,
+            "steps": [
+              {
+                "eval": "location.hash='matchday'",
+                "wait": 3000
+              },
+              {
+                "eval": "document.getElementById('stakes').scrollIntoView()",
+                "wait": 800
+              }
+            ]
+          },
+          {
+            "file": "previsions-lignes.png",
+            "steps": [
+              {
+                "eval": "location.hash='matchday'",
+                "wait": 3000
+              },
+              {
+                "eval": "document.getElementById('lines').scrollIntoView()",
+                "wait": 800
+              }
+            ]
+          },
+          {
+            "file": "tactique-optimiseur.png",
+            "height": 1100,
+            "steps": [
+              {
+                "eval": "location.hash='coach-433-442'",
+                "wait": 1500
+              },
+              {
+                "click": "#app-coach #iv-opt",
+                "wait": 1500
+              },
+              {
+                "eval": "document.getElementById('ivo').scrollIntoView({block:'center'})",
+                "wait": 600
               }
             ]
           }
