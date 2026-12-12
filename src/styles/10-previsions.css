@@ -264,3 +264,39 @@
 #app-matchday .dlrec b{font:600 22px var(--f-display);font-variant-numeric:tabular-nums}
 #app-matchday .dlrec span{font-size:12.5px;color:var(--mut)}
 @media(max-width:760px){#app-matchday .dlrec{grid-template-columns:1fr 1fr}}
+/* Calendrier de pression */
+#app-matchday #prsc{margin:4px 0 16px}
+#app-matchday .prt{display:flex;flex-direction:column;gap:3px;overflow-x:auto;padding-bottom:6px}
+#app-matchday .prr{display:grid;grid-template-columns:minmax(120px,170px) auto;gap:10px;align-items:center}
+#app-matchday .prn{font:500 13.5px var(--f-text);text-align:left;background:none;border:0;padding:4px 6px;border-radius:8px;color:var(--ink);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app-matchday .prr.on .prn{background:var(--ink);color:var(--bg)}
+#app-matchday .prc{display:flex;gap:3px}
+#app-matchday .prx{width:46px;height:30px;flex:0 0 46px;border:0;border-radius:6px;font:600 10.5px/1 var(--f-text);letter-spacing:.02em;cursor:pointer;position:relative;
+  background:color-mix(in srgb,var(--acc) calc(var(--a)*100%),var(--bg));color:var(--ink)}
+#app-matchday .prx i{font-style:normal;opacity:.7;margin-right:1px}
+#app-matchday .prx.pk{outline:2px solid var(--ink);outline-offset:-2px}
+#app-matchday .prx:focus-visible,#app-matchday .prn:focus-visible{outline:3px solid var(--g);outline-offset:1px}
+#app-matchday .prl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin:10px 0 18px}
+#app-matchday .prl i{display:inline-block;width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 8%,var(--bg)),var(--acc))}
+#app-matchday .prp h3{margin:6px 0 10px}
+#app-matchday .prb{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px;align-items:end;height:150px;margin-bottom:12px}
+#app-matchday .prbi{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;background:none;border:0;border-radius:8px;padding:4px 2px;cursor:pointer;color:var(--ink)}
+#app-matchday .prbi.win{background:var(--card)}
+#app-matchday .prbi.cur{outline:2px solid var(--ink)}
+#app-matchday .prbv{display:block;width:70%;max-width:34px;background:var(--acc);border-radius:4px 4px 0 0;min-height:4px}
+#app-matchday .prbi b{font-size:11.5px}
+#app-matchday .prbi em{font-style:normal;font-size:10.5px;color:var(--mut);white-space:nowrap}
+#app-matchday .prd p{max-width:820px;line-height:1.55}
+@media(max-width:760px){#app-matchday .prr{grid-template-columns:96px auto}#app-matchday .prx{width:40px;flex-basis:40px}}
+#app-matchday .prbn{font-size:11px;font-variant-numeric:tabular-nums;color:var(--mut)}
+#app-matchday .skw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 10px;font-size:12.5px;color:var(--mut)}
+#app-matchday .skw .btn.sm{padding:4px 10px;font-size:12.5px;min-height:0}
+#app-matchday .lkr{grid-template-columns:minmax(0,170px) minmax(0,1fr) 56px 90px minmax(0,170px)}
+#app-matchday .lks{width:90px;height:22px;display:block}
+#app-matchday .lks line{stroke:var(--rule);stroke-width:1}
+#app-matchday .lks path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+@media(max-width:760px){#app-matchday .lkr{grid-template-columns:minmax(0,110px) minmax(0,1fr) 48px 70px}#app-matchday .lks{width:70px}}
+#app-matchday .dlser{position:relative;display:flex;justify-content:space-between;gap:12px;background:var(--card);border-radius:10px;padding:8px 12px 12px;margin-bottom:14px;font-size:14px;overflow:hidden}
+#app-matchday .dlser i{position:absolute;left:0;bottom:0;height:4px;background:var(--g);transition:width .3s}
+#app-matchday .dlend{border-radius:12px;padding:12px 14px;margin-bottom:12px;background:var(--card);line-height:1.5}
+#app-matchday .dlend.pos b{color:var(--g)}#app-matchday .dlend.neg b{color:var(--acc)}

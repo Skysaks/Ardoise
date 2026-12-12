@@ -47,3 +47,16 @@ test('le point de départ améliore la prévision hors échantillon', () => {
   const b = g("MODELS.backtest(DATA.map(x => x.key))");
   assert.ok(b.poisson.ll < b.base.ll - 0.05, `poisson ${b.poisson.ll} contre naïf ${b.base.ll}`);
 });
+
+test('calendrier de pression : chaque match restant, cohérent avec les probabilités globales', () => {
+  const r = g(`(() => { const bad = []; let n = 0; DATA.forEach(L => { n += L.pressure.length === L.cal.length ? 0 : 1;
+    L.pressure.forEach(f => [[f.h, f.hs], [f.a, f.as]].forEach(([a, sd]) => { if (!sd.z) return; const t = L.T[L.idx[a]], all = sd.z === 'title' ? t.title : sd.z === 'top' ? t.top4 : t.drop;
+      const m = f.n[0] * sd.p[0] + f.n[1] * sd.p[1] + f.n[2] * sd.p[2]; if (Math.abs(m - all) > 1e-9 || Math.abs(sd.m - all) > 1e-9 || sd.lev < 0 || sd.lev > sd.sw + 1e-12) bad.push(L.key + ' ' + a); })); });
+    return { n, bad: bad.length }; })()`);
+  assert.equal(r.n, 0); assert.equal(r.bad, 0);
+});
+
+test('chance : la trajectoire finit sur l’écart final', () => {
+  const ok = g(`MODELS.luck('laliga').every(o => o.s.length === o.n && Math.abs(o.s[o.s.length - 1] - o.diff) < 1e-9)`);
+  assert.ok(ok);
+});

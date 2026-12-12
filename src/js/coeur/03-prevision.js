@@ -135,6 +135,9 @@ var MODEL = (function () {
        Lignes : les points du champion, du dernier qualifié et du premier sauvé, saison par saison. */
     var K = Math.min(Math.floor(N / 2), fx.length), Z = 3, cnt = new Float64Array(K * 3 * N * Z), nO = new Float64Array(K * 3), out = new Uint8Array(K);
     var safeAt = N - L.drop - 1, lines = [new Float32Array(SIMS), new Float32Array(SIMS), new Float32Array(SIMS)], HX = 3 * L.total + 1;
+    /* Calendrier de pression : pour chaque match restant, l'issue dans chaque saison simulée et la place finale des deux
+       clubs concernés. On en tire ce que chaque match pèse pour chacun des deux, jusqu'à la dernière journée. */
+    var M = fx.length, outAll = new Uint8Array(M), pcn = new Float64Array(M * 3 * 2 * Z), nAll = new Float64Array(M * 3), posOf = new Int32Array(N);
     var hN = new Float64Array(HX), hSafe = new Float64Array(HX), hTop = new Float64Array(HX), hWin = new Float64Array(HX);
     for (i = 0; i < N; i++) { pos.push(new Float64Array(N)); all.push(new Float32Array(SIMS)); }
     var rand = rng(L.seed), pts = new Float64Array(N), gd = new Float64Array(N), gf = new Float64Array(N), key = new Float64Array(N), ord = [];
@@ -148,16 +151,21 @@ var MODEL = (function () {
         var hs = (lo / G) | 0, as = lo % G, h = f[0], a = f[1];
         gd[h] += hs - as; gd[a] += as - hs; gf[h] += hs; gf[a] += as;
         if (hs > as) pts[h] += 3; else if (hs === as) { pts[h]++; pts[a]++; } else pts[a] += 3;
-        if (g < K) out[g] = hs > as ? 0 : hs === as ? 1 : 2;
+        outAll[g] = hs > as ? 0 : hs === as ? 1 : 2; if (g < K) out[g] = outAll[g];
       }
       for (i = 0; i < N; i++) { key[i] = pts[i] * 1e6 + (gd[i] + 1000) * 1e3 + gf[i] + rand(); all[i][s] = pts[i]; gdAcc[i] += gd[i]; }
       ord.sort(cmp);
       for (var p = 0; p < N; p++) {
-        var tm = ord[p], x = Math.min(HX - 1, pts[tm]); pos[tm][p]++;
+        var tm = ord[p], x = Math.min(HX - 1, pts[tm]); pos[tm][p]++; posOf[tm] = p;
         hN[x]++; if (p <= safeAt) hSafe[x]++; if (p < L.top) hTop[x]++; if (p === 0) hWin[x]++;
         for (var k2 = 0; k2 < K; k2++) { var b0 = ((k2 * 3 + out[k2]) * N + tm) * Z; if (p === 0) cnt[b0]++; if (p < L.top) cnt[b0 + 1]++; if (p >= N - L.drop) cnt[b0 + 2]++; }
       }
       for (k2 = 0; k2 < K; k2++) nO[k2 * 3 + out[k2]]++;
+      for (g = 0; g < M; g++) {
+        var og = outAll[g], bq = (g * 3 + og) * 2 * Z, q1 = posOf[fx[g][0]], q2 = posOf[fx[g][1]]; nAll[g * 3 + og]++;
+        if (q1 === 0) pcn[bq]++; if (q1 < L.top) pcn[bq + 1]++; if (q1 >= N - L.drop) pcn[bq + 2]++;
+        if (q2 === 0) pcn[bq + 3]++; if (q2 < L.top) pcn[bq + 4]++; if (q2 >= N - L.drop) pcn[bq + 5]++;
+      }
       lines[0][s] = pts[ord[0]]; lines[1][s] = pts[ord[L.top - 1]]; lines[2][s] = pts[ord[safeAt]];
     }
     var T = L.t.map(function (row) {
@@ -182,6 +190,7 @@ var MODEL = (function () {
     // Notes dans l'ordre des vues, pour les expliquer à l'écran.
     L.stakes = stakes(L, fx, K, cnt, nO, N, Z);
     L.lines = linesOf(lines, hN, hSafe, hTop, hWin);
+    L.pressure = pressure(L, fx, M, pcn, nAll, Z);
     L.Rv = { att: remap.map(function (i2) { return R.att[i2]; }), def: remap.map(function (i2) { return R.def[i2]; }), muH: R.muH, muA: R.muA };
   }
 
@@ -203,6 +212,25 @@ var MODEL = (function () {
       list.push(f);
     }
     return list.sort(function (x, y) { return y.sum - x.sum; });
+  }
+  function pressure(L, fx, M, pcn, nAll, Z) {
+    var ZN = ['title', 'top', 'drop'], out = [];
+    for (var g = 0; g < M; g++) {
+      var n = [nAll[g * 3], nAll[g * 3 + 1], nAll[g * 3 + 2]], side = function (sd) {
+        var best = { z: null, sw: 0, lev: 0, p: null, m: 0 };
+        for (var z = 0; z < Z; z++) {
+          var p = [0, 1, 2].map(function (o) { return n[o] ? pcn[(g * 3 + o) * 2 * Z + sd * Z + z] / n[o] : NaN; });
+          if (p.some(isNaN)) continue;
+          // Écart moyen attendu : chaque issue pondérée par sa probabilité (une victoire improbable ne gonfle pas l'enjeu).
+          var w = n[0] + n[1] + n[2], m = (n[0] * p[0] + n[1] * p[1] + n[2] * p[2]) / w, lev = (n[0] * Math.abs(p[0] - m) + n[1] * Math.abs(p[1] - m) + n[2] * Math.abs(p[2] - m)) / w;
+          var sw = Math.max(p[0], p[1], p[2]) - Math.min(p[0], p[1], p[2]);
+          if (lev > best.lev) best = { z: ZN[z], sw: sw, lev: lev, p: p, m: m };
+        }
+        return best;
+      };
+      out.push({ d: L.cal[g].d, h: L.teams[fx[g][0]].abbr, a: L.teams[fx[g][1]].abbr, n: n.map(function (v) { return v / SIMS; }), hs: side(0), as: side(1) });
+    }
+    return out;
   }
   function q(a, p) { var b = Array.prototype.slice.call(a).sort(function (x, y) { return x - y; }); return b[Math.min(b.length - 1, Math.floor(p * b.length))]; }
   function linesOf(lines, hN, hSafe, hTop, hWin) {

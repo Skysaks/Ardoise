@@ -2,6 +2,23 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [2.9.0] — 2026-12-12
+
+### Ajouté
+
+- Prévisions : **calendrier de pression**. Pour chaque club et chaque match restant, le déplacement moyen attendu de son objectif (titre, qualification ou maintien), chaque résultat pondéré par sa probabilité. Grille 6, 12 matchs ou fin de saison, période de trois matchs la plus lourde, matchs où la rotation coûte le moins, détail match par match.
+- Prévisions : depuis chaque carte d’enjeu, rejeu de la saison avec le résultat choisi (victoire, nul ou défaite) dans le module de scénarios.
+- Prévisions : trajectoire de la chance match après match pour chaque club.
+- Prévisions : duel en **série de dix matchs**, sans doublon, avec score, verdict et conseil.
+- Studio : gabarit **Calendrier de pression** (24 gabarits).
+- Académie : leçon « Planifier une saison par la pression » (43 leçons, 86 questions).
+- Tests : cohérence exacte de la pression avec les probabilités globales pour chaque match restant, trajectoire de la chance ; parcours associés en anglais et en français.
+
+### Données
+
+- Instantané privé mis à jour le 12 décembre 2026 : classements et résultats du vendredi 11 décembre (Elche–Séville, Udinese–Frosinone, Hambourg–Schalke, Auxerre–Toulouse) et probabilités du marché pour le week-end.
+- openfootball : jeu public régénéré ; la source s’arrête encore au 20 septembre 2026.
+
 ## [2.8.0] — 2026-12-12
 
 ### Ajouté

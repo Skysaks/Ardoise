@@ -604,6 +604,85 @@
                 "see": "#app-studio #cv"
               }
             ]
+          },
+          {
+            "name": "prévisions : calendrier de pression, rotation et rejeu d’un enjeu",
+            "steps": [
+              {
+                "click": ".topnav [data-app=matchday]",
+                "see": "#app-matchday #prg .prx"
+              },
+              {
+                "text": [
+                  "#app-matchday #prh",
+                  "heaviest match left"
+                ]
+              },
+              {
+                "click": "#app-matchday #prg .prr:nth-child(3) .prx:nth-child(2)"
+              },
+              {
+                "text": [
+                  "#app-matchday #prp",
+                  "Heaviest stretch"
+                ]
+              },
+              {
+                "click": "#app-matchday #prsc [data-v='6']"
+              },
+              {
+                "see": "#app-matchday #prp .prbi"
+              },
+              {
+                "click": "#app-matchday #stk [data-wh='h']",
+                "wait": 4000
+              },
+              {
+                "see": "#app-matchday #wi-res *"
+              },
+              {
+                "see": "#app-matchday #lkb .lks"
+              },
+              {
+                "click": "#app-matchday #dl-ser"
+              },
+              {
+                "see": "#app-matchday #dlw .dlser"
+              }
+            ]
+          },
+          {
+            "name": "français : calendrier de pression et gabarit Studio",
+            "lang": "fr",
+            "steps": [
+              {
+                "click": ".topnav [data-app=matchday]",
+                "see": "#app-matchday #prg .prx"
+              },
+              {
+                "text": [
+                  "#app-matchday #pressure",
+                  "Le calendrier de pression"
+                ]
+              },
+              {
+                "text": [
+                  "#app-matchday #prp",
+                  "Période la plus lourde"
+                ]
+              },
+              {
+                "click": ".topnav [data-app=studio]",
+                "wait": 1500
+              },
+              {
+                "click": "#app-studio #tp [data-t=pressure]",
+                "wait": 1200
+              },
+              {
+                "see": "#app-studio #cv"
+              }
+            ]
           }
         ]
       },
@@ -950,6 +1029,21 @@
               {
                 "eval": "document.getElementById('ivo').scrollIntoView({block:'center'})",
                 "wait": 600
+              }
+            ]
+          },
+          {
+            "file": "previsions-pression.png",
+            "lang": "fr",
+            "height": 1400,
+            "steps": [
+              {
+                "eval": "location.hash='matchday'",
+                "wait": 3000
+              },
+              {
+                "eval": "document.getElementById('pressure').scrollIntoView()",
+                "wait": 800
               }
             ]
           }

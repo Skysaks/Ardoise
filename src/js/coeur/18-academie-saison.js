@@ -31,6 +31,17 @@ ACAD.modules.push({ k: 'm14', n: 'Reading a season', d: 'Which match really matt
     quiz: [
       { q: 'You said 80% home win, 15% draw, 5% away, and the home side won. Your Brier score is…', o: ['0.065', '0.2', '0.8', '1'], a: 0, e: '(0.8−1)² + 0.15² + 0.05² = 0.04 + 0.0225 + 0.0025 = 0.065.' },
       { q: 'When you say 80%, it happens 60% of the time. What should you change?', o: ['Nothing', 'Pull your strong opinions towards the middle', 'Say 90% instead', 'Stop forecasting'], a: 1, e: 'You are overconfident: your high numbers are too high.' }] }
+,
+  { id: 'pressure', t: 'Planning a season by pressure', min: 7,
+    body: ['Difficulty and importance are two different things. A trip to the champions is hard but often changes little: a defeat is expected, a win is a bonus. A home game against a direct rival is easier on paper and can decide the season, because the same three points are taken from a competitor.',
+      'To measure importance, simulate the season, split the simulations by the result of one match and see how far the club’s objective moves (title, qualification or survival). Weight each result by its probability, otherwise an unlikely win at the leader looks decisive. The average shift is the pressure of that match.',
+      'Pressure gives a rotation plan: find the heaviest three-match stretch and have the strongest eleven fresh for it; rest players where pressure is lowest, not where the opponent is weakest. Re-read the calendar every week: one result changes the pressure of all the others.'],
+    key: ['Importance is not difficulty', 'Pressure = expected shift of the objective, each result weighted by its probability', 'Rotate where pressure is lowest, peak for the heaviest stretch'],
+    job: { analyst: 'Send the staff a pressure calendar for the next twelve matches every Monday, with the heaviest stretch marked.', coach: 'Plan training load backwards from the heaviest stretch, not from the hardest opponent.', manager: 'Use the pressure calendar to decide when a new signing must be ready, and when a loan exit costs least.' },
+    try: { l: 'Open the pressure calendar', h: '#matchday', scroll: 'pressure' },
+    quiz: [
+      { q: 'Why can an away match at the leader carry less pressure than a home match against a direct rival?', o: ['Because away matches never matter', 'Because a defeat at the leader is expected and changes little, while the rival match takes points from a competitor', 'Because the leader always wins', 'Because of the crowd'], a: 1, e: 'Pressure measures what the result changes, not how hard the match is.' },
+      { q: 'Where does rotation cost least?', o: ['Against the weakest opponent', 'In the matches with the lowest pressure', 'Always at home', 'In the last match of the season'], a: 1, e: 'Rest players where the result moves the objective least.' }] }
 ] });
 ACAD.tracks.forEach(function (t) {
   var at = t.modules.indexOf('m13');
@@ -72,6 +83,17 @@ if (typeof window !== 'undefined' && window.ARDOISE && window.ARDOISE.lang === '
       quiz: [
         { q: 'Vous avez dit 80 % victoire à domicile, 15 % nul, 5 % extérieur, et l’équipe à domicile a gagné. Votre score de Brier est…', o: ['0,065', '0,2', '0,8', '1'], e: '(0,8−1)² + 0,15² + 0,05² = 0,04 + 0,0225 + 0,0025 = 0,065.' },
         { q: 'Quand vous dites 80 %, c’est arrivé 60 % du temps. Que changer ?', o: ['Rien', 'Ramener vos convictions fortes vers le centre', 'Dire 90 % à la place', 'Arrêter les pronostics'], e: 'Vous êtes trop sûr de vous : vos chiffres hauts sont trop hauts.' }] }
+,
+    pressure: { t: 'Planifier une saison par la pression',
+      body: ['Difficulté et importance sont deux choses différentes. Un déplacement chez le leader est difficile mais change souvent peu : une défaite est attendue, une victoire est un bonus. Un match à domicile contre un concurrent direct est plus facile sur le papier et peut décider de la saison, parce que les mêmes trois points sont pris à un rival.',
+        'Pour mesurer l’importance, on simule la saison, on trie les simulations selon le résultat d’un match et on regarde de combien l’objectif du club bouge (titre, qualification ou maintien). Chaque résultat est pondéré par sa probabilité, sinon une victoire improbable chez le leader paraît décisive. Le déplacement moyen, c’est la pression de ce match.',
+        'La pression donne un plan de rotation : repérer la période de trois matchs la plus lourde et y avoir le onze le plus fort frais ; faire souffler là où la pression est la plus faible, pas là où l’adversaire est le plus faible. Relire le calendrier chaque semaine : un résultat change la pression de tous les autres.'],
+      key: ['L’importance n’est pas la difficulté', 'Pression = déplacement moyen de l’objectif, chaque résultat pondéré par sa probabilité', 'Faire tourner là où la pression est faible, être au sommet pour la période la plus lourde'],
+      job: { analyst: 'Envoyez au staff chaque lundi le calendrier de pression des douze prochains matchs, période la plus lourde signalée.', coach: 'Planifiez la charge d’entraînement à rebours de la période la plus lourde, pas de l’adversaire le plus fort.', manager: 'Servez-vous du calendrier de pression pour décider quand une recrue doit être prête et quand un départ en prêt coûte le moins.' },
+      try: { l: 'Ouvrir le calendrier de pression' },
+      quiz: [
+        { q: 'Pourquoi un déplacement chez le leader peut-il peser moins qu’un match à domicile contre un concurrent direct ?', o: ['Parce que les matchs à l’extérieur ne comptent jamais', 'Parce qu’une défaite chez le leader est attendue et change peu, alors que le match contre le concurrent prend des points à un rival', 'Parce que le leader gagne toujours', 'À cause du public'], e: 'La pression mesure ce que le résultat change, pas la difficulté du match.' },
+        { q: 'Où la rotation coûte-t-elle le moins ?', o: ['Contre l’adversaire le plus faible', 'Dans les matchs à la pression la plus faible', 'Toujours à domicile', 'Au dernier match de la saison'], e: 'On fait souffler là où le résultat bouge le moins l’objectif.' }] }
   };
   M.lessons.forEach(function (l) {
     var f = F[l.id]; if (!f) return;

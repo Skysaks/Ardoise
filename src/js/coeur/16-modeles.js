@@ -129,9 +129,9 @@ var MODELS = (function () {
      contre points réellement pris. Un écart positif = plus de points que ce que le jeu annonçait avant coup. */
   function luck(key) {
     var b = backtest([key]), acc = {};
-    b.rows.forEach(function (r) {
+    b.rows.slice().sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; }).forEach(function (r) {
       var q = r.poisson.q, xh = 3 * q[0] + q[1], xa = 3 * q[2] + q[1], ph = r.o === 0 ? 3 : r.o === 1 ? 1 : 0, pa = r.o === 2 ? 3 : r.o === 1 ? 1 : 0;
-      [[r.h, xh, ph, 9 * q[0] + q[1]], [r.a, xa, pa, 9 * q[2] + q[1]]].forEach(function (t) { var o = acc[t[0]] || (acc[t[0]] = { abbr: t[0], n: 0, xp: 0, pts: 0, v: 0 }); o.n++; o.xp += t[1]; o.pts += t[2]; o.v += t[3] - t[1] * t[1]; });
+      [[r.h, xh, ph, 9 * q[0] + q[1]], [r.a, xa, pa, 9 * q[2] + q[1]]].forEach(function (t) { var o = acc[t[0]] || (acc[t[0]] = { abbr: t[0], n: 0, xp: 0, pts: 0, v: 0, s: [] }); o.n++; o.xp += t[1]; o.pts += t[2]; o.v += t[3] - t[1] * t[1]; o.s.push(o.pts - o.xp); });
     });
     return Object.keys(acc).map(function (k) { var o = acc[k]; o.diff = o.pts - o.xp; o.z = o.v > 0 ? o.diff / Math.sqrt(o.v) : 0; return o; }).sort(function (x, y) { return y.diff - x.diff; });
   }

@@ -158,7 +158,7 @@ test('académie : leçons complètes, quiz valides, liens et figures qui existen
 test('académie, suite : 14 modules, glossaire, cas de décision cohérents', () => {
   assert.equal(ctx.AC.modules.length, 14);
   const lessons = new Set(ctx.AC.modules.flatMap((m) => m.lessons.map((l) => l.id)));
-  assert.equal(lessons.size, 42);
+  assert.equal(lessons.size, 43);
   const terms = ctx.AC.glossary.map((g) => g.t);
   assert.equal(new Set(terms).size, terms.length, 'terme en double');
   for (const g of ctx.AC.glossary) assert.ok(g.d.length > 20, g.t);
