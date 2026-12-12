@@ -191,6 +191,44 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-text)
 #app-matchday .clrun .when{color:var(--mut);font-size:12px}#app-matchday .clrun .xp{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
 #app-matchday #pt td.tl{cursor:pointer}#app-matchday #pt td.tl:hover{color:var(--g);text-decoration:underline}
 @media(max-width:900px){#app-matchday .clw{grid-template-columns:1fr}#app-matchday .clrun li{grid-template-columns:80px minmax(0,1fr) 70px}#app-matchday .clrun .bars{grid-column:1/-1}}
+#app-matchday .plain{display:flex;flex-direction:column;gap:4px;font-size:clamp(18px,2vw,22px);line-height:1.4;max-width:62ch;padding:16px 20px;border-radius:14px;background:color-mix(in oklab,var(--g) 10%,var(--card));margin:0 0 24px}
+#app-matchday .plain b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+#app-matchday .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+#app-matchday .steps>li{background:var(--card);border-radius:16px;padding:18px 20px}
+#app-matchday .steps h3{font-family:var(--f-display);font-size:20px;margin:0 0 6px}
+#app-matchday .steps p{margin:6px 0}
+#app-matchday .mtr{display:grid;gap:6px;margin-top:10px}
+#app-matchday .mtr>b{margin-top:6px}
+#app-matchday .meter{display:grid;grid-template-columns:minmax(0,1fr) 4.2em;align-items:center;gap:2px 10px}
+#app-matchday .meter .bar{position:relative;height:10px;border-radius:5px;background:var(--bg)}
+#app-matchday .meter .bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--mut)}
+#app-matchday .meter .bar i{display:block;height:100%;border-radius:5px;background:var(--g);min-width:4px}
+#app-matchday .meter b{font-variant-numeric:tabular-nums;text-align:right}
+#app-matchday .meter .mtx{grid-column:1/-1;font-size:13px;color:var(--mut)}
+#app-matchday .eq{font-variant-numeric:tabular-nums;font-size:16px;line-height:1.7;background:var(--bg);border-radius:10px;padding:10px 12px}
+#app-matchday .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#app-matchday .two figure{margin:0}
+#app-matchday .two figcaption{font-size:14px;font-weight:650;margin-bottom:4px}
+#app-matchday .freq{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#app-matchday .freq p{flex:1 1 180px}
+#app-matchday .mt,#app-matchday .mtab{border-collapse:collapse;width:100%;font-size:15px}
+#app-matchday .mt th,#app-matchday .mt td,#app-matchday .mtab th,#app-matchday .mtab td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left}
+#app-matchday .mt td{font-variant-numeric:tabular-nums}
+#app-matchday .mtab tr.best th{color:var(--g)}
+#app-matchday .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:color-mix(in oklab,var(--g) 18%,transparent);color:var(--ink);vertical-align:middle}
+#app-matchday .mk4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 18px}
+#app-matchday .mk4>div{background:var(--card);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+#app-matchday .mk4 span{font-size:14px;color:var(--mut)}
+#app-matchday #mdsc{margin-bottom:14px}
+#app-matchday .mh{font-family:var(--f-display);font-size:20px;margin:26px 0 10px}
+#app-matchday .mfx{display:grid;gap:8px}
+#app-matchday .mrow{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card)}
+#app-matchday .mrow.hot{outline:2px solid var(--g)}
+#app-matchday .mm{font-weight:650}
+#app-matchday .mc{display:grid;gap:3px;font-size:12px}
+#app-matchday .mc span{color:var(--mut);font-weight:650}
+#app-matchday .mc em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mut)}
+@media(max-width:760px){#app-matchday .mrow{grid-template-columns:1fr 1fr}#app-matchday .mm{grid-column:1/-1}}
 #app-coach{color-scheme:light dark;--bg:light-dark(#fff,#0a110d);--ink:light-dark(#0c1611,#e8f0eb);--mut:light-dark(#55645c,#97a69d);--rule:light-dark(#e1e8e3,#1f2b25);--card:light-dark(#f2f6f3,#121c17);--pitch:light-dark(#1b6e41,#14532f);--g:light-dark(#0f7a45,#3ccf80);--aw:light-dark(#2a52c9,#7896f2);--acc:light-dark(#d23a26,#ff6b57);--deep:light-dark(#0d4a2e,#0c2a1c)}
 *{box-sizing:border-box;min-width:0}
 #app-coach{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-text);overflow-x:clip}
@@ -870,9 +908,9 @@ canvas.a3d:active{cursor:grabbing}
    <a class="tool" href="#matchday"><b>Forecasts</b><span>Attack and defence ratings from goals, every remaining fixture simulated 10,000 times, a 3D skyline of the table.</span><i>Open →</i></a>
    <a class="tool" href="#coach"><b>Tactics</b><span>Nineteen systems, an innovation lab for roles and pressing, overloads in a 3D terrain, game plans and the training week.</span><i>Open →</i></a>
    <a class="tool" href="#lab"><b>Movement</b><span>Twenty-four roles across eight situations, in 2D or in a floodlit 3D stadium, down to a player's eye view.</span><i>Open →</i></a>
-   <a class="tool" href="#studio"><b>Studio</b><span>Twenty-one templates for Instagram, TikTok, YouTube, X, LinkedIn and more: each format, its safe zones, your brand kit, and the text cut to each platform.</span><i>Open →</i></a>
+   <a class="tool" href="#studio"><b>Studio</b><span>Twenty-two templates for Instagram, TikTok, YouTube, X, LinkedIn and more: each format, its safe zones, your brand kit, and the text cut to each platform.</span><i>Open →</i></a>
    <a class="tool" href="#notes"><b>Notebook</b><span>Tag a match live in one click per event, watch the momentum, get the report by moment, half-time points and a share card.</span><i>Open →</i></a>
-   <a class="tool hi" href="#academy"><b>Academy</b><span>Twelve modules, 36 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.</span><i>Learn →</i></a>
+   <a class="tool hi" href="#academy"><b>Academy</b><span>Thirteen modules, 39 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.</span><i>Learn →</i></a>
   </div>
   <div class="hs">
    <div><h2>For coaches</h2><p>The opponent’s structure, your plan, the runs you want, the training week and a one-page card for the staff, in one sitting.</p></div>
@@ -974,10 +1012,29 @@ canvas.a3d:active{cursor:grabbing}
  </div>
 </div></section>
 
+<section class="band" id="why"><div class="in">
+ <h2 id="whyh">Why this forecast?</h2>
+ <p class="lede">The match chosen in the match lab, taken apart: from the season’s goals to the three percentages, with the real numbers at every step.</p>
+ <div id="whyb"></div>
+</div></section>
+
 <section class="band" id="eval" style="background:var(--card)"><div class="in">
  <h2 id="evh">How good is the model?</h2>
  <p class="lede">Before each matchday, the model is refitted on the results known at that date and its predictions are scored against what happened, beside a naive guess that always uses the league's home, draw and away frequencies. Lower is better on both scores.</p>
  <div class="evw"><div id="evn"></div><div class="fig evfig"><svg id="evc" role="img" aria-label="Calibration chart"></svg></div></div>
+</div></section>
+
+<section class="band" id="models"><div class="in">
+ <h2>Models lab: four ways to read the same matches</h2>
+ <p class="lede">The same results, four methods, scored on the same matches before kick-off. The point is not to crown a winner but to see what each idea adds, and whether a gap is bigger than the luck of the sample.</p>
+ <div class="mk4">
+  <div><b>Poisson</b><span>Attack and defence ratings from goals, then two independent goal counts. The model used everywhere in Ardoise.</span></div>
+  <div><b>Dixon-Coles</b><span>The same, with one correction for tight scores (0-0, 1-0, 0-1, 1-1), which two independent counts get slightly wrong.</span></div>
+  <div><b>Elo</b><span>One rating per club, moved after each result by how surprising it was. Knows results, not goals; the draw comes from Davidson’s model.</span></div>
+  <div><b>Average of the three</b><span>Mixing methods often beats each one alone, because their errors partly cancel out.</span></div>
+ </div>
+ <div class="vt" id="mdsc" role="group" aria-label="Scope"><button type="button" data-v="one" aria-pressed="true">This league</button><button type="button" data-v="all" aria-pressed="false">Big five together</button></div>
+ <div id="mdb"></div>
 </div></section>
 
 <section class="band" id="how"><div class="in">
@@ -5608,6 +5665,8 @@ var MODEL = (function () {
     L.P = remap.map(function (i2) { return remap.map(function (j2) { return i2 === j2 ? null : P[i2][j2]; }); });
     L.idx = {}; T.forEach(function (o, n) { L.idx[o.abbr] = n; });
     L.mu = mu;
+    // Notes dans l'ordre des vues, pour les expliquer à l'écran.
+    L.Rv = { att: remap.map(function (i2) { return R.att[i2]; }), def: remap.map(function (i2) { return R.def[i2]; }), muH: R.muH, muA: R.muA };
   }
 
   function prepare() {
@@ -5685,7 +5744,7 @@ var MODEL = (function () {
   function clearImports(key) { var all = stored(); delete all[key]; keep(all); rerun(key); }
 
   prepare();
-  return { run: run, rerun: rerun, whatIf: whatIf, evaluate: evaluate, importResults: importResults, clearImports: clearImports, SIMS: SIMS, MAXG: MAXG, snapshot: !!SNAP };
+  return { run: run, rerun: rerun, whatIf: whatIf, evaluate: evaluate, importResults: importResults, clearImports: clearImports, fit: fit, match: match, pois: pois, SIMS: SIMS, MAXG: MAXG, PRIOR: PRIOR, HALF: HALF, snapshot: !!SNAP };
 })();
 /* Formation shapes (in and out of possession) and the zone-balance structural model.
    A goalkeeper standing in goal is left out of the zone counts; one who steps up (x ≥ 10) counts as an outfield player. */
@@ -7658,6 +7717,236 @@ const DIFF = (function () {
   function fmtOf(plat, fk) { const p = BY[plat] || BY.ig; return p.fmts.find(f => f.k === fk) || p.fmts[0]; }
   return { P, BY, SAFE, parse, compose, thread, hashtags, chapters, pdf, cut, len, fmtOf, script, cta: (o, plat) => ctaText(o, plat, {}) };
 })();
+/* Labo des modèles : trois façons de passer des résultats aux probabilités, et leur moyenne, notées sur les mêmes
+   matchs, toujours avant le coup d'envoi. Le but n'est pas d'élire un vainqueur, mais de voir ce que chaque idée
+   ajoute, et si l'écart entre deux modèles dépasse le hasard de l'échantillon. */
+var MODELS = (function () {
+  var KINDS = ['poisson', 'dc', 'elo', 'ens'];
+  var ELO_H = 65, ELO_K = 20;
+
+  function outcome(m) { return m.hs > m.as ? 0 : m.hs === m.as ? 1 : 2; }
+  function lambdas(R, i, j) { return [R.muH * Math.exp(R.att[i] - R.def[j]), R.muA * Math.exp(R.att[j] - R.def[i])]; }
+
+  /* Dixon et Coles (1997) : les scores serrés (0-0, 1-0, 0-1, 1-1) ne suivent pas tout à fait deux Poisson
+     indépendantes ; un seul paramètre rho corrige ces quatre cases. */
+  function tau(i, j, lh, la, rho) {
+    if (i === 0 && j === 0) return 1 - lh * la * rho;
+    if (i === 0 && j === 1) return 1 + lh * rho;
+    if (i === 1 && j === 0) return 1 + la * rho;
+    if (i === 1 && j === 1) return 1 - rho;
+    return 1;
+  }
+  function dcMatch(lh, la, rho) {
+    var b = MODEL.match(lh, la), G = b.m.length, m = [], s = 0, i, j, h = 0, d = 0, a = 0;
+    for (i = 0; i < G; i++) { m.push([]); for (j = 0; j < G; j++) { var v = b.m[i][j] * Math.max(0, tau(i, j, lh, la, rho)); m[i].push(v); s += v; } }
+    for (i = 0; i < G; i++) for (j = 0; j < G; j++) { m[i][j] /= s; if (i > j) h += m[i][j]; else if (i === j) d += m[i][j]; else a += m[i][j]; }
+    return { h: h, d: d, a: a, m: m, lh: lh, la: la };
+  }
+  // Vraisemblance de toutes les rencontres, avec un a priori léger centré sur -0,05 (valeur typique en championnat) :
+  // en début de saison, quelques dizaines de matchs ne suffisent pas à fixer rho seuls.
+  function fitRho(R, played) {
+    var best = 0, bl = -Infinity, G = MODEL.MAXG, L = played.map(function (m) { return lambdas(R, m.h, m.a); });
+    for (var r = -0.2; r <= 0.1001; r += 0.01) {
+      var ll = -Math.pow((r + 0.05) / 0.05, 2) / 2;
+      played.forEach(function (m, k) { var g = dcMatch(L[k][0], L[k][1], r); ll += Math.log(Math.max(1e-12, g.m[Math.min(G, m.hs)][Math.min(G, m.as)])); });
+      if (ll > bl) { bl = ll; best = Math.round(r * 100) / 100; }
+    }
+    return best;
+  }
+
+  /* Elo : une note par club, mise à jour après chaque match selon l'écart entre résultat et attente ; les victoires
+     larges comptent un peu plus. Le nul vient du modèle de Davidson, calé sur la part de nuls observée. */
+  function eloRatings(N, played) {
+    var r = new Float64Array(N).fill(1500), ms = played.slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; });
+    ms.forEach(function (m) {
+      var e = 1 / (1 + Math.pow(10, -(r[m.h] + ELO_H - r[m.a]) / 400)), s = m.hs > m.as ? 1 : m.hs === m.as ? 0.5 : 0, gd = Math.abs(m.hs - m.as);
+      var g = gd <= 1 ? 1 : gd === 2 ? 1.5 : (11 + gd) / 8, dl = ELO_K * g * (s - e);
+      r[m.h] += dl; r[m.a] -= dl;
+    });
+    return r;
+  }
+  function davidson(rh, ra, nu) {
+    var ph = Math.pow(10, (rh + ELO_H) / 400), pa = Math.pow(10, ra / 400), g = Math.sqrt(ph * pa), den = ph + pa + nu * g;
+    return [ph / den, nu * g / den, pa / den];
+  }
+  function fitNu(r, played) {
+    var n = played.length, dr = played.filter(function (m) { return m.hs === m.as; }).length, target = (dr + 0.26 * 12) / (n + 12);
+    var lo = 0.01, hi = 3;
+    for (var it = 0; it < 40; it++) {
+      var mid = (lo + hi) / 2, s = 0;
+      played.forEach(function (m) { s += davidson(r[m.h], r[m.a], mid)[1]; });
+      if (n && s / n < target) lo = mid; else hi = mid;
+      if (!n) { lo = hi = 0.75; break; }
+    }
+    return (lo + hi) / 2;
+  }
+
+  /* Construit les quatre modèles sur un ensemble de matchs joués ; renvoie une fonction (i, j) -> [1, N, 2]. */
+  function build(N, played, asOf) {
+    var R = MODEL.fit(N, played, asOf), rho = fitRho(R, played), er = eloRatings(N, played), nu = fitNu(er, played);
+    var f = {
+      poisson: function (i, j) { var L = lambdas(R, i, j), m = MODEL.match(L[0], L[1]); return [m.h, m.d, m.a]; },
+      dc: function (i, j) { var L = lambdas(R, i, j), m = dcMatch(L[0], L[1], rho); return [m.h, m.d, m.a]; },
+      elo: function (i, j) { return davidson(er[i], er[j], nu); }
+    };
+    f.ens = function (i, j) { var a = f.poisson(i, j), b = f.dc(i, j), c = f.elo(i, j); return [0, 1, 2].map(function (k) { return (a[k] + b[k] + c[k]) / 3; }); };
+    f.R = R; f.rho = rho; f.elo_r = er; f.nu = nu;
+    return f;
+  }
+
+  /* ---------- notation hors échantillon, journée par journée ---------- */
+  function score(q, o) {
+    var oh = [0, 0, 0]; oh[o] = 1;
+    return {
+      ll: -Math.log(Math.max(1e-9, q[o])),
+      rps: ((q[0] - oh[0]) * (q[0] - oh[0]) + (q[0] + q[1] - oh[0] - oh[1]) * (q[0] + q[1] - oh[0] - oh[1])) / 2,
+      br: (q[0] - oh[0]) * (q[0] - oh[0]) + (q[1] - oh[1]) * (q[1] - oh[1]) + (q[2] - oh[2]) * (q[2] - oh[2]),
+      hit: q.indexOf(Math.max(q[0], q[1], q[2])) === o ? 1 : 0
+    };
+  }
+  function backtestLG(LG) {
+    var idx = {}; LG.equipes.forEach(function (e, i) { idx[e[0]] = i; });
+    var N = LG.equipes.length, ms = LG.matchs.map(function (m) { return { d: m[0], h: idx[m[1]], a: idx[m[2]], hs: m[3], as: m[4] }; }).filter(function (m) { return m.h != null && m.a != null; });
+    var dates = Array.from(new Set(ms.map(function (m) { return m.d; }))).sort(), rows = [];
+    dates.forEach(function (d) {
+      var before = ms.filter(function (m) { return m.d < d; }), today = ms.filter(function (m) { return m.d === d; });
+      if (before.length < N) return;
+      var f = build(N, before, d), c = [1, 1, 1];
+      before.forEach(function (m) { c[outcome(m)]++; });
+      var s0 = c[0] + c[1] + c[2], base = [c[0] / s0, c[1] / s0, c[2] / s0];
+      today.forEach(function (m) {
+        var o = outcome(m), row = { o: o, d: d, base: score(base, o) };
+        KINDS.forEach(function (k) { var q = f[k](m.h, m.a); row[k] = score(q, o); row[k].q = q; });
+        rows.push(row);
+      });
+    });
+    return rows;
+  }
+  function summarise(rows) {
+    var out = { n: rows.length };
+    KINDS.concat(['base']).forEach(function (k) {
+      var o = { ll: 0, rps: 0, br: 0, hit: 0 };
+      rows.forEach(function (r) { o.ll += r[k].ll; o.rps += r[k].rps; o.br += r[k].br; o.hit += r[k].hit; });
+      if (rows.length) { o.ll /= rows.length; o.rps /= rows.length; o.br /= rows.length; o.hit /= rows.length; }
+      // calibration : prévision de victoire à domicile par tranches de 20 points
+      if (k !== 'base') { o.bins = [0, 1, 2, 3, 4].map(function () { return { p: 0, o: 0, n: 0 }; }); rows.forEach(function (r) { var b = o.bins[Math.min(4, Math.floor(r[k].q[0] * 5))]; b.p += r[k].q[0]; b.o += r.o === 0 ? 1 : 0; b.n++; }); }
+      out[k] = o;
+    });
+    return out;
+  }
+  /* Différence de log loss appariée (même match, deux modèles) : moyenne et erreur type. Négatif : a fait mieux que b. */
+  function paired(rows, a, b) {
+    var n = rows.length; if (n < 2) return { n: n, mean: 0, se: Infinity, z: 0 };
+    var d = rows.map(function (r) { return r[a].ll - r[b].ll; }), m = d.reduce(function (s, x) { return s + x; }, 0) / n;
+    var v = d.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0) / (n - 1), se = Math.sqrt(v / n);
+    return { n: n, mean: m, se: se, z: se > 0 ? m / se : 0 };
+  }
+  var CACHE = {};
+  function backtest(keys) {
+    var id = keys.join(',') + '|' + keys.map(function (k) { var L = DATA.find(function (x) { return x.key === k; }); return L ? L.LG.matchs.length : 0; }).join(',');
+    if (CACHE[id]) return CACHE[id];
+    var rows = [];
+    keys.forEach(function (k) { var L = DATA.find(function (x) { return x.key === k; }); if (L) rows = rows.concat(backtestLG(L.LG)); });
+    var out = summarise(rows); out.rows = rows;
+    out.vs = {}; KINDS.forEach(function (k) { if (k !== 'poisson') out.vs[k] = paired(rows, k, 'poisson'); });
+    return (CACHE[id] = out);
+  }
+
+  /* ---------- un match : les quatre lectures, sur les données du championnat affiché ---------- */
+  var FC = {};
+  function fixture(L, hAbbr, aAbbr) {
+    var id = L.key + '|' + L.asOf + '|' + L.played.length;
+    if (!FC[id]) FC[id] = build(L.N, L.played, L.asOf);
+    var f = FC[id], i = L.teams.findIndex(function (t) { return t.abbr === hAbbr; }), j = L.teams.findIndex(function (t) { return t.abbr === aAbbr; }), out = { rho: f.rho, nu: f.nu, eloR: [f.elo_r[i], f.elo_r[j]] };
+    KINDS.forEach(function (k) { out[k] = f[k](i, j); });
+    var hs = KINDS.slice(0, 3).map(function (k) { return out[k][0]; });
+    out.spread = Math.max.apply(null, hs) - Math.min.apply(null, hs);
+    return out;
+  }
+
+  return { KINDS: KINDS, build: build, dcMatch: dcMatch, davidson: davidson, eloRatings: eloRatings, backtest: backtest, backtestLG: backtestLG, summarise: summarise, paired: paired, fixture: fixture, score: score, ELO_H: ELO_H, ELO_K: ELO_K };
+})();
+/* Académie, module 13 : lire et juger un modèle. Version anglaise, puis française appliquée si l'interface l'est.
+   Chaque leçon renvoie vers l'outil qui montre la même idée avec de vrais chiffres. */
+ACAD.modules.push({ k: 'm13', n: 'Reading and judging a model', d: 'From goals to probabilities, how to compare two models honestly, and how to explain a forecast to people who will act on it.', lessons: [
+  { id: 'poissonwhy', t: 'From goals to probabilities', min: 6,
+    body: ['A forecast starts with two numbers per club: how many goals it scores and concedes compared with an average side. Recent matches count more, and every club starts from a few “average” matches so that one lucky week cannot make a contender.',
+      'Multiply the league’s average by one side’s attack and the other side’s defence and you get the goals expected from each team in this match. Home advantage sits in that average: home sides score more, everywhere.',
+      'Goals are rare and fairly independent, so their count follows a Poisson law. Cross the two laws and every scoreline gets a probability; adding up the cells gives win, draw and loss. The most likely single score is rarely above 12%: football is a low-scoring, high-variance game.'],
+    key: ['Two ratings per club, measured against an average side', 'Expected goals = league average × attack × opposing defence', 'No exact score is likely: think in ranges, not predictions'],
+    job: { analyst: 'Show the chain: ratings, expected goals, outcome. A number that can be traced is a number people trust.', coach: 'A 55% favourite still fails to win almost half the time: prepare the squad for both scripts.', manager: 'Judge decisions on the information available before the match, not on the result.' },
+    try: { l: 'Take a forecast apart', h: '#matchday', scroll: 'why' },
+    quiz: [
+      { q: 'Where does home advantage live in the goal model?', o: ['In the attack rating', 'In the league’s average goals for home and away sides', 'In the referee', 'It is not modelled'], a: 1, e: 'The base rate for a home side is higher than for an away side.' },
+      { q: 'The most likely score has a 11% chance. What does it tell you?', o: ['It will probably happen', 'Exact scores are poor predictions: about 9 times in 10 another score happens', 'The model is broken', 'Bet on it'], a: 1, e: 'Low-scoring sports spread probability over many scores.' }] },
+  { id: 'compare', t: 'Comparing two models honestly', min: 7,
+    body: ['To compare models, score them on the same matches, each predicted with only what was known the day before. Otherwise a model “predicts” results it has already seen.',
+      'Use proper scores: log loss punishes confident mistakes hard, the ranked probability score respects the order home, draw, away, and the Brier score is the squared error. Counting “right picks” is misleading: it ignores how confident each forecast was.',
+      'Then ask whether the gap beats luck. Compare the two models match by match on the same games, compute the average difference and its standard error. If the 95% interval of the difference straddles zero, you have not shown that one model is better, whatever the table says.'],
+    key: ['Out-of-sample: only data known before kick-off', 'Proper scores (log loss, RPS, Brier), not hit rates', 'A gap inside its error band is not a result'],
+    job: { analyst: 'Report the interval, not just the winner: “no proven difference” is a finding.', coach: 'Ask analysts how a model was tested before using it to pick a team.', manager: 'Buy models with a published out-of-sample track record, never with a back-fitted one.' },
+    try: { l: 'Open the models lab', h: '#matchday', scroll: 'models' },
+    quiz: [
+      { q: 'Why is “percentage of right picks” a poor way to judge a probability model?', o: ['It is hard to compute', 'It ignores how confident each forecast was', 'It favours home sides', 'It needs too many matches'], a: 1, e: 'A 51% and a 90% favourite count the same when they win.' },
+      { q: 'Model B has a lower log loss than A, but the 95% interval of the paired difference includes zero. What can you say?', o: ['B is better', 'A is better', 'The data do not show a difference yet', 'Both are useless'], a: 2, e: 'The gap is within the noise of the sample.' }] },
+  { id: 'explain', t: 'Explaining a probability', min: 5,
+    body: ['People read “60%” as “will happen”. Say it in matches instead: “out of 10 matches like this one, they win 6 and fail to win 4”. Natural frequencies are understood faster and are harder to mistake for certainty.',
+      'Give the range and the reason: what the model sees (goals, home advantage), what it cannot see (injuries, transfers, fatigue), and whether other models agree. Agreement between different methods is evidence; disagreement is a warning.',
+      'Finally, separate the decision from the outcome. A good plan can lose and a bad one can win; the staff should judge the plan with what was known before kick-off.'],
+    key: ['Say “6 out of 10”, not “60%”', 'State what the model cannot see', 'Judge decisions before the result, not after'],
+    job: { analyst: 'Open every forecast with one plain sentence, then the number, then the blind spots.', coach: 'Use frequencies with players: “this happens one week in four” lands better than a percentage.', manager: 'Write down the reasoning before the match; review it afterwards without the score in front of you.' },
+    try: { l: 'Make a key-number post in the Studio', h: '#studio' },
+    quiz: [
+      { q: 'Which phrasing is easiest for a squad to understand?', o: ['p = 0.6', '60% probability', 'Out of 10 matches like this, we win 6', 'Odds of 1.67'], a: 2, e: 'Natural frequencies are the most intuitive format.' },
+      { q: 'Three different models give 55%, 57% and 49% for a home win. What does that suggest?', o: ['The forecast is certain', 'The method matters here: hold the number loosely', 'Pick the highest', 'Average is always right'], a: 1, e: 'Disagreement between methods signals uncertainty about the model itself.' }] }
+] });
+ACAD.tracks.forEach(function (t) {
+  var at = { analyst: 1, coach: 6, manager: 3 }[t.k];
+  if (at != null && t.modules.indexOf('m13') < 0) t.modules.splice(Math.min(at, t.modules.length), 0, 'm13');
+});
+
+if (typeof window !== 'undefined' && window.ARDOISE && window.ARDOISE.lang === 'fr') (function () {
+  var M = ACAD.modules.find(function (m) { return m.k === 'm13'; });
+  M.n = 'Lire et juger un modèle';
+  M.d = 'Des buts aux probabilités, comparer deux modèles honnêtement, et expliquer un pronostic à ceux qui vont agir.';
+  var F = {
+    poissonwhy: { t: 'Des buts aux probabilités',
+      body: ['Un pronostic commence par deux nombres par club : combien il marque et encaisse par rapport à une équipe moyenne. Les matchs récents pèsent plus, et chaque club part de quelques matchs « moyens » pour qu’une semaine heureuse ne fasse pas un candidat au titre.',
+        'On multiplie la moyenne du championnat par l’attaque de l’un et la défense de l’autre : on obtient les buts attendus de chaque équipe dans ce match. L’avantage du terrain se loge dans cette moyenne : partout, on marque plus à domicile.',
+        'Les buts sont rares et assez indépendants : leur nombre suit une loi de Poisson. En croisant les deux lois, chaque score reçoit une probabilité ; en additionnant les cases, on obtient victoire, nul et défaite. Le score exact le plus probable dépasse rarement 12 % : le foot marque peu et varie beaucoup.'],
+      key: ['Deux notes par club, mesurées face à une équipe moyenne', 'Buts attendus = moyenne du championnat × attaque × défense adverse', 'Aucun score exact n’est probable : pensez en fourchettes'],
+      job: { analyst: 'Montrez la chaîne : notes, buts attendus, issue. Un chiffre qu’on peut retracer est un chiffre auquel on se fie.', coach: 'Un favori à 55 % ne gagne pas presque une fois sur deux : préparez le groupe aux deux scénarios.', manager: 'Jugez les décisions avec l’information disponible avant le match, pas avec le résultat.' },
+      try: { l: 'Démonter un pronostic', h: '#matchday', scroll: 'why' },
+      quiz: [
+        { q: 'Où se loge l’avantage du terrain dans le modèle de buts ?', o: ['Dans la note d’attaque', 'Dans la moyenne de buts du championnat pour une équipe à domicile et à l’extérieur', 'Chez l’arbitre', 'Il n’est pas modélisé'], e: 'Le taux de base d’une équipe à domicile est plus élevé que celui d’une équipe à l’extérieur.' },
+        { q: 'Le score le plus probable a 11 % de chances. Qu’en déduire ?', o: ['Il va probablement arriver', 'Les scores exacts sont de mauvais pronostics : environ 9 fois sur 10, un autre score sort', 'Le modèle est cassé', 'Parier dessus'], e: 'Les sports à faible score répartissent la probabilité sur beaucoup de scores.' }] },
+    compare: { t: 'Comparer deux modèles honnêtement',
+      body: ['Pour comparer des modèles, notez-les sur les mêmes matchs, chacun prédit avec ce qu’on savait la veille. Sinon un modèle « prédit » des résultats qu’il a déjà vus.',
+        'Utilisez des scores propres : le log loss punit fort les erreurs sûres d’elles, le score de probabilité classée respecte l’ordre victoire, nul, défaite, et le score de Brier est l’erreur au carré. Compter les « bons pronostics » trompe : cela ignore la confiance de chaque prévision.',
+        'Demandez-vous ensuite si l’écart dépasse la chance. Comparez les deux modèles match par match sur les mêmes rencontres, calculez la différence moyenne et son erreur type. Si l’intervalle à 95 % de la différence contient zéro, vous n’avez pas montré qu’un modèle est meilleur, quoi que dise le tableau.'],
+      key: ['Hors échantillon : seulement ce qu’on savait avant le coup d’envoi', 'Des scores propres (log loss, RPS, Brier), pas des taux de réussite', 'Un écart dans sa marge d’erreur n’est pas un résultat'],
+      job: { analyst: 'Donnez l’intervalle, pas seulement le vainqueur : « pas d’écart démontré » est un résultat.', coach: 'Demandez comment un modèle a été testé avant de vous en servir pour composer une équipe.', manager: 'N’achetez que des modèles avec un bilan hors échantillon publié, jamais un bilan recalé après coup.' },
+      try: { l: 'Ouvrir le labo des modèles', h: '#matchday', scroll: 'models' },
+      quiz: [
+        { q: 'Pourquoi le « pourcentage de bons pronostics » juge-t-il mal un modèle de probabilités ?', o: ['Il est difficile à calculer', 'Il ignore la confiance de chaque prévision', 'Il favorise les équipes à domicile', 'Il demande trop de matchs'], e: 'Un favori à 51 % et un à 90 % comptent pareil quand ils gagnent.' },
+        { q: 'Le modèle B a un log loss plus bas que A, mais l’intervalle à 95 % de la différence appariée contient zéro. Que peut-on dire ?', o: ['B est meilleur', 'A est meilleur', 'Les données ne montrent pas encore d’écart', 'Les deux sont inutiles'], e: 'L’écart reste dans le bruit de l’échantillon.' }] },
+    explain: { t: 'Expliquer une probabilité',
+      body: ['On lit « 60 % » comme « ça va arriver ». Dites-le plutôt en matchs : « sur 10 matchs comme celui-ci, ils en gagnent 6 et n’en gagnent pas 4 ». Les fréquences naturelles se comprennent plus vite et se confondent moins avec une certitude.',
+        'Donnez la fourchette et la raison : ce que le modèle voit (buts, avantage du terrain), ce qu’il ne voit pas (blessures, transferts, fatigue), et si d’autres modèles sont d’accord. L’accord entre méthodes différentes est un indice ; le désaccord, un avertissement.',
+        'Enfin, séparez la décision du résultat. Un bon plan peut perdre et un mauvais gagner ; le staff doit juger le plan avec ce qu’on savait avant le coup d’envoi.'],
+      key: ['Dites « 6 sur 10 », pas « 60 % »', 'Dites ce que le modèle ne voit pas', 'Jugez les décisions avant le résultat, pas après'],
+      job: { analyst: 'Ouvrez chaque pronostic par une phrase simple, puis le chiffre, puis les angles morts.', coach: 'Parlez en fréquences avec les joueurs : « ça arrive une semaine sur quatre » porte mieux qu’un pourcentage.', manager: 'Écrivez le raisonnement avant le match ; relisez-le après sans le score sous les yeux.' },
+      try: { l: 'Faire un post « chiffre clé » dans le Studio', h: '#studio' },
+      quiz: [
+        { q: 'Quelle formulation un groupe comprend-il le plus facilement ?', o: ['p = 0,6', '60 % de probabilité', 'Sur 10 matchs comme celui-ci, on en gagne 6', 'Une cote de 1,67'], e: 'Les fréquences naturelles sont le format le plus intuitif.' },
+        { q: 'Trois modèles différents donnent 55 %, 57 % et 49 % de victoire à domicile. Qu’est-ce que cela suggère ?', o: ['Le pronostic est certain', 'La méthode compte ici : tenez ce chiffre avec souplesse', 'Prendre le plus haut', 'La moyenne a toujours raison'], e: 'Le désaccord entre méthodes signale une incertitude sur le modèle lui-même.' }] }
+  };
+  M.lessons.forEach(function (l) {
+    var f = F[l.id]; if (!f) return;
+    l.t = f.t; l.body = f.body; l.key = f.key; l.job = f.job; l.try = Object.assign({}, l.try, f.try);
+    l.quiz.forEach(function (q, i) { var g = f.quiz[i]; q.q = g.q; q.o = g.o; q.e = g.e; });
+  });
+})();
 </script>
 <script>/* Moteur 3D partagé (three.js) : stade de nuit, terrain, joueurs, ballon, flèches, colonnes de zones, caméras.
    Coordonnées des vues : x de 0 (notre but) à 100 (but adverse), y de 0 (touche gauche) à 100. */
@@ -8104,7 +8393,7 @@ function renderLab(){
  $('#sgc').textContent=tr(`Scoreline chances (%): ${H.name} goals down, ${A.name} goals across`,`Probabilité de chaque score (%) : buts de ${H.name} en lignes, buts de ${A.name} en colonnes`);
  let g='<div></div>'+[0,1,2,3,4,5].map(j=>`<div class="h">${j}</div>`).join('');
  for(let i=0;i<6;i++){g+=`<div class="h">${i}</div>`;for(let j=0;j<6;j++){const v=m.m[i][j],dk=Math.sqrt(v/s.bv)>.75;g+=`<div class="${i===s.best[0]&&j===s.best[1]?'best':''}" style="background:${shade(v/s.bv*.6)};${dk?'color:var(--bg)':''}" title="${esc(`${H.name} ${i}–${j} ${A.name}: ${(v*100).toFixed(1)}%`)}">${v>=.005?(v*100).toFixed(v>=.1?0:1):''}</div>`}}
- $('#sg').innerHTML=g;$('#ct').hidden=true;
+ $('#sg').innerHTML=g;$('#ct').hidden=true;why();
 }
 function setLab(h,a){lab.h=h;lab.a=a===h?(h+1)%L.N:a;renderLab()}
 function summary(){const m=L.P[lab.h][lab.a],H=L.T[lab.h].name,A=L.T[lab.a].name,s=stats(m);return tr(`${H} v ${A} (${L.name}). Model: ${H} ${pc(m.h)}%, draw ${pc(m.d)}%, ${A} ${pc(m.a)}%. Most likely score ${s.best[0]}–${s.best[1]}, expected goals ${m.lh.toFixed(1)}–${m.la.toFixed(1)}. Ardoise forecast, results to ${day(L.asOf)}.`,`${H} v ${A} (${L.name}). Modèle : ${H} ${pc(m.h)} %, nul ${pc(m.d)} %, ${A} ${pc(m.a)} %. Score le plus probable ${s.best[0]}–${s.best[1]}, buts attendus ${m.lh.toFixed(1)}–${m.la.toFixed(1)}. Prévision Ardoise, résultats au ${day(L.asOf)}.`)}
@@ -8140,7 +8429,8 @@ function skyline(){
  sky=A3D.Skyline($('#sky'),{rows:T.map(t=>t.name),cols:L.N,value:(r,c)=>T[r].pos[c],height:14,
   onHover:(u,e)=>{if(!u){tip.hidden=true;return}tip.hidden=false;tip.textContent=`${T[u.r].name}: ${ord(u.c+1)} in ${(u.v*100).toFixed(1)}% of seasons`;const rc=$('#sky').getBoundingClientRect();tip.style.left=Math.min(rc.width-220,e.clientX-rc.left+14)+'px';tip.style.top=(e.clientY-rc.top+14)+'px'}});
 }
-function setSky(on){skyOn=on;ROOT.querySelectorAll('[data-sky]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.sky==='on')===on)));$('#sky').hidden=!on;$('#hmw').hidden=on;skyline()}
+function setSky(on){skyOn=on;$('#mdsc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mScope=b.dataset.v;models()}});
+ROOT.querySelectorAll('[data-sky]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.sky==='on')===on)));$('#sky').hidden=!on;$('#hmw').hidden=on;skyline()}
 
 /* Focus club : distribution des places et calendrier restant */
 let CL=null;
@@ -8201,6 +8491,51 @@ function evaluation(){
  },60);
 }
 
+
+/* ---------- Pourquoi ce pronostic ? Les six étapes, avec les vrais nombres du match choisi ---------- */
+const nf2=(x,d)=>Number(x).toLocaleString(FRL?'fr-FR':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+function plain(H,A,m){const fh=m.h>=m.a,fav=fh?H:A,p=Math.max(m.h,m.a),lab=p>=.7?tr('a big favourite','grand favori'):p>=.55?tr('the favourite','favori'):p>=.42?tr('a slight favourite','léger favori'):null;
+ if(!lab)return tr(`A genuinely open match: nobody wins more than ${pc(p)} times in 100, and the draw comes up ${pc(m.d)} times.`,`Un match vraiment ouvert : personne ne gagne plus de ${pc(p)} fois sur 100, et le nul sort ${pc(m.d)} fois.`);
+ return tr(`${fav} ${fh?'':'away '}are ${lab}: ${pc(p)} wins in 100 matches like this one. Even so, they fail to win ${100-pc(p)} times in 100.`,`${fav} est ${lab}${fh?'':' à l’extérieur'} : ${pc(p)} victoires sur 100 matchs comme celui-ci. Mais ${100-pc(p)} fois sur 100, il ne gagne pas.`)}
+function bars(p,col,label){const W=260,H=120,m={l:8,r:8,t:16,b:26},n=6,bw=(W-m.l-m.r)/n-6,v=[...p.slice(0,5),p.slice(5).reduce((s,x)=>s+x,0)],mx=Math.max(...v);
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(label)}">${v.map((x,k)=>{const h=(H-m.t-m.b)*x/mx,X=m.l+k*(bw+6);return `<rect x="${X}" y="${H-m.b-h}" width="${bw}" height="${h}" rx="4" fill="${col}"/><text x="${X+bw/2}" y="${H-m.b-h-4}" text-anchor="middle" class="ax">${pc(x)}%</text><text x="${X+bw/2}" y="${H-8}" text-anchor="middle" class="ax">${k<5?k:'5+'}</text>`}).join('')}</svg>`}
+function icons(m){const n=[pc(m.h),pc(m.d)];n.push(100-n[0]-n[1]);let k=0,g='';['var(--g)','var(--dr)','var(--aw)'].forEach((c,t)=>{for(let i=0;i<n[t];i++){const x=k%10,y=Math.floor(k/10);g+=`<circle cx="${x*14+7}" cy="${y*14+7}" r="5.4" fill="${c}"/>`;k++}});return {svg:`<svg viewBox="0 0 140 140" width="140" height="140" aria-hidden="true">${g}</svg>`,n}}
+function why(){const el=$('#whyb');if(!el||!L.Rv)return;const i=lab.h,j=lab.a,H=L.T[i],A=L.T[j],R=L.Rv,m=L.P[i][j],aH=Math.exp(R.att[i]),dA=Math.exp(-R.def[j]),aA=Math.exp(R.att[j]),dH=Math.exp(-R.def[i]);
+ const pH=MODEL.pois(m.lh),pA=MODEL.pois(m.la),ic=icons(m);let mf=null;try{mf=MODELS.fixture(L,H.abbr,A.abbr)}catch(_){}
+ const meter=(v,txt)=>`<div class="meter"><span class="bar" title="${tr('Middle line: league average (×1)','Trait central : moyenne du championnat (×1)')}"><i style="width:${Math.min(100,v/2*100)}%"></i></span><b>×${nf2(v,2)}</b><span class="mtx">${txt}</span></div>`;
+ $('#whyh').textContent=tr(`Why ${pc(m.h)} / ${pc(m.d)} / ${pc(m.a)}? ${H.name} v ${A.name}, step by step`,`Pourquoi ${pc(m.h)} / ${pc(m.d)} / ${pc(m.a)} ? ${H.name}–${A.name}, étape par étape`);
+ el.innerHTML=`<p class="plain"><b>${tr('In plain words','En clair')}</b>${esc(plain(H.name,A.name,m))}</p>
+ <ol class="steps">
+ <li><h3>${tr('1. How strong each side is','1. La force de chaque équipe')}</h3><p>${tr('From every goal scored and conceded this season (recent matches count more), each club gets two multipliers against an average side.','À partir de chaque but marqué et encaissé cette saison (les matchs récents pèsent plus), chaque club reçoit deux multiplicateurs face à une équipe moyenne.')}</p>
+  <div class="mtr"><b>${esc(H.name)}</b>${meter(aH,tr('goals scored vs average','buts marqués vs la moyenne'))}${meter(dH,tr('goals conceded vs average (lower is better)','buts encaissés vs la moyenne (plus bas = mieux)'))}<b>${esc(A.name)}</b>${meter(aA,tr('goals scored vs average','buts marqués vs la moyenne'))}${meter(dA,tr('goals conceded vs average (lower is better)','buts encaissés vs la moyenne (plus bas = mieux)'))}</div></li>
+ <li><h3>${tr('2. Expected goals for this match','2. Les buts attendus de ce match')}</h3><p>${tr('Multiply the league’s average by the attack of one side and the defence of the other.','On multiplie la moyenne du championnat par l’attaque de l’un et la défense de l’autre.')}</p>
+  <p class="eq">${esc(H.name)} : ${nf2(R.muH,2)} × ${nf2(aH,2)} × ${nf2(dA,2)} = <b>${nf2(m.lh,2)}</b><br>${esc(A.name)} : ${nf2(R.muA,2)} × ${nf2(aA,2)} × ${nf2(dH,2)} = <b>${nf2(m.la,2)}</b></p>
+  <p class="mut">${tr(`The first number is the league’s average goals for a home side (${nf2(R.muH,2)}) or an away side (${nf2(R.muA,2)}): home advantage lives there.`,`Le premier nombre est la moyenne de buts d’une équipe à domicile (${nf2(R.muH,2)}) ou à l’extérieur (${nf2(R.muA,2)}) : l’avantage du terrain se loge là.`)}</p></li>
+ <li><h3>${tr('3. From an average to every possible score','3. D’une moyenne à tous les scores possibles')}</h3><p>${tr('Goals are rare and fairly independent events, so their count follows a Poisson law: here is each side’s chance of scoring 0, 1, 2… goals.','Les buts sont des événements rares et assez indépendants : leur nombre suit une loi de Poisson. Voici la chance de chaque équipe de marquer 0, 1, 2… buts.')}</p>
+  <div class="two"><figure><figcaption>${esc(H.name)}</figcaption>${bars(pH,'var(--g)',H.name)}</figure><figure><figcaption>${esc(A.name)}</figcaption>${bars(pA,'var(--aw)',A.name)}</figure></div></li>
+ <li><h3>${tr('4. Crossing the two','4. Le croisement des deux')}</h3><p>${tr(`Each score in the grid is one chance multiplied by the other. Add up the cells: home score higher gives ${pc(m.h)}%, equal ${pc(m.d)}%, away higher ${pc(m.a)}%. No single score is likely: the most likely one happens only ${pc(stats(m).bv)} times in 100.`,`Chaque score de la grille est une chance multipliée par l’autre. On additionne les cases : domicile devant, ${pc(m.h)} % ; égalité, ${pc(m.d)} % ; extérieur devant, ${pc(m.a)} %. Aucun score n’est probable : le plus probable n’arrive que ${pc(stats(m).bv)} fois sur 100.`)}</p>${tri(m.h,m.d,m.a,'xl')}</li>
+ <li><h3>${tr('5. What it means, in matches','5. Ce que ça veut dire, en matchs')}</h3><div class="freq">${ic.svg}<p>${tr(`Out of 100 matches like this one: <b>${ic.n[0]}</b> ${esc(H.name)} wins, <b>${ic.n[1]}</b> draws, <b>${ic.n[2]}</b> ${esc(A.name)} wins. Saying it in matches is easier to grasp than a percentage, and harder to mistake for a certainty.`,`Sur 100 matchs comme celui-ci : <b>${ic.n[0]}</b> victoires de ${esc(H.name)}, <b>${ic.n[1]}</b> nuls, <b>${ic.n[2]}</b> victoires de ${esc(A.name)}. Dit en matchs, c’est plus facile à saisir qu’un pourcentage, et plus difficile à prendre pour une certitude.`)}</p></div></li>
+ ${mf?`<li><h3>${tr('6. Three other readings of the same match','6. Trois autres lectures du même match')}</h3><table class="mt"><thead><tr><th></th><th>1</th><th>${FRL?'N':'X'}</th><th>2</th></tr></thead><tbody>${[['poisson',tr('Poisson (above)','Poisson (ci-dessus)')],['dc','Dixon-Coles'],['elo','Elo'],['ens',tr('Average of the three','Moyenne des trois')]].map(([k,n])=>`<tr><th scope="row">${n}</th>${mf[k].map(x=>`<td>${pc(x)}%</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <p>${mf.spread<.06?tr(`The models agree to within ${pc(mf.spread)} points on the home win: the reading is robust.`,`Les modèles s’accordent à ${pc(mf.spread)} points près sur la victoire à domicile : la lecture est solide.`):tr(`The models differ by ${pc(mf.spread)} points on the home win: the method matters here, so hold the number loosely.`,`Les modèles divergent de ${pc(mf.spread)} points sur la victoire à domicile : la méthode compte ici, tenez ce chiffre avec souplesse.`)} <a href="#models">${tr('Compare the models →','Comparer les modèles →')}</a></p></li>`:''}
+ </ol>`}
+
+/* ---------- Labo des modèles ---------- */
+let MS=0,mScope='one';
+function models(){clearTimeout(MS);$('#mdb').innerHTML=`<p class="mut">${tr('Scoring four models on every past matchday…','Notation des quatre modèles sur chaque journée passée…')}</p>`;
+ MS=setTimeout(()=>{const keys=mScope==='all'?D.map(x=>x.key):[L.key],B=MODELS.backtest(keys),k0=L.key;if(L.key!==k0)return;
+  ROOT.querySelectorAll('#mdsc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mScope));
+  const NM={poisson:'Poisson',dc:'Dixon-Coles',elo:'Elo',ens:tr('Average of the three','Moyenne des trois'),base:tr('Naive guess','Référence naïve')},best=['poisson','dc','elo','ens'].sort((a,b)=>B[a].ll-B[b].ll)[0];
+  const verdict=k=>{if(k==='poisson')return tr('reference','référence');if(k==='base')return '';const v=B.vs[k];if(!v||!isFinite(v.se))return '—';const lo=v.mean-1.96*v.se,hi=v.mean+1.96*v.se;return hi<0?tr('better, beyond chance','meilleur, au-delà du hasard'):lo>0?tr('worse, beyond chance','moins bon, au-delà du hasard'):tr('no proven difference','pas d’écart démontré')};
+  if(!B.n){$('#mdb').innerHTML=`<p class="mut">${tr('Not enough results yet.','Pas encore assez de résultats.')}</p>`;return}
+  let h=`<div class="scroll"><table class="mtab"><thead><tr><th>${tr('Model','Modèle')}</th><th class="num">Log loss</th><th class="num">RPS</th><th class="num">Brier</th><th class="num">${tr('Right pick','Bon pronostic')}</th><th>${tr('Against Poisson','Face à Poisson')}</th></tr></thead><tbody>`;
+  ['poisson','dc','elo','ens','base'].forEach(k=>{const o=B[k];h+=`<tr${k===best?' class="best"':''}><th scope="row">${NM[k]}${k===best?` <span class="tag">${tr('lowest','le plus bas')}</span>`:''}</th><td class="num">${nf2(o.ll,3)}</td><td class="num">${nf2(o.rps,3)}</td><td class="num">${nf2(o.br,3)}</td><td class="num">${pc(o.hit)}%</td><td>${verdict(k)}</td></tr>`});
+  h+=`</tbody></table></div><p class="mut">${tr(`${B.n} matches, each predicted with only the results known the day before. Lower is better for the three scores. “Beyond chance” means the gap in log loss stays the same sign across a 95% interval of the paired differences (same matches, two models).`,`${B.n} matchs, chacun prédit avec les seuls résultats connus la veille. Plus bas, c’est mieux pour les trois scores. « Au-delà du hasard » : l’écart de log loss garde le même signe sur un intervalle à 95 % des différences appariées (mêmes matchs, deux modèles).`)}</p>`;
+  const rows=L.f.slice(0,10).map(f=>{const r=MODELS.fixture(L,f[0],f[1]);return{f,r}}),mx=rows.slice().sort((a,b)=>b.r.spread-a.r.spread)[0];
+  h+=`<h3 class="mh">${tr('Next fixtures, model by model','Prochains matchs, modèle par modèle')}</h3><div class="mfx">${rows.map(({f,r})=>`<div class="mrow${r===mx.r?' hot':''}"><div class="mm">${esc(L.T[L.idx[f[0]]].name)} – ${esc(L.T[L.idx[f[1]]].name)}${r===mx.r?` <span class="tag">${tr('biggest disagreement','plus gros désaccord')}</span>`:''}</div>${['poisson','dc','elo','ens'].map(k=>`<div class="mc"><span>${k==='ens'?tr('Avg','Moy.'):NM[k]}</span>${tri(r[k][0],r[k][1],r[k][2])}<em>${pc(r[k][0])} · ${pc(r[k][1])} · ${pc(r[k][2])}</em></div>`).join('')}</div>`).join('')}</div>`;
+  const f0=MODELS.fixture(L,L.f[0][0],L.f[0][1]);
+  h+=`<p class="mut">${tr(`Fitted on this league: Dixon-Coles correction ρ = ${f0.rho.toFixed(2)} (negative: more 0-0 and 1-1 than two independent Poissons); Elo home advantage ${MODELS.ELO_H} points, K = ${MODELS.ELO_K}, Davidson draw parameter ν = ${f0.nu.toFixed(2)}.`,`Calé sur ce championnat : correction de Dixon-Coles ρ = ${nf2(f0.rho,2)} (négatif : plus de 0-0 et de 1-1 que deux Poisson indépendantes) ; Elo avec ${MODELS.ELO_H} points d’avantage du terrain, K = ${MODELS.ELO_K}, paramètre de nul de Davidson ν = ${nf2(f0.nu,2)}.`)}</p>`;
+  $('#mdb').innerHTML=h},80)}
+
 /* Import de résultats */
 function importUI(){
  const n=L.imported;$('#imp-clr').hidden=!n;
@@ -8232,7 +8567,7 @@ function set(k){
  if(!byKey[k]||(L&&L.key===k))return;L=byKey[k];
  head();heat();const rows=fixtures();sel();
  const pick=rows.slice().sort((a,b)=>Math.min(L.T[b.i].r,L.T[b.j].r)-Math.min(L.T[a.i].r,L.T[a.j].r))[0];
- setLab(pick?pick.i:0,pick?pick.j:1);table();europe();last();importUI();skyline();evaluation();whatif();club();
+ setLab(pick?pick.i:0,pick?pick.j:1);table();europe();last();importUI();skyline();evaluation();whatif();club();models();
 }
 function go(k){set(k);if(location.hash!=='#matchday-'+k){try{location.hash='matchday-'+k}catch(e){}}}
 
@@ -8978,7 +9313,7 @@ TPL.term={n:tc('Glossary card','Fiche vocabulaire'),kind:'learn',ctl(){return se
 
 /* ---------- v2.6 : miniature, sondage, chiffre clé ---------- */
 ICON.thumb='<rect x="3" y="5" width="18" height="13" rx="2"/><path d="M10 9l5 3-5 3z"/>';ICON.poll='<path d="M5 20V10M12 20V4M19 20v-7"/>';ICON.stat='<path d="M4 18h16"/><path d="M8 14V8l-2 1M14 8h3l-2 3a2 2 0 1 1-2 2"/>';
-const TSRC=['forecast','race','upsets','matchup','shape','beat','quiz','hist'];
+const TSRC=['forecast','explain','race','upsets','matchup','shape','beat','quiz','hist'];
 function fitLines(c,text,w,max,lines0,weight,min){let s=max;while(s>(min||40)){c.font=font(weight||900,s);const L=lines(c,text,w);if(L.length<=lines0&&L.every(l=>c.measureText(l).width<=w))break;s-=4}return s}
 function markBrand(c,u,x,y,T){let bx=x;const ini=(st.brand||'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
  if(st.mark!=='none'&&LOGO&&st.logo){const r0=LOGO.width/LOGO.height,h=52*u,w=h*Math.min(3,Math.max(.4,r0));c.drawImage(LOGO,x,y-38*u,w,h);bx=x+w+14*u}
@@ -8994,6 +9329,7 @@ TPL.thumb={n:tc('Thumbnail','Miniature'),get kind(){return TPL[st.tsrc].kind},
   if(k==='shape'){const A=FK[st.sys]||FK['433'];return{big:tc(`The ${A.n} explained`,`Le ${A.n} expliqué`),badge:TPL.shape.bands(A,'att')}}
   if(k==='beat'){const D=TPL.beat.data();return{big:tc(`How to beat the ${D.B.n}`,`Battre le ${D.B.n}`),badge:tc('3 keys','3 clés')}}
   if(k==='quiz')return{big:tc('Where does he go?','Où va-t-il ?'),badge:'A · B · C'};
+  if(k==='explain'){const{L,i,j}=TPL.forecast.pick(),m=L.P[i][j];return{big:tc('Where does this number come from?','D’où vient ce chiffre ?'),badge:pc(m.h)+(FRL?' %':'%')}}
   if(k==='hist'){const C=CS[+st.cs]||CS[0];return{big:C.t,badge:String(C.y)}}}catch(_){}return{big:TPL[k].n,badge:''}},
  slides(){return[(c,W,H,T)=>{const a=this.auto(),big=(st.tbig||a.big).toUpperCase(),badge=st.tbad||a.badge,u=Math.min(W,H)/1080,land=W>H*1.2,Z=SZ();
   c.fillStyle=T.bg;c.fillRect(0,0,W,H);c.textAlign='left';c.textBaseline='alphabetic';const g=c.createRadialGradient(W*.78,H*.32,0,W*.78,H*.32,Math.max(W,H)*.75);g.addColorStop(0,hexA(st.acc,.5));g.addColorStop(1,hexA(st.acc,0));c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -9035,6 +9371,32 @@ TPL.stat={n:tc('Key number','Chiffre clé'),kind:'data',anim:'reveal',
   y=para(c,f.l[0].toUpperCase()+f.l.slice(1),b.x,y+90*u,w,R.land?64*u:62*u,850,T.ink,1.08,4)+16*u;para(c,f.c,b.x,y+20*u,w,34*u,500,T.mut,1.3,3)}]},
  hooks(){const f=this.fact(),v=`${f.p||''}${f.v}${f.s?(FRL?' ':'')+f.s:''}`;return tc([`${v}: ${f.l}.`,`One number to start your week: ${v}.`,`${v}. Read that again.`],[`${v} : ${f.l}.`,`Un chiffre pour commencer la semaine : ${v}.`,`${v}. Relisez bien.`])},
  text(){const f=this.fact(),L=LG(),v=`${f.p||''}${f.v}${f.s?(FRL?' ':'')+f.s:''}`;return FRL?{src:f.c,keys:[L.name,'chiffre'],ig:`${v} : ${f.l}.\n\n${f.c}\n\nCe chiffre vous surprend ?\n\n${tag(L.name)} #DataFoot`,x:`${v} : ${f.l}. ${f.c}`,nl:`Le chiffre de la semaine : ${v}, ${f.l}. ${f.c}`}:{src:f.c,keys:[L.name,'stat'],ig:`${v}: ${f.l}.\n\n${f.c}\n\nDoes it surprise you?\n\n${tag(L.name)} #FootballAnalytics`,x:`${v}: ${f.l}. ${f.c}`,nl:`Number of the week: ${v}, ${f.l}. ${f.c}`}}};
+
+/* ---------- v2.7 : pourquoi ce pronostic ? (carrousel pédagogique) ---------- */
+ICON.explain='<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>';
+TPL.explain={n:tc('Why this forecast?','Pourquoi ce pronostic ?'),kind:'learn',ctl(){return TPL.forecast.ctl()},
+ data(){const{L,i,j,f}=TPL.forecast.pick(),R=L.Rv,m=L.P[i][j],H=L.T[i].name,A=L.T[j].name;let mf=null;try{mf=MODELS.fixture(L,L.T[i].abbr,L.T[j].abbr)}catch(_){}return{L,i,j,f,R,m,H,A,mf,aH:Math.exp(R.att[i]),dA:Math.exp(-R.def[j]),aA:Math.exp(R.att[j]),dH:Math.exp(-R.def[i])}},
+ slides(){const D=this.data(),n=4,src=tc('Goal-based Poisson model. Teaching card.','Modèle de Poisson fondé sur les buts. Fiche pédagogique.'),nx=(x,d)=>Number(x).toLocaleString(FRL?'fr-FR':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const head=(c,W,H,T,k,kick,title,sz)=>{const u=chrome(c,W,H,T,k,n,src),R=region(W,H,u),b=R.text;let y=b.y+20*u;c.fillStyle=st.acc;c.font=font(700,30*u);c.fillText(kick,b.x,y);y=para(c,title,b.x,y+74*u,b.w,(sz||62)*u,850,T.ink,1.08,4);return{u,R,b,y}};
+  const S=[];
+  S.push((c,W,H,T)=>{const o=head(c,W,H,T,0,`${D.L.name} · ${tc('Why this forecast?','Pourquoi ce pronostic ?')}`,FRL?`${D.H}–${D.A} : ${pc(D.m.h)} / ${pc(D.m.d)} / ${pc(D.m.a)}`:`${D.H} v ${D.A}: ${pc(D.m.h)} / ${pc(D.m.d)} / ${pc(D.m.a)}`,72),bx=visBox(o,H,W,o.y),u=o.u;
+   tri(c,bx.x,bx.y+20*u,bx.w,30*u,[D.m.h,D.m.d,D.m.a],[T.home,T.draw,T.away],u);const cw=bx.w/3;[[D.m.h,D.H,T.home],[D.m.d,tc('Draw','Nul'),T.draw],[D.m.a,D.A,T.away]].forEach(([p0,l,col],k)=>{c.fillStyle=col;c.font=font(900,fitSize(c,'100%',cw-20*u,120*u,900,40*u));c.fillText(pc(p0)+'%',bx.x+k*cw,bx.y+190*u);c.fillStyle=T.mut;c.font=font(700,28*u);c.fillText(lines(c,l,cw-20*u)[0],bx.x+k*cw,bx.y+236*u)});
+   para(c,tc('Four steps from the season’s goals to these three numbers. Swipe.',st.tu?'Quatre étapes des buts de la saison à ces trois nombres. Fais glisser.':'Quatre étapes des buts de la saison à ces trois nombres. Faites glisser.'),bx.x,bx.y+330*u,bx.w,44*u,700,T.ink,1.25,4)});
+  S.push((c,W,H,T)=>{const o=head(c,W,H,T,1,tc('1 · Strength and expected goals','1 · Forces et buts attendus'),tc('League average × attack × opposing defence','Moyenne du championnat × attaque × défense adverse'),56),bx=visBox(o,H,W,o.y),u=o.u;let y=bx.y+40*u;
+   [[D.H,D.R.muH,D.aH,D.dA,D.m.lh,T.home],[D.A,D.R.muA,D.aA,D.dH,D.m.la,T.away]].forEach(([nm,mu,a,d,l,col])=>{c.fillStyle=col;c.font=font(850,40*u);c.fillText(nm,bx.x,y);y+=64*u;c.fillStyle=T.ink;c.font=font(700,40*u);c.fillText(`${nx(mu,2)} × ${nx(a,2)} × ${nx(d,2)} = `,bx.x,y);const w=c.measureText(`${nx(mu,2)} × ${nx(a,2)} × ${nx(d,2)} = `).width;c.fillStyle=st.acc;c.font=font(900,56*u);c.fillText(nx(l,2),bx.x+w,y+4*u);y+=110*u});
+   para(c,tc('First number: average goals for a home or away side (home advantage lives here). Then the attack of one, the defence of the other, against an average club.','Premier nombre : moyenne de buts à domicile ou à l’extérieur (l’avantage du terrain est là). Puis l’attaque de l’un, la défense de l’autre, face à un club moyen.'),bx.x,y,bx.w,30*u,500,T.mut,1.35,5)});
+  S.push((c,W,H,T)=>{const o=head(c,W,H,T,2,tc('2 · Every possible score','2 · Tous les scores possibles'),tc('Goals follow a Poisson law: here is each side’s chance of scoring 0, 1, 2…','Les buts suivent une loi de Poisson : la chance de chaque équipe de marquer 0, 1, 2…'),52),bx=visBox(o,H,W,o.y),u=o.u,half=(bx.h-40*u)/2;
+   [[D.H,MODEL.pois(D.m.lh),T.home],[D.A,MODEL.pois(D.m.la),T.away]].forEach(([nm,p,col],r)=>{const v=[...p.slice(0,5),p.slice(5).reduce((s,x)=>s+x,0)],mx=Math.max(...v),y0=bx.y+r*(half+40*u),bw=bx.w/6-14*u,bh=half-90*u;c.fillStyle=T.ink;c.font=font(800,32*u);c.fillText(nm,bx.x,y0+30*u);
+    v.forEach((x,k)=>{const h=bh*x/mx,X=bx.x+k*(bw+14*u),Y=y0+50*u+bh-h;c.fillStyle=col;rr(c,X,Y,bw,Math.max(2*u,h),8*u);c.fill();c.fillStyle=T.ink;c.font=font(800,24*u);c.textAlign='center';c.fillText(pc(x)+'%',X+bw/2,Y-8*u);c.fillStyle=T.mut;c.font=font(700,24*u);c.fillText(k<5?String(k):'5+',X+bw/2,y0+50*u+bh+32*u);c.textAlign='left'})})});
+  S.push((c,W,H,T)=>{const o=head(c,W,H,T,3,tc('3 · In matches, not percentages','3 · En matchs, pas en pourcentages'),tc(`Out of 100 matches like this one…`,`Sur 100 matchs comme celui-ci…`),56),bx=visBox(o,H,W,o.y),u=o.u,nn=[pc(D.m.h),pc(D.m.d)];nn.push(100-nn[0]-nn[1]);
+   const sz=Math.min(bx.w/10,(bx.h*.62)/10),cols=[T.home,T.draw,T.away];let k=0;cols.forEach((col,t)=>{for(let q=0;q<nn[t];q++){const x=k%10,y=Math.floor(k/10);c.beginPath();c.arc(bx.x+x*sz+sz/2,bx.y+y*sz+sz/2,sz*.38,0,7);c.fillStyle=col;c.fill();k++}});
+   let y=bx.y+10*sz+50*u;c.font=font(800,34*u);[[`${nn[0]} ${tc('wins for','victoires de')} ${D.H}`,T.home],[`${nn[1]} ${tc('draws','nuls')}`,T.draw],[`${nn[2]} ${tc('wins for','victoires de')} ${D.A}`,T.away]].forEach(([t,col])=>{c.fillStyle=col;c.beginPath();c.arc(bx.x+14*u,y-11*u,11*u,0,7);c.fill();c.fillStyle=T.ink;c.fillText(t,bx.x+40*u,y);y+=50*u});
+   if(D.mf)para(c,D.mf.spread<.06?tc(`Three other models agree to within ${pc(D.mf.spread)} points.`,`Trois autres modèles sont d’accord à ${pc(D.mf.spread)} points près.`):tc(`Other models differ by ${pc(D.mf.spread)} points: hold the number loosely.`,`D’autres modèles divergent de ${pc(D.mf.spread)} points : chiffre à tenir avec souplesse.`),bx.x,y+10*u,bx.w,30*u,600,T.mut,1.3,3)});
+  return S},
+ hooks(){const D=this.data();return tc([`${pc(D.m.h)}% for ${D.H}. Where does that number come from?`,'Four steps from goals to probabilities.','A forecast you can check by hand.'],[`${pc(D.m.h)} % pour ${D.H}. D’où vient ce chiffre ?`,'Quatre étapes des buts aux probabilités.','Un pronostic qu’on peut vérifier à la main.'])},
+ text(){const D=this.data(),nn=[pc(D.m.h),pc(D.m.d)];nn.push(100-nn[0]-nn[1]);const nx=x=>Number(x).toLocaleString(FRL?'fr-FR':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  if(FRL)return{src:'modèle de Poisson fondé sur les buts.',keys:[D.H,D.A,'probabilités','pédagogie'],ig:`D’où vient le ${pc(D.m.h)} % de ${D.H} contre ${D.A} ?\n\n1. Buts attendus : ${nx(D.m.lh)} pour ${D.H}, ${nx(D.m.la)} pour ${D.A} (moyenne du championnat × attaque × défense adverse).\n2. Une loi de Poisson donne la chance de marquer 0, 1, 2… buts.\n3. On croise les deux : sur 100 matchs comme celui-ci, ${nn[0]} victoires de ${D.H}, ${nn[1]} nuls, ${nn[2]} victoires de ${D.A}.\n\nUn pronostic qu’on peut refaire à la main. Vous préférez les chiffres en % ou en matchs ?\n\n#DataFoot #Pédagogie #Football`,x:`${D.H}–${D.A} : ${nn[0]} victoires sur 100 matchs comme celui-ci. Buts attendus ${nx(D.m.lh)}–${nx(D.m.la)}, loi de Poisson, et c’est tout.`,nl:`Comment lire un pronostic : pour ${D.H}–${D.A}, le modèle attend ${nx(D.m.lh)} buts contre ${nx(D.m.la)}. Une loi de Poisson transforme ces moyennes en scores possibles ; sur 100 matchs comme celui-ci, ${D.H} en gagne ${nn[0]}, ${nn[1]} finissent nuls et ${D.A} en gagne ${nn[2]}.`,script:`Diapo 1. ${pc(D.m.h)} % pour ${D.H}. D’où vient ce chiffre ?\n\nDiapo 2. Buts attendus : ${nx(D.m.lh)} contre ${nx(D.m.la)}.\n\nDiapo 3. Une loi de Poisson donne chaque nombre de buts possible.\n\nDiapo 4. Sur 100 matchs comme celui-ci : ${nn[0]} victoires, ${nn[1]} nuls, ${nn[2]} défaites.`};
+  return{src:'goal-based Poisson model.',keys:[D.H,D.A,'probability','explainer'],ig:`Where does ${D.H}'s ${pc(D.m.h)}% against ${D.A} come from?\n\n1. Expected goals: ${nx(D.m.lh)} for ${D.H}, ${nx(D.m.la)} for ${D.A} (league average × attack × opposing defence).\n2. A Poisson law gives the chance of scoring 0, 1, 2… goals.\n3. Cross the two: out of 100 matches like this one, ${nn[0]} ${D.H} wins, ${nn[1]} draws, ${nn[2]} ${D.A} wins.\n\nA forecast you can redo by hand. Do you prefer numbers in % or in matches?\n\n#FootballAnalytics #Football`,x:`${D.H} v ${D.A}: ${nn[0]} wins in 100 matches like this. Expected goals ${nx(D.m.lh)}–${nx(D.m.la)}, a Poisson law, and that is all.`,nl:`How to read a forecast: for ${D.H} v ${D.A}, the model expects ${nx(D.m.lh)} goals against ${nx(D.m.la)}. A Poisson law turns those averages into possible scores; out of 100 matches like this, ${D.H} win ${nn[0]}, ${nn[1]} are drawn and ${D.A} win ${nn[2]}.`,script:`Slide 1. ${pc(D.m.h)}% for ${D.H}. Where does that come from?\n\nSlide 2. Expected goals: ${nx(D.m.lh)} against ${nx(D.m.la)}.\n\nSlide 3. A Poisson law gives every possible number of goals.\n\nSlide 4. Out of 100 matches like this: ${nn[0]} wins, ${nn[1]} draws, ${nn[2]} defeats.`}}};
 
 /* accroches des gabarits qui n'en avaient pas */
 TPL.matchup.hooks=function(){const A=FK[st.fa],B=FK[st.fb];return tc([`${A.n} v ${B.n}: where are the numbers?`,`Count the players before you pick the plan.`,`Why the ${A.n} struggles in one zone against a ${B.n}.`],[`${A.n} contre ${B.n} : où sont les nombres ?`,'Comptez les joueurs avant de choisir le plan.',`Pourquoi le ${A.n} souffre dans une zone face au ${B.n}.`])};
@@ -9230,7 +9592,7 @@ async function weekZip(){const b=$('#dweek'),lab=b.textContent;b.disabled=true;s
 const cv=$('#cv'),cx=cv.getContext('2d');let SL=[];
 function status(t){$('#status').textContent=t}
 function T(){if(st.theme!=='custom')return THEMES[st.theme]||THEMES.pitch;return{bg:st.cbg,ink:st.cink,mut:hexA(st.cink,.72),card:hexA(st.cink,.1),pitch:'#1b6e41',line:'rgba(255,255,255,.7)',home:st.acc,draw:hexA(st.cink,.45),away:'#8fa8f5'}}
-const ORDER=['forecast','poll','stat','round','race','sky3d','europe','upsets','thumb','matchup','shape','terr3d','plan','week','anim','scene3d','role','beat','hist','quiz','term'];
+const ORDER=['forecast','explain','poll','stat','round','race','sky3d','europe','upsets','thumb','matchup','shape','terr3d','plan','week','anim','scene3d','role','beat','hist','quiz','term'];
 function hookOf(tp){try{const h=tp.hooks?tp.hooks():[];return h[0]||tp.n}catch(_){return tp.n}}
 function coverSlide(tp){return(c,W,H,T)=>{const u=chrome(c,W,H,T,0,1,''),R=region(W,H,u),b=R.text,h=st.hook||hookOf(tp),sz=fitSize(c,h.split(' ').sort((a,b)=>b.length-a.length)[0],b.w,(R.land?96:104)*u,900,40*u);c.fillStyle=st.acc;c.font=font(700,32*u);let y=b.y+(R.land?80:(H>W*1.5?260:150))*u;c.fillText(tp.n,b.x,y);y=para(c,h,b.x,y+sz*1.1,R.land?W-2*b.x:b.w,sz,900,T.ink,1.04,6);c.fillStyle=T.mut;c.font=font(700,34*u);c.fillText(st.fmt==='V'&&DIFF.fmtOf(st.plat,st.pf).video?'':tc('Swipe →',st.tu?'Fais glisser →':'Faites glisser →'),b.x,y+70*u)}}
 function closeSlide(){return(c,W,H,T)=>{const u=chrome(c,W,H,T,0,1,''),R=region(W,H,u),b=R.text,t=st.cta||(st.ctaMode!=='auto'&&st.ctaMode!=='none'&&DIFF.cta(copts(st.plat),st.plat))||tc(`Follow ${st.handle||st.brand} for more breakdowns like this`,`${st.tu?'Abonne-toi':'Abonnez-vous'} à ${st.handle||st.brand} pour d’autres analyses comme celle-ci`);let y=b.y+(H>W*1.5?300:180)*u;y=para(c,t,b.x,y,R.land?W-2*b.x:b.w,84*u,900,T.ink,1.06,5)+50*u;let x=b.x;(FRL?['Enregistrer','Partager','Commenter']:['Save','Share','Comment']).forEach(w=>{c.font=font(800,34*u);const ww=c.measureText(w).width+56*u;c.fillStyle=T.card;rr(c,x,y,ww,68*u,34*u);c.fill();c.fillStyle=T.ink;c.fillText(w,x+28*u,y+46*u);x+=ww+16*u})}}
@@ -9782,6 +10144,7 @@ function items(){
  I.push({g:'Academy',t:'Pitch drills',h:'#academy-practice',k:'practice exercise free man overload'},{g:'Academy',t:'Match situations',h:'#academy-cases',k:'cases decisions scenario half-time'},{g:'Academy',t:'Key terms',h:'#academy-words',k:'glossary flashcards vocabulary'},{g:'Academy',t:'Review my mistakes',h:'#academy-review',k:'missed questions'});
  ACAD.glossary.forEach(g=>I.push({g:'Term',t:g.t,s:'Academy',k:g.d,h:'#academy-words'}));
  document.querySelectorAll('#app-studio #tp [data-t]').forEach(b=>I.push({g:'Template',t:b.textContent.trim().split('\n')[0],s:'Studio',run:()=>click('#studio',`#app-studio #tp [data-t="${b.dataset.t}"]`)}));
+ [['why','Why this forecast?','explain step by step poisson expected goals pourquoi comprendre'],['models','Models lab','compare models dixon coles elo ensemble log loss modèles comparer']].forEach(([id,t,k])=>I.push({g:'Tool',t,k,run:()=>{close();go('#matchday');setTimeout(()=>{const e=document.getElementById(id);if(e)e.scrollIntoView()},160)}}));
  I.push({g:'Tool',t:'Team talk: present to the squad',run:()=>{close();ARDOISE.present&&ARDOISE.present()},k:'presenter mode slides meeting briefing causerie présentation réunion'});
  I.push({g:'Tool',t:ARDOISE.lang==='fr'?'Switch to English':'Passer en français',run:()=>ARDOISE.setLang(ARDOISE.lang==='fr'?'en':'fr'),k:'language langue english français anglais'});
  /* En français, titres et groupes passent par le traducteur ; l’anglais reste dans les mots-clés pour la recherche. */
@@ -9914,9 +10277,9 @@ if(/Mac|iPhone|iPad/.test(navigator.platform||''))document.querySelectorAll('kbd
     'Open →': 'Ouvrir →', 'Learn →': 'Apprendre →',
     'Nineteen systems, an innovation lab for roles and pressing, overloads in a 3D terrain, game plans and the training week.': 'Dix-neuf systèmes, un labo d’innovation pour les rôles et le pressing, les surnombres en relief 3D, plans de match et semaine d’entraînement.',
     'Twenty-four roles across eight situations, in 2D or in a floodlit 3D stadium, down to a player\'s eye view.': 'Vingt-quatre rôles dans huit situations, en 2D ou dans un stade 3D éclairé, jusqu’à la vue du joueur.',
-    'Twenty-one templates for Instagram, TikTok, YouTube, X, LinkedIn and more: each format, its safe zones, your brand kit, and the text cut to each platform.': 'Vingt et un gabarits pour Instagram, TikTok, YouTube, X, LinkedIn et d’autres : chaque format, ses zones de sécurité, ton kit de marque, et le texte taillé pour chaque plateforme.',
+    'Twenty-two templates for Instagram, TikTok, YouTube, X, LinkedIn and more: each format, its safe zones, your brand kit, and the text cut to each platform.': 'Vingt-deux gabarits pour Instagram, TikTok, YouTube, X, LinkedIn et d’autres : chaque format, ses zones de sécurité, ton kit de marque, et le texte taillé pour chaque plateforme.',
     'Tag a match live in one click per event, watch the momentum, get the report by moment, half-time points and a share card.': 'Tague un match en direct, un clic par événement : élan du match, rapport par temps de jeu, points de mi-temps et visuel à partager.',
-    'Twelve modules, 36 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.': 'Douze modules, 36 leçons, exercices sur le terrain, situations de match et cartes : l’analyse du football et ce qu’elle change pour les analystes, entraîneurs et managers.',
+    'Thirteen modules, 39 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.': 'Treize modules, 39 leçons, exercices sur le terrain, situations de match et cartes : l’analyse du football et ce qu’elle change pour les analystes, entraîneurs et managers.',
     'For coaches': 'Pour les entraîneurs', 'For analysts': 'Pour les analystes', 'For creators': 'Pour les créateurs',
     'The opponent’s structure, your plan, the runs you want, the training week and a one-page card for the staff, in one sitting.': 'L’organisation adverse, ton plan, les courses voulues, la semaine d’entraînement et une fiche d’une page pour le staff, en une séance.',
     'Three readable models: goal-based ratings checked against their own past predictions, a structural zone model and a rule-based movement engine.': 'Trois modèles lisibles : des notes tirées des buts et vérifiées sur leurs propres prévisions passées, un modèle structurel par zones et un moteur de mouvement à règles.',
@@ -10042,6 +10405,15 @@ if(/Mac|iPhone|iPad/.test(navigator.platform||''))document.querySelectorAll('kbd
     'Content week': 'Semaine de contenu', 'Seven posts for next week, one per day, each in the right format for its platform, with every text and a calendar.': 'Sept publications pour la semaine prochaine, une par jour, chacune au bon format pour sa plateforme, avec tous les textes et un calendrier.', 'Prepare the week (ZIP)': 'Préparer la semaine (ZIP)',
     'Written from the same numbers as the graphic, cut to each platform’s limits, in the voice set on the left. The part shown before “more” is in full colour. Click a text to edit it before copying.': 'Rédigés à partir des mêmes chiffres que le visuel, taillés aux limites de chaque plateforme, dans la voix réglée à gauche. La partie visible avant « plus » est en couleur pleine. Cliquez sur un texte pour le modifier avant de le copier.',
     'Copy all platforms': 'Copier toutes les plateformes', 'Download all texts (.md)': 'Télécharger tous les textes (.md)', 'Platform': 'Plateforme', 'Post preview': 'Aperçu de la publication',
+    'Models lab: four ways to read the same matches': 'Labo des modèles : quatre lectures des mêmes matchs',
+    'The same results, four methods, scored on the same matches before kick-off. The point is not to crown a winner but to see what each idea adds, and whether a gap is bigger than the luck of the sample.': 'Les mêmes résultats, quatre méthodes, notées sur les mêmes matchs avant le coup d’envoi. Il ne s’agit pas de couronner un vainqueur mais de voir ce que chaque idée apporte, et si un écart dépasse la chance de l’échantillon.',
+    'Attack and defence ratings from goals, then two independent goal counts. The model used everywhere in Ardoise.': 'Notes d’attaque et de défense tirées des buts, puis deux comptes de buts indépendants. Le modèle utilisé partout dans Ardoise.',
+    'The same, with one correction for tight scores (0-0, 1-0, 0-1, 1-1), which two independent counts get slightly wrong.': 'Le même, avec une correction pour les scores serrés (0-0, 1-0, 0-1, 1-1), que deux comptes indépendants estiment un peu mal.',
+    'One rating per club, moved after each result by how surprising it was. Knows results, not goals; the draw comes from Davidson’s model.': 'Une note par club, déplacée après chaque résultat selon sa surprise. Connaît les résultats, pas les buts ; le nul vient du modèle de Davidson.',
+    'Average of the three': 'Moyenne des trois', 'Mixing methods often beats each one alone, because their errors partly cancel out.': 'Mélanger les méthodes bat souvent chacune seule, car leurs erreurs se compensent en partie.',
+    'This league': 'Ce championnat', 'Big five together': 'Les cinq ensemble', 'Scope': 'Périmètre',
+    'Why this forecast?': 'Pourquoi ce pronostic ?', 'The match chosen in the match lab, taken apart: from the season’s goals to the three percentages, with the real numbers at every step.': 'Le match choisi dans le labo de match, démonté : des buts de la saison jusqu’aux trois pourcentages, avec les vrais nombres à chaque étape.',
+    'Models lab': 'Labo des modèles',
     // Palette
     'Go to': 'Aller à', 'Tool': 'Outil', 'System': 'Système', 'Situation': 'Situation', 'Template': 'Gabarit', 'Innovation': 'Innovation', 'Lesson': 'Leçon', 'Term': 'Terme', 'Match-up': 'Duel',
     'Match notebook': 'Carnet de match', 'Notebook demo match': 'Match de démonstration du carnet', 'Innovation lab': 'Labo d’innovation',

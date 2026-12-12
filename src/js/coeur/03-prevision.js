@@ -143,6 +143,8 @@ var MODEL = (function () {
     L.P = remap.map(function (i2) { return remap.map(function (j2) { return i2 === j2 ? null : P[i2][j2]; }); });
     L.idx = {}; T.forEach(function (o, n) { L.idx[o.abbr] = n; });
     L.mu = mu;
+    // Notes dans l'ordre des vues, pour les expliquer à l'écran.
+    L.Rv = { att: remap.map(function (i2) { return R.att[i2]; }), def: remap.map(function (i2) { return R.def[i2]; }), muH: R.muH, muA: R.muA };
   }
 
   function prepare() {
@@ -220,5 +222,5 @@ var MODEL = (function () {
   function clearImports(key) { var all = stored(); delete all[key]; keep(all); rerun(key); }
 
   prepare();
-  return { run: run, rerun: rerun, whatIf: whatIf, evaluate: evaluate, importResults: importResults, clearImports: clearImports, SIMS: SIMS, MAXG: MAXG, snapshot: !!SNAP };
+  return { run: run, rerun: rerun, whatIf: whatIf, evaluate: evaluate, importResults: importResults, clearImports: clearImports, fit: fit, match: match, pois: pois, SIMS: SIMS, MAXG: MAXG, PRIOR: PRIOR, HALF: HALF, snapshot: !!SNAP };
 })();

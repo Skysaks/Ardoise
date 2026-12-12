@@ -2,6 +2,17 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [2.7.0] — 2026-12-12
+
+### Ajouté
+
+- Prévisions : **Pourquoi ce pronostic ?**, le match du labo démonté en six étapes avec ses vrais nombres, une phrase « en clair » et les probabilités dites en matchs (100 points de couleur).
+- Prévisions : **Labo des modèles** (Poisson, Dixon-Coles, Elo, moyenne), notés hors échantillon sur un championnat ou les cinq, avec test apparié contre Poisson et lecture des prochains matchs par chaque modèle.
+- Académie : module 13 « Lire et juger un modèle » (trois leçons, six questions), en anglais et en français, relié aux nouveaux écrans ; 39 leçons, 78 questions.
+- Studio : gabarit **Pourquoi ce pronostic ?**, carrousel pédagogique en quatre visuels (22 gabarits) ; la miniature peut en partir.
+- Palette : accès direct à l’explication et au labo des modèles.
+- Tests : modèles (Dixon-Coles à ρ = 0 égal à Poisson, symétrie de Davidson, conservation des points Elo, probabilités valides, notation et comparaison appariée) et parcours associés.
+
 ## [2.6.0] — 2026-12-12
 
 ### Ajouté

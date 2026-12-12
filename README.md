@@ -27,6 +27,8 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 - **Focus club** : distribution des places finales, points attendus sur les matchs restants, fourchette de points, calendrier restant match par match avec probabilités, les trois matchs les plus difficiles.
 - **Ajout de résultats** : coller « Arsenal 2-0 Chelsea » met la prévision à jour dans le navigateur ; un match déjà présent dans les données n’est jamais compté deux fois.
 - Laboratoire de match (probabilités, xG, grille des scores), table de puissance (forme, xG pour/contre, fourchette de points), carte à partager.
+- **Pourquoi ce pronostic ?** : le match choisi démonté en six étapes avec ses vrais nombres (forces d’attaque et de défense, buts attendus et leur calcul, lois de Poisson de chaque équipe, croisement, 100 matchs en points de couleur, avis des autres modèles), précédé d’une phrase « en clair ».
+- **Labo des modèles** : Poisson, Dixon-Coles (correction des scores serrés), Elo (avec le modèle de nul de Davidson) et leur moyenne, notés sur les mêmes matchs hors échantillon (log loss, RPS, Brier, bons pronostics), avec un test apparié qui dit si un écart dépasse le hasard ; prochains matchs lus par les quatre modèles et plus gros désaccord signalé.
 
 **Tactique** — 19 systèmes : 15 modernes (dont 4-3-2-1, 4-4-1-1, 4-2-2-2, 3-4-1-2, 3-1-4-2) et 4 historiques (pyramide 2-3-5, WM, MM, 4-2-4 de 1958).
 - Modèle structurel par zones (15 zones, qui peut atteindre chaque zone en premier), avec et sans ballon ; un gardien qui sort de son but compte comme joueur de champ.
@@ -38,7 +40,7 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 - **Stade 3D** de nuit, éclairé par quatre pylônes : caméras diffusion, tactique, zénithale et **vue du joueur** (la tête du joueur sélectionné, regard vers le ballon).
 - Éditeur de situations, quiz « où doit-il aller ? », import / export.
 
-**Studio** — 21 gabarits, pensés plateforme par plateforme.
+**Studio** — 22 gabarits, pensés plateforme par plateforme.
 - **Neuf destinations** : Instagram (post, carrousel jusqu’à 20 visuels, Reel, story), TikTok (vidéo, carrousel photo), YouTube (Short, miniature 1280 × 720, vidéo, post communauté), X, LinkedIn (document PDF, image), Threads, Bluesky, Facebook, newsletter. Chaque format affiche ses limites (taille, caractères, nombre de visuels, durée vidéo).
 - **Zones de sécurité** : en 9:16, la mise en page s’écarte d’elle-même des boutons de TikTok, des Reels, des Shorts ou des stories, et un calque (jamais exporté) montre l’interface de l’appli par-dessus l’aperçu, avec le recadrage 3:4 de la grille Instagram et la durée affichée sur une miniature YouTube.
 - **Textes par plateforme**, tirés des mêmes chiffres que le visuel : légende Instagram (et premier commentaire pour les hashtags), légende TikTok, texte à l’écran et script minuté, titre / description / tags YouTube, post et fil X numéroté, sondage, post LinkedIn et titre de document, Threads, Bluesky, Facebook, objet et paragraphe de newsletter, texte alternatif. Compteurs, part visible avant « plus », textes modifiables avant copie, tout en un fichier `.md`.
@@ -62,7 +64,7 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 
 **Académie** — apprendre l’analyse et ce qu’elle change dans le métier.
 - Trois parcours : **analyste**, **entraîneur**, **manager**, avec pour chacun le rôle, les livrables attendus, le chemin d’accès (filière FFF : BMF / UEFA B, BEF / UEFA A, BEFF, BEPF / UEFA Pro) et l’ordre des modules.
-- 12 modules, 36 leçons courtes : lire le jeu, espaces et surnombres, systèmes, rôles et leurs innovations, défendre et presser, attaquer, données et modèles, de l’analyse au métier, coups de pied arrêtés, recrutement, diriger des joueurs (retours, réunions, mi-temps), concevoir l’entraînement (contraintes, séance, formation des jeunes).
+- 13 modules, 39 leçons courtes : lire le jeu, espaces et surnombres, systèmes, rôles et leurs innovations, défendre et presser, attaquer, données et modèles, de l’analyse au métier, coups de pied arrêtés, recrutement, diriger des joueurs (retours, réunions, mi-temps), concevoir l’entraînement (contraintes, séance, formation des jeunes), lire et juger un modèle (des buts aux probabilités, comparer deux modèles, expliquer une probabilité).
 - Chaque leçon : figure calculée par le modèle structurel, points à retenir, conséquences pour chacun des trois métiers, lien « essayer » vers l’outil concerné (souvent le labo d’innovation déjà réglé), quiz corrigé.
 - Frise d’un siècle d’innovations tactiques (de la loi du hors-jeu de 1925 au pressing individuel d’Atalanta), chacune ouvrable sur le tableau.
 - **Apprendre en pratiquant** :
@@ -71,7 +73,7 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
   - 48 termes en cartes à répétition espacée (boîtes de Leitner) ;
   - révision des questions manquées, les plus ratées d’abord ;
   - séance du jour (une leçon, cinq exercices, dix cartes) et série de jours consécutifs.
-- Contrôle final de 15 questions tirées au sort parmi 72 ; à 80 %, un relevé de fin de parcours téléchargeable, présenté comme auto-évaluation, pas comme un diplôme.
+- Contrôle final de 15 questions tirées au sort parmi 78 ; à 80 %, un relevé de fin de parcours téléchargeable, présenté comme auto-évaluation, pas comme un diplôme.
 
 | Tactique : labo d’innovation | Académie : une leçon |
 |---|---|
@@ -93,6 +95,10 @@ Une ardoise de vestiaire : le même support sert à lire un match, à préparer 
 | Téléphone | Palette de commandes |
 |---|---|
 | <img src="docs/captures/index-mobile.png" alt="Accueil sur téléphone" width="300"> | ![Palette de commandes : 352 v 4231](docs/captures/palette.png) |
+
+| Prévisions : pourquoi ce pronostic ? | Prévisions : labo des modèles |
+|---|---|
+| ![Un pronostic démonté en six étapes](docs/captures/previsions-pourquoi.png) | ![Quatre modèles notés sur les mêmes matchs](docs/captures/previsions-modeles.png) |
 
 | Studio : TikTok et ses zones masquées | Studio : miniature YouTube |
 |---|---|

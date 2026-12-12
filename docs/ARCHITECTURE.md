@@ -35,6 +35,8 @@ src/js/**/*.js ─────┘     • commentaire <!--instantane--> laissé 
 | | `09-academie-plus.js` | quatre modules de plus, glossaire, cas de décision |
 | | `10` à `14-fr-*.js` | versions françaises des contenus, appliquées seulement si `ARDOISE.lang === 'fr'` |
 | | `15-diffusion.js` | `DIFF` : formats et limites de chaque plateforme, zones masquées, rédaction par plateforme, PDF |
+| | `16-modeles.js` | `MODELS` : Poisson, Dixon-Coles, Elo, moyenne ; notation hors échantillon et comparaison appariée |
+| | `17-academie-modeles.js` | module 13 de l’académie, anglais et français dans le même fichier |
 | Moteur 3D | `js/3d/stade.js` | `A3D.Stadium`, `A3D.Skyline` |
 | Outils | `js/apps/accueil.js` … `studio.js`, `academie.js`, `carnet.js` | un bloc `{ … }` par outil, limité à sa section (`#app-…`) |
 | Coquille | `js/coque/80-palette.js`, `82-presentation.js`, `85-traduction.js`, `90-routeur.js` | palette de commandes, causerie, traduction de l’interface, routeur à transitions de vue |
@@ -73,6 +75,14 @@ Trois couches, chacune là où elle coûte le moins :
 3. **Interface fixe** (`coque/85-traduction.js`) : dictionnaire de libellés exacts et quelques règles par expression régulière, appliqués au chargement puis à chaque ajout dans le DOM (observateur de mutations regroupé par image). Texte, `placeholder`, `aria-label` et `title`.
 
 Le choix vient de `localStorage` (`ardoise.langue`), sinon de la langue du navigateur ; changer de langue recharge la page. Les tests de bout en bout fixent l’anglais par défaut (le navigateur de test est en `fr-FR`) et ont leurs propres parcours en français.
+
+## Labo des modèles (`16-modeles.js`)
+
+Les trois modèles partent des mêmes matchs joués. Poisson et Dixon-Coles partagent les notes d’attaque et de défense de `MODEL.fit` ; Dixon-Coles multiplie les quatre cases 0-0, 1-0, 0-1 et 1-1 par τ(ρ) puis renormalise la grille, ρ étant choisi par vraisemblance sur tous les matchs avec un a priori gaussien centré sur −0,05 (écart type 0,05), borné entre −0,2 et 0,1. Elo met à jour une note par club dans l’ordre chronologique (K = 20, 65 points d’avantage du terrain, poids croissant avec l’écart de buts) ; le nul vient du modèle de Davidson, dont le paramètre ν est calé sur la part de nuls observée. La moyenne mélange les trois probabilités.
+
+La notation reprend la règle de `MODEL.evaluate` : avant chaque date, tout est réajusté sur les seuls matchs antérieurs. Pour chaque match on garde le log loss, le RPS, le Brier et le bon pronostic de chaque modèle, ce qui permet une comparaison appariée (même match, deux modèles) : moyenne des différences de log loss et erreur type ; l’écart n’est déclaré qu’au-delà de ±1,96 erreur type. Les résultats sont mis en cache par jeu de championnats.
+
+L’écran « Pourquoi ce pronostic ? » lit `L.Rv` (les notes remises dans l’ordre des vues) et `MODEL.pois` : il refait à l’écran le calcul exact du modèle, sans approximation.
 
 ## Diffusion (`15-diffusion.js`, `apps/studio.js`)
 

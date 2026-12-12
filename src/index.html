@@ -45,9 +45,9 @@
    <a class="tool" href="#matchday"><b>Forecasts</b><span>Attack and defence ratings from goals, every remaining fixture simulated 10,000 times, a 3D skyline of the table.</span><i>Open →</i></a>
    <a class="tool" href="#coach"><b>Tactics</b><span>Nineteen systems, an innovation lab for roles and pressing, overloads in a 3D terrain, game plans and the training week.</span><i>Open →</i></a>
    <a class="tool" href="#lab"><b>Movement</b><span>Twenty-four roles across eight situations, in 2D or in a floodlit 3D stadium, down to a player's eye view.</span><i>Open →</i></a>
-   <a class="tool" href="#studio"><b>Studio</b><span>Twenty-one templates for Instagram, TikTok, YouTube, X, LinkedIn and more: each format, its safe zones, your brand kit, and the text cut to each platform.</span><i>Open →</i></a>
+   <a class="tool" href="#studio"><b>Studio</b><span>Twenty-two templates for Instagram, TikTok, YouTube, X, LinkedIn and more: each format, its safe zones, your brand kit, and the text cut to each platform.</span><i>Open →</i></a>
    <a class="tool" href="#notes"><b>Notebook</b><span>Tag a match live in one click per event, watch the momentum, get the report by moment, half-time points and a share card.</span><i>Open →</i></a>
-   <a class="tool hi" href="#academy"><b>Academy</b><span>Twelve modules, 36 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.</span><i>Learn →</i></a>
+   <a class="tool hi" href="#academy"><b>Academy</b><span>Thirteen modules, 39 lessons, pitch drills, match decisions and flash cards: football analysis and what it changes for analysts, coaches and managers.</span><i>Learn →</i></a>
   </div>
   <div class="hs">
    <div><h2>For coaches</h2><p>The opponent’s structure, your plan, the runs you want, the training week and a one-page card for the staff, in one sitting.</p></div>
@@ -149,10 +149,29 @@
  </div>
 </div></section>
 
+<section class="band" id="why"><div class="in">
+ <h2 id="whyh">Why this forecast?</h2>
+ <p class="lede">The match chosen in the match lab, taken apart: from the season’s goals to the three percentages, with the real numbers at every step.</p>
+ <div id="whyb"></div>
+</div></section>
+
 <section class="band" id="eval" style="background:var(--card)"><div class="in">
  <h2 id="evh">How good is the model?</h2>
  <p class="lede">Before each matchday, the model is refitted on the results known at that date and its predictions are scored against what happened, beside a naive guess that always uses the league's home, draw and away frequencies. Lower is better on both scores.</p>
  <div class="evw"><div id="evn"></div><div class="fig evfig"><svg id="evc" role="img" aria-label="Calibration chart"></svg></div></div>
+</div></section>
+
+<section class="band" id="models"><div class="in">
+ <h2>Models lab: four ways to read the same matches</h2>
+ <p class="lede">The same results, four methods, scored on the same matches before kick-off. The point is not to crown a winner but to see what each idea adds, and whether a gap is bigger than the luck of the sample.</p>
+ <div class="mk4">
+  <div><b>Poisson</b><span>Attack and defence ratings from goals, then two independent goal counts. The model used everywhere in Ardoise.</span></div>
+  <div><b>Dixon-Coles</b><span>The same, with one correction for tight scores (0-0, 1-0, 0-1, 1-1), which two independent counts get slightly wrong.</span></div>
+  <div><b>Elo</b><span>One rating per club, moved after each result by how surprising it was. Knows results, not goals; the draw comes from Davidson’s model.</span></div>
+  <div><b>Average of the three</b><span>Mixing methods often beats each one alone, because their errors partly cancel out.</span></div>
+ </div>
+ <div class="vt" id="mdsc" role="group" aria-label="Scope"><button type="button" data-v="one" aria-pressed="true">This league</button><button type="button" data-v="all" aria-pressed="false">Big five together</button></div>
+ <div id="mdb"></div>
 </div></section>
 
 <section class="band" id="how"><div class="in">
@@ -397,6 +416,8 @@
 <script src="js/coeur/13-fr-coaching.js" data-bundle="coeur"></script>
 <script src="js/coeur/14-fr-mouvement.js" data-bundle="coeur"></script>
 <script src="js/coeur/15-diffusion.js" data-bundle="coeur"></script>
+<script src="js/coeur/16-modeles.js" data-bundle="coeur"></script>
+<script src="js/coeur/17-academie-modeles.js" data-bundle="coeur"></script>
 <script src="js/3d/stade.js"></script>
 <script src="js/apps/accueil.js"></script>
 <script src="js/apps/previsions.js"></script>

@@ -436,6 +436,68 @@
                 ]
               }
             ]
+          },
+          {
+            "name": "prévisions : comprendre un pronostic et comparer les modèles",
+            "steps": [
+              {
+                "click": ".topnav [data-app=matchday]",
+                "see": "#app-matchday #why .steps li"
+              },
+              {
+                "text": [
+                  "#app-matchday #why .plain",
+                  "100"
+                ]
+              },
+              {
+                "click": "#app-matchday #mdsc [data-v=all]",
+                "wait": 2500
+              },
+              {
+                "text": [
+                  "#app-matchday #mdb",
+                  "Dixon-Coles"
+                ]
+              },
+              {
+                "see": "#app-matchday #mdb .mrow"
+              }
+            ]
+          },
+          {
+            "name": "français : leçon sur les modèles et carrousel explicatif",
+            "lang": "fr",
+            "steps": [
+              {
+                "eval": "location.hash='academy-poissonwhy'",
+                "wait": 1200
+              },
+              {
+                "text": [
+                  "#app-academy",
+                  "Des buts aux probabilités"
+                ]
+              },
+              {
+                "click": "#app-academy #ac-try",
+                "wait": 1500
+              },
+              {
+                "see": "#app-matchday #why .steps li"
+              },
+              {
+                "click": ".topnav [data-app=studio]",
+                "see": "#app-studio #cv"
+              },
+              {
+                "click": "#app-studio #tp [data-t=explain]",
+                "text": [
+                  "#app-studio #h1",
+                  "Pourquoi ce pronostic"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -707,6 +769,35 @@
               {
                 "eval": "document.querySelector('#app-studio .sw').scrollIntoView({block:'start'});window.scrollBy(0,-70)",
                 "wait": 500
+              }
+            ]
+          },
+          {
+            "file": "previsions-pourquoi.png",
+            "height": 1100,
+            "lang": "fr",
+            "steps": [
+              {
+                "eval": "location.hash='matchday'",
+                "wait": 6000
+              },
+              {
+                "eval": "document.getElementById('why').scrollIntoView({block:'start'});window.scrollBy(0,-60)",
+                "wait": 600
+              }
+            ]
+          },
+          {
+            "file": "previsions-modeles.png",
+            "height": 1100,
+            "steps": [
+              {
+                "eval": "location.hash='matchday'",
+                "wait": 6000
+              },
+              {
+                "eval": "document.getElementById('models').scrollIntoView({block:'start'});window.scrollBy(0,-60)",
+                "wait": 1500
               }
             ]
           }

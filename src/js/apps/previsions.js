@@ -64,7 +64,7 @@ function renderLab(){
  $('#sgc').textContent=tr(`Scoreline chances (%): ${H.name} goals down, ${A.name} goals across`,`Probabilité de chaque score (%) : buts de ${H.name} en lignes, buts de ${A.name} en colonnes`);
  let g='<div></div>'+[0,1,2,3,4,5].map(j=>`<div class="h">${j}</div>`).join('');
  for(let i=0;i<6;i++){g+=`<div class="h">${i}</div>`;for(let j=0;j<6;j++){const v=m.m[i][j],dk=Math.sqrt(v/s.bv)>.75;g+=`<div class="${i===s.best[0]&&j===s.best[1]?'best':''}" style="background:${shade(v/s.bv*.6)};${dk?'color:var(--bg)':''}" title="${esc(`${H.name} ${i}–${j} ${A.name}: ${(v*100).toFixed(1)}%`)}">${v>=.005?(v*100).toFixed(v>=.1?0:1):''}</div>`}}
- $('#sg').innerHTML=g;$('#ct').hidden=true;
+ $('#sg').innerHTML=g;$('#ct').hidden=true;why();
 }
 function setLab(h,a){lab.h=h;lab.a=a===h?(h+1)%L.N:a;renderLab()}
 function summary(){const m=L.P[lab.h][lab.a],H=L.T[lab.h].name,A=L.T[lab.a].name,s=stats(m);return tr(`${H} v ${A} (${L.name}). Model: ${H} ${pc(m.h)}%, draw ${pc(m.d)}%, ${A} ${pc(m.a)}%. Most likely score ${s.best[0]}–${s.best[1]}, expected goals ${m.lh.toFixed(1)}–${m.la.toFixed(1)}. Ardoise forecast, results to ${day(L.asOf)}.`,`${H} v ${A} (${L.name}). Modèle : ${H} ${pc(m.h)} %, nul ${pc(m.d)} %, ${A} ${pc(m.a)} %. Score le plus probable ${s.best[0]}–${s.best[1]}, buts attendus ${m.lh.toFixed(1)}–${m.la.toFixed(1)}. Prévision Ardoise, résultats au ${day(L.asOf)}.`)}
@@ -100,7 +100,8 @@ function skyline(){
  sky=A3D.Skyline($('#sky'),{rows:T.map(t=>t.name),cols:L.N,value:(r,c)=>T[r].pos[c],height:14,
   onHover:(u,e)=>{if(!u){tip.hidden=true;return}tip.hidden=false;tip.textContent=`${T[u.r].name}: ${ord(u.c+1)} in ${(u.v*100).toFixed(1)}% of seasons`;const rc=$('#sky').getBoundingClientRect();tip.style.left=Math.min(rc.width-220,e.clientX-rc.left+14)+'px';tip.style.top=(e.clientY-rc.top+14)+'px'}});
 }
-function setSky(on){skyOn=on;ROOT.querySelectorAll('[data-sky]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.sky==='on')===on)));$('#sky').hidden=!on;$('#hmw').hidden=on;skyline()}
+function setSky(on){skyOn=on;$('#mdsc').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mScope=b.dataset.v;models()}});
+ROOT.querySelectorAll('[data-sky]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.sky==='on')===on)));$('#sky').hidden=!on;$('#hmw').hidden=on;skyline()}
 
 /* Focus club : distribution des places et calendrier restant */
 let CL=null;
@@ -161,6 +162,51 @@ function evaluation(){
  },60);
 }
 
+
+/* ---------- Pourquoi ce pronostic ? Les six étapes, avec les vrais nombres du match choisi ---------- */
+const nf2=(x,d)=>Number(x).toLocaleString(FRL?'fr-FR':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+function plain(H,A,m){const fh=m.h>=m.a,fav=fh?H:A,p=Math.max(m.h,m.a),lab=p>=.7?tr('a big favourite','grand favori'):p>=.55?tr('the favourite','favori'):p>=.42?tr('a slight favourite','léger favori'):null;
+ if(!lab)return tr(`A genuinely open match: nobody wins more than ${pc(p)} times in 100, and the draw comes up ${pc(m.d)} times.`,`Un match vraiment ouvert : personne ne gagne plus de ${pc(p)} fois sur 100, et le nul sort ${pc(m.d)} fois.`);
+ return tr(`${fav} ${fh?'':'away '}are ${lab}: ${pc(p)} wins in 100 matches like this one. Even so, they fail to win ${100-pc(p)} times in 100.`,`${fav} est ${lab}${fh?'':' à l’extérieur'} : ${pc(p)} victoires sur 100 matchs comme celui-ci. Mais ${100-pc(p)} fois sur 100, il ne gagne pas.`)}
+function bars(p,col,label){const W=260,H=120,m={l:8,r:8,t:16,b:26},n=6,bw=(W-m.l-m.r)/n-6,v=[...p.slice(0,5),p.slice(5).reduce((s,x)=>s+x,0)],mx=Math.max(...v);
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(label)}">${v.map((x,k)=>{const h=(H-m.t-m.b)*x/mx,X=m.l+k*(bw+6);return `<rect x="${X}" y="${H-m.b-h}" width="${bw}" height="${h}" rx="4" fill="${col}"/><text x="${X+bw/2}" y="${H-m.b-h-4}" text-anchor="middle" class="ax">${pc(x)}%</text><text x="${X+bw/2}" y="${H-8}" text-anchor="middle" class="ax">${k<5?k:'5+'}</text>`}).join('')}</svg>`}
+function icons(m){const n=[pc(m.h),pc(m.d)];n.push(100-n[0]-n[1]);let k=0,g='';['var(--g)','var(--dr)','var(--aw)'].forEach((c,t)=>{for(let i=0;i<n[t];i++){const x=k%10,y=Math.floor(k/10);g+=`<circle cx="${x*14+7}" cy="${y*14+7}" r="5.4" fill="${c}"/>`;k++}});return {svg:`<svg viewBox="0 0 140 140" width="140" height="140" aria-hidden="true">${g}</svg>`,n}}
+function why(){const el=$('#whyb');if(!el||!L.Rv)return;const i=lab.h,j=lab.a,H=L.T[i],A=L.T[j],R=L.Rv,m=L.P[i][j],aH=Math.exp(R.att[i]),dA=Math.exp(-R.def[j]),aA=Math.exp(R.att[j]),dH=Math.exp(-R.def[i]);
+ const pH=MODEL.pois(m.lh),pA=MODEL.pois(m.la),ic=icons(m);let mf=null;try{mf=MODELS.fixture(L,H.abbr,A.abbr)}catch(_){}
+ const meter=(v,txt)=>`<div class="meter"><span class="bar" title="${tr('Middle line: league average (×1)','Trait central : moyenne du championnat (×1)')}"><i style="width:${Math.min(100,v/2*100)}%"></i></span><b>×${nf2(v,2)}</b><span class="mtx">${txt}</span></div>`;
+ $('#whyh').textContent=tr(`Why ${pc(m.h)} / ${pc(m.d)} / ${pc(m.a)}? ${H.name} v ${A.name}, step by step`,`Pourquoi ${pc(m.h)} / ${pc(m.d)} / ${pc(m.a)} ? ${H.name}–${A.name}, étape par étape`);
+ el.innerHTML=`<p class="plain"><b>${tr('In plain words','En clair')}</b>${esc(plain(H.name,A.name,m))}</p>
+ <ol class="steps">
+ <li><h3>${tr('1. How strong each side is','1. La force de chaque équipe')}</h3><p>${tr('From every goal scored and conceded this season (recent matches count more), each club gets two multipliers against an average side.','À partir de chaque but marqué et encaissé cette saison (les matchs récents pèsent plus), chaque club reçoit deux multiplicateurs face à une équipe moyenne.')}</p>
+  <div class="mtr"><b>${esc(H.name)}</b>${meter(aH,tr('goals scored vs average','buts marqués vs la moyenne'))}${meter(dH,tr('goals conceded vs average (lower is better)','buts encaissés vs la moyenne (plus bas = mieux)'))}<b>${esc(A.name)}</b>${meter(aA,tr('goals scored vs average','buts marqués vs la moyenne'))}${meter(dA,tr('goals conceded vs average (lower is better)','buts encaissés vs la moyenne (plus bas = mieux)'))}</div></li>
+ <li><h3>${tr('2. Expected goals for this match','2. Les buts attendus de ce match')}</h3><p>${tr('Multiply the league’s average by the attack of one side and the defence of the other.','On multiplie la moyenne du championnat par l’attaque de l’un et la défense de l’autre.')}</p>
+  <p class="eq">${esc(H.name)} : ${nf2(R.muH,2)} × ${nf2(aH,2)} × ${nf2(dA,2)} = <b>${nf2(m.lh,2)}</b><br>${esc(A.name)} : ${nf2(R.muA,2)} × ${nf2(aA,2)} × ${nf2(dH,2)} = <b>${nf2(m.la,2)}</b></p>
+  <p class="mut">${tr(`The first number is the league’s average goals for a home side (${nf2(R.muH,2)}) or an away side (${nf2(R.muA,2)}): home advantage lives there.`,`Le premier nombre est la moyenne de buts d’une équipe à domicile (${nf2(R.muH,2)}) ou à l’extérieur (${nf2(R.muA,2)}) : l’avantage du terrain se loge là.`)}</p></li>
+ <li><h3>${tr('3. From an average to every possible score','3. D’une moyenne à tous les scores possibles')}</h3><p>${tr('Goals are rare and fairly independent events, so their count follows a Poisson law: here is each side’s chance of scoring 0, 1, 2… goals.','Les buts sont des événements rares et assez indépendants : leur nombre suit une loi de Poisson. Voici la chance de chaque équipe de marquer 0, 1, 2… buts.')}</p>
+  <div class="two"><figure><figcaption>${esc(H.name)}</figcaption>${bars(pH,'var(--g)',H.name)}</figure><figure><figcaption>${esc(A.name)}</figcaption>${bars(pA,'var(--aw)',A.name)}</figure></div></li>
+ <li><h3>${tr('4. Crossing the two','4. Le croisement des deux')}</h3><p>${tr(`Each score in the grid is one chance multiplied by the other. Add up the cells: home score higher gives ${pc(m.h)}%, equal ${pc(m.d)}%, away higher ${pc(m.a)}%. No single score is likely: the most likely one happens only ${pc(stats(m).bv)} times in 100.`,`Chaque score de la grille est une chance multipliée par l’autre. On additionne les cases : domicile devant, ${pc(m.h)} % ; égalité, ${pc(m.d)} % ; extérieur devant, ${pc(m.a)} %. Aucun score n’est probable : le plus probable n’arrive que ${pc(stats(m).bv)} fois sur 100.`)}</p>${tri(m.h,m.d,m.a,'xl')}</li>
+ <li><h3>${tr('5. What it means, in matches','5. Ce que ça veut dire, en matchs')}</h3><div class="freq">${ic.svg}<p>${tr(`Out of 100 matches like this one: <b>${ic.n[0]}</b> ${esc(H.name)} wins, <b>${ic.n[1]}</b> draws, <b>${ic.n[2]}</b> ${esc(A.name)} wins. Saying it in matches is easier to grasp than a percentage, and harder to mistake for a certainty.`,`Sur 100 matchs comme celui-ci : <b>${ic.n[0]}</b> victoires de ${esc(H.name)}, <b>${ic.n[1]}</b> nuls, <b>${ic.n[2]}</b> victoires de ${esc(A.name)}. Dit en matchs, c’est plus facile à saisir qu’un pourcentage, et plus difficile à prendre pour une certitude.`)}</p></div></li>
+ ${mf?`<li><h3>${tr('6. Three other readings of the same match','6. Trois autres lectures du même match')}</h3><table class="mt"><thead><tr><th></th><th>1</th><th>${FRL?'N':'X'}</th><th>2</th></tr></thead><tbody>${[['poisson',tr('Poisson (above)','Poisson (ci-dessus)')],['dc','Dixon-Coles'],['elo','Elo'],['ens',tr('Average of the three','Moyenne des trois')]].map(([k,n])=>`<tr><th scope="row">${n}</th>${mf[k].map(x=>`<td>${pc(x)}%</td>`).join('')}</tr>`).join('')}</tbody></table>
+  <p>${mf.spread<.06?tr(`The models agree to within ${pc(mf.spread)} points on the home win: the reading is robust.`,`Les modèles s’accordent à ${pc(mf.spread)} points près sur la victoire à domicile : la lecture est solide.`):tr(`The models differ by ${pc(mf.spread)} points on the home win: the method matters here, so hold the number loosely.`,`Les modèles divergent de ${pc(mf.spread)} points sur la victoire à domicile : la méthode compte ici, tenez ce chiffre avec souplesse.`)} <a href="#models">${tr('Compare the models →','Comparer les modèles →')}</a></p></li>`:''}
+ </ol>`}
+
+/* ---------- Labo des modèles ---------- */
+let MS=0,mScope='one';
+function models(){clearTimeout(MS);$('#mdb').innerHTML=`<p class="mut">${tr('Scoring four models on every past matchday…','Notation des quatre modèles sur chaque journée passée…')}</p>`;
+ MS=setTimeout(()=>{const keys=mScope==='all'?D.map(x=>x.key):[L.key],B=MODELS.backtest(keys),k0=L.key;if(L.key!==k0)return;
+  ROOT.querySelectorAll('#mdsc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mScope));
+  const NM={poisson:'Poisson',dc:'Dixon-Coles',elo:'Elo',ens:tr('Average of the three','Moyenne des trois'),base:tr('Naive guess','Référence naïve')},best=['poisson','dc','elo','ens'].sort((a,b)=>B[a].ll-B[b].ll)[0];
+  const verdict=k=>{if(k==='poisson')return tr('reference','référence');if(k==='base')return '';const v=B.vs[k];if(!v||!isFinite(v.se))return '—';const lo=v.mean-1.96*v.se,hi=v.mean+1.96*v.se;return hi<0?tr('better, beyond chance','meilleur, au-delà du hasard'):lo>0?tr('worse, beyond chance','moins bon, au-delà du hasard'):tr('no proven difference','pas d’écart démontré')};
+  if(!B.n){$('#mdb').innerHTML=`<p class="mut">${tr('Not enough results yet.','Pas encore assez de résultats.')}</p>`;return}
+  let h=`<div class="scroll"><table class="mtab"><thead><tr><th>${tr('Model','Modèle')}</th><th class="num">Log loss</th><th class="num">RPS</th><th class="num">Brier</th><th class="num">${tr('Right pick','Bon pronostic')}</th><th>${tr('Against Poisson','Face à Poisson')}</th></tr></thead><tbody>`;
+  ['poisson','dc','elo','ens','base'].forEach(k=>{const o=B[k];h+=`<tr${k===best?' class="best"':''}><th scope="row">${NM[k]}${k===best?` <span class="tag">${tr('lowest','le plus bas')}</span>`:''}</th><td class="num">${nf2(o.ll,3)}</td><td class="num">${nf2(o.rps,3)}</td><td class="num">${nf2(o.br,3)}</td><td class="num">${pc(o.hit)}%</td><td>${verdict(k)}</td></tr>`});
+  h+=`</tbody></table></div><p class="mut">${tr(`${B.n} matches, each predicted with only the results known the day before. Lower is better for the three scores. “Beyond chance” means the gap in log loss stays the same sign across a 95% interval of the paired differences (same matches, two models).`,`${B.n} matchs, chacun prédit avec les seuls résultats connus la veille. Plus bas, c’est mieux pour les trois scores. « Au-delà du hasard » : l’écart de log loss garde le même signe sur un intervalle à 95 % des différences appariées (mêmes matchs, deux modèles).`)}</p>`;
+  const rows=L.f.slice(0,10).map(f=>{const r=MODELS.fixture(L,f[0],f[1]);return{f,r}}),mx=rows.slice().sort((a,b)=>b.r.spread-a.r.spread)[0];
+  h+=`<h3 class="mh">${tr('Next fixtures, model by model','Prochains matchs, modèle par modèle')}</h3><div class="mfx">${rows.map(({f,r})=>`<div class="mrow${r===mx.r?' hot':''}"><div class="mm">${esc(L.T[L.idx[f[0]]].name)} – ${esc(L.T[L.idx[f[1]]].name)}${r===mx.r?` <span class="tag">${tr('biggest disagreement','plus gros désaccord')}</span>`:''}</div>${['poisson','dc','elo','ens'].map(k=>`<div class="mc"><span>${k==='ens'?tr('Avg','Moy.'):NM[k]}</span>${tri(r[k][0],r[k][1],r[k][2])}<em>${pc(r[k][0])} · ${pc(r[k][1])} · ${pc(r[k][2])}</em></div>`).join('')}</div>`).join('')}</div>`;
+  const f0=MODELS.fixture(L,L.f[0][0],L.f[0][1]);
+  h+=`<p class="mut">${tr(`Fitted on this league: Dixon-Coles correction ρ = ${f0.rho.toFixed(2)} (negative: more 0-0 and 1-1 than two independent Poissons); Elo home advantage ${MODELS.ELO_H} points, K = ${MODELS.ELO_K}, Davidson draw parameter ν = ${f0.nu.toFixed(2)}.`,`Calé sur ce championnat : correction de Dixon-Coles ρ = ${nf2(f0.rho,2)} (négatif : plus de 0-0 et de 1-1 que deux Poisson indépendantes) ; Elo avec ${MODELS.ELO_H} points d’avantage du terrain, K = ${MODELS.ELO_K}, paramètre de nul de Davidson ν = ${nf2(f0.nu,2)}.`)}</p>`;
+  $('#mdb').innerHTML=h},80)}
+
 /* Import de résultats */
 function importUI(){
  const n=L.imported;$('#imp-clr').hidden=!n;
@@ -192,7 +238,7 @@ function set(k){
  if(!byKey[k]||(L&&L.key===k))return;L=byKey[k];
  head();heat();const rows=fixtures();sel();
  const pick=rows.slice().sort((a,b)=>Math.min(L.T[b.i].r,L.T[b.j].r)-Math.min(L.T[a.i].r,L.T[a.j].r))[0];
- setLab(pick?pick.i:0,pick?pick.j:1);table();europe();last();importUI();skyline();evaluation();whatif();club();
+ setLab(pick?pick.i:0,pick?pick.j:1);table();europe();last();importUI();skyline();evaluation();whatif();club();models();
 }
 function go(k){set(k);if(location.hash!=='#matchday-'+k){try{location.hash='matchday-'+k}catch(e){}}}
 
