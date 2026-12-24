@@ -14,7 +14,7 @@ function load(){
  const [a,b]=PAIRS[pair%PAIRS.length],US=team(a,true),TH=team(b,false),St=SITS[sit%SITS.length];
  FR=ENG.frames(St,US,TH);t=0;
  lab={us:US.s.map((_,i)=>tag(US,i)),th:TH.s.map((_,i)=>tag(TH,i))};
- const cap=$('#hero-cap');cap.innerHTML=`Live: ${esc(St.n.toLowerCase())}, ${esc(FORM[a].n)} against ${esc(FORM[b].n)} · <a href="#lab-${a}-${b}">open in the lab</a>`;
+ const cap=$('#hero-cap');cap.innerHTML=(ARDOISE.lang==='fr'?`En direct : ${esc(St.n.toLowerCase())}, ${esc(FORM[a].n)} contre ${esc(FORM[b].n)} · <a href="#lab-${a}-${b}">ouvrir dans le labo</a>`:`Live: ${esc(St.n.toLowerCase())}, ${esc(FORM[a].n)} against ${esc(FORM[b].n)} · <a href="#lab-${a}-${b}">open in the lab</a>`);
 }
 const ease=f=>f<.5?2*f*f:1-((-2*f+2)**2)/2,lerp=(a,b,f)=>a+(b-a)*f;
 function frame(){

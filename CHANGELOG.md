@@ -2,6 +2,12 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions datées.
 
+## [2.9.1] — 2026-12-24
+
+### Corrigé
+
+- Accueil en français : la légende du terrain restait en anglais.
+
 ## [2.9.0] — 2026-12-12
 
 ### Ajouté
