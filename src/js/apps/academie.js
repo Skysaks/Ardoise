@@ -239,7 +239,7 @@ ROOT.addEventListener('click',e=>{
  const tl=e.target.closest('[data-tl]');if(tl){const ev=ACAD.timeline[+tl.dataset.tl];tryIt(ev.iv?{h:'#coach',iv:ev.iv}:{h:ev.h});return}
  if(e.target.closest('#ac-go')){const nx=nextLesson();go(nx?'#academy-'+nx:'#academy-exam')}
 });
-function show(){const p=ARDOISE.param('academy'),V={exam,practice,review,cases,words};if(V[p])V[p]();else if(BY[p])lesson(p);else home()}
+function show(){const p=ARDOISE.param('academy'),V={exam,practice,review,cases,words};if(Object.hasOwn(V,p))V[p]();else if(Object.hasOwn(BY,p))lesson(p);else home()}
 addEventListener('ardoise:route',e=>{if(e.detail.app==='academy')show()});
 if(!ROOT.hidden)show();else home();
 ARDOISE.academy={lessons:LESSONS.map(l=>({id:l.id,t:l.t,m:l.m.n}))};

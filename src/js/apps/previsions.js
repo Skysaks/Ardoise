@@ -374,5 +374,5 @@ $('#cp').addEventListener('click',()=>{const t=summary(),b=$('#cp'),ok=()=>{b.te
 addEventListener('ardoise:route',e=>{if(e.detail.app==='matchday'&&e.detail.param)set(e.detail.param)});
 
 $('#lg').innerHTML=D.map(x=>`<button type="button" data-k="${x.key}" aria-pressed="false">${esc(x.name)}</button>`).join('');
-setTimeout(()=>{MODEL.run();const k=ARDOISE.param('matchday');set(byKey[k]?k:'epl')},30);
+setTimeout(()=>{MODEL.run();const k=ARDOISE.param('matchday');set(Object.hasOwn(byKey,k)?k:'epl')},30);
 }
